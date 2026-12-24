@@ -32,7 +32,9 @@
   header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; padding: 8px 14px; }
   h1 { font-size: 1.15rem; margin: 0; }
   #shareBtn { margin-left: auto; }
-  #eqPop .shareUrl { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  #eqPop .shareRow { display: flex; gap: 8px; align-items: center; }
+  #eqPop .shareRow button { flex: none; }
+  #eqPop .shareUrl { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--ink); }
   header > .modeSw { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: .9rem; font-weight: 600; }
   .modeSw span { cursor: pointer; color: var(--muted); user-select: none; }
   .modeSw span.on { color: var(--ink); }
@@ -2645,10 +2647,15 @@ $('shareBtn').addEventListener('click', e => {
   say.textContent = 'Copy this link. Anyone who opens it sees this same band, antenna, heights and coax.';
   box.type = 'text'; box.readOnly = true; box.value = link; box.className = 'shareUrl'; box.setAttribute('aria-label', 'Link to this design');
   box.addEventListener('focus', () => box.select());
-  body.append(say, box);
+  const row = document.createElement('div'), btn = document.createElement('button');
+  row.className = 'shareRow'; btn.textContent = 'Copy'; btn.className = 'primary';
+  row.append(box, btn); body.append(say, row);
   showPop($('shareBtn'), 'Share this design', body, true);
-  const done = () => { say.textContent = 'Link copied. Anyone who opens it sees this same band, antenna, heights and coax.'; };
-  try { navigator.clipboard.writeText(link).then(done, () => box.select()); } catch (err) { box.focus(); }
+  const done = () => { btn.textContent = 'Copied ✓'; say.textContent = 'Link copied. Anyone who opens it sees this same band, antenna, heights and coax.'; };
+  const old = () => { box.focus(); box.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (err) {} if (ok) done(); else say.textContent = 'Copying is blocked here. The link is selected: press Ctrl+C or ⌘C to copy it.'; };
+  const copy = () => { try { navigator.clipboard.writeText(link).then(done, old); } catch (err) { old(); } };
+  btn.addEventListener('click', copy);
+  copy();
 });
 function openShared() {
   if (!/^#d=/.test(location.hash) || !loadShared(location.hash)) return false;
@@ -2709,7 +2716,7 @@ for (const [i, text] of [[2, 'The antenna\'s impedance on that band from its mod
     pop.style.top = clamp(r.bottom + h + 8 > innerHeight && r.top - h - 6 > 0 ? r.top - h - 6 : r.bottom + 6, 8, Math.max(8, innerHeight - h - 8)) + 'px';
   };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') pop.hidden = true; });
-  addEventListener('scroll', e => { if (e.target !== pop) pop.hidden = true; }, true);
+  addEventListener('scroll', e => { if (!(e.target instanceof Node && pop.contains(e.target))) pop.hidden = true; }, true);
 }
 
 if (openShared()) setMid(midView);
