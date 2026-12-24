@@ -35,7 +35,7 @@
   }
   header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; padding: 8px 14px; }
   h1 { font-size: 1.15rem; margin: 0; }
-  #shareBtn { margin-left: auto; }
+  #modeDipole { margin-left: auto; }
   #eqPop .shareRow { display: flex; gap: 8px; align-items: center; }
   #eqPop .shareRow button { flex: none; }
   #eqPop .shareUrl { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--ink); }
@@ -287,13 +287,13 @@
 <body>
 <header>
   <h1>tenna</h1>
-  <button id="shareBtn" title="Get a link that opens this page with your band, antenna, heights and coax already set">Share</button>
+  <button id="modeDipole" class="helpBtn" aria-pressed="false" aria-haspopup="true" aria-expanded="false" aria-label="Lessons" title="Lessons: worked examples of using this page">?</button>
   <div class="modeSw" role="group" aria-label="How to use this page">
     <span id="modeGuide">Step by step</span>
     <button id="modeSw" role="switch" aria-checked="true" aria-label="Expert: show all the controls at once" title="Step by step walks you through the page. Expert shows all the controls at once."><i></i></button>
     <span id="modeAll">Expert</span>
   </div>
-  <button id="modeDipole" class="helpBtn" aria-pressed="false" aria-haspopup="true" aria-expanded="false" aria-label="Lessons" title="Lessons: worked examples of using this page">?</button>
+  <button id="shareBtn" title="Get a link that opens this page with your band, antenna, heights and coax already set">Share</button>
   <div id="lessonMenu" role="menu" hidden>
     <b>Lessons</b>
     <button role="menuitem" data-l="dipole">Cut a half-wave dipole<small>Trim a wire to resonance, no coil or tuner</small></button>
@@ -2733,7 +2733,9 @@ $('gActs').addEventListener('click', e => {
 });
 $('modeAll').addEventListener('click', () => setMode('all'));
 $('modeGuide').addEventListener('click', () => setMode('guide'));
-$('modeDipole').addEventListener('click', e => { e.stopPropagation(); const m = $('lessonMenu'); m.hidden = !m.hidden; $('modeDipole').setAttribute('aria-expanded', !m.hidden); });
+$('modeDipole').addEventListener('click', e => { e.stopPropagation(); const m = $('lessonMenu'); m.hidden = !m.hidden;
+  m.style.right = Math.max(14, document.documentElement.clientWidth - m.offsetWidth - Math.max(14, e.currentTarget.getBoundingClientRect().left)) + 'px';   // open under the button, kept on screen
+  $('modeDipole').setAttribute('aria-expanded', !m.hidden); });
 $('lessonMenu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('lessonMenu').hidden = true; setMode(b.dataset.l || 'all'); });
 document.addEventListener('click', e => { if (!e.target.closest('#lessonMenu')) $('lessonMenu').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lessonMenu').hidden = true; });
