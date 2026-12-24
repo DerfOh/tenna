@@ -57,10 +57,12 @@ function probe() {
     $('modeDipole').click(); $('lessonMenu').querySelector(`[data-l="${L}"]`).click();
     if (mode !== L) out.fail.push(`lesson ${L}: did not start`);
     for (let i = 0; i < GUIDES[L].length; i++) {
+      if (antMode() && cur().fixed) wireFlush();
       out.snap.push(`## lesson ${L} step ${i + 1}: ${txt('gTitle')}\nlive ${txt('gLive')}`);
       for (let k = 0; k < guideActs.length; k++) {
         const label = guideActs[k][0];
         guideActs[k][1](); shownStep = ''; render();
+        if (antMode() && cur().fixed) wireFlush();         // finish the background solving, so the line read below is the settled one
         out.snap.push(`act ${label} -> ${txt('gLive')}`);
         if (badText()) out.fail.push(`lesson ${L} step ${i + 1} "${label}": bad text`);
       }

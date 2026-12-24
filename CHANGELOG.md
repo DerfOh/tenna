@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+- Custom bent wire: the solver now uses overlapping triangles of current instead of pulses. Bent wires were reading several percent high in frequency (about 5% for a right-angle bend); straight wires are unchanged to within a fraction of a percent.
+- Lesson: design a bent wire (draw it, bend it, trim it, ground, feed and transformer, the QEX two-wire design, matching the model to a measurement).
 - Custom bent wire: draw a wire point by point and the page solves for its currents (method of moments), giving impedance, SWR, pattern and gain over real ground, with a transformer set by turns, leakage, winding capacitance and core loss. Shows the current along the wire. Includes the two-wire 80 m end-fed from QEX Nov/Dec 2026 as a ready-made shape.
 - Lessons: a Play button presses a step's preset buttons in turn, so you can watch what each value changes.
 - Cleanup with no change to results: each antenna type's special cases now sit on its own table entry, the three longest drawing functions are split into named pieces, and dead code is gone.

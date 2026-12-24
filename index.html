@@ -311,6 +311,7 @@
     <button role="menuitem" data-l="efhw">Place an end-fed half-wave<small>Best height and feed point for a 49 : 1 end-fed</small></button>
     <button role="menuitem" data-l="coax">Work out coax loss<small>How much power your cable wastes, and how to measure it</small></button>
     <button role="menuitem" data-l="gain">Get the most gain<small>Height, aiming, more elements, and not losing it again</small></button>
+    <button role="menuitem" data-l="wire">Design a bent wire<small>Draw a wire that fits your lot, trim it, and try a published design</small></button>
     <button role="menuitem" id="lessonEnd" data-l="" hidden>Leave the lesson</button>
   </div>
 </header>
@@ -1014,28 +1015,31 @@ function wirePattern(lenWl, feed, c) {
 function groundFactor(hWl, el) { return 2 * Math.abs(Math.sin(2 * Math.PI * hWl * Math.sin(el))); }
 // ---- wire solver: currents on a bent wire by the method of moments ----------------------------------------
 // The wire is one path through the points pts ([x, y, z] in metres, z up from the ground), fed in series at one of
-// its inner points. It is cut into short segments; the current is taken as constant across each junction between
-// two segments (a "pulse" reaching to the middle of each neighbour) and zero at the two free ends. Each pulse's
-// field is worked out at every other junction (vector potential from the current, scalar potential from the charge
-// that piles up where the current changes), and the currents are solved so the field along the wire cancels
-// everywhere except at the feed, where it equals the applied volt. This is the scheme MININEC uses.
+// its inner points. It is cut into short segments. The current is a chain of overlapping triangles, one per
+// junction between two segments, so it runs smoothly round bends and is zero at the two free ends. The field each
+// triangle makes along the wire (vector potential from the current, scalar potential from the charge where the
+// current changes) is weighed by every other triangle, and the currents are solved so that the field along the
+// wire cancels everywhere except at the feed, where it adds up to the applied volt. (Galerkin's method with the
+// thin-wire kernel. The simpler pulse scheme of early MININEC is cheaper but puts bent wires several percent high.)
 // ground: null for free space, or [re, im], the strength of the wire's mirror image in the ground: [1, 0] for a
 // perfect ground, a little less and slightly turned for real soil (see groundImage), which is what puts the
 // ground's loss into the feed-point impedance.
 const ETA0 = 376.730313668;
-// psi: the integral of e^(-jkR) / R along the straight piece A to B, seen from the point r. R includes the wire
-// radius a, so it never reaches zero. The 1/R part is done exactly; what is left is smooth and takes four points.
+// psi2: the integrals of e^(-jkR) / R and of u x e^(-jkR) / R along the straight piece A to B (u runs 0 to 1 from A
+// to B), seen from the point r. R includes the wire radius a, so it never reaches zero. The 1/R parts are done
+// exactly; what is left is smooth and takes four points. Returns [re, im, re of the u part, im of the u part].
 const GL4 = [[0.0694318442029737, 0.173927422568727], [0.330009478207572, 0.326072577431273], [0.669990521792428, 0.326072577431273], [0.930568155797026, 0.173927422568727]];
 function wirePsi(rx, ry, rz, A, B, k, a) {
   const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], L = Math.hypot(ux, uy, uz);
   const dx = rx - A[0], dy = ry - A[1], dz = rz - A[2], t0 = (dx * ux + dy * uy + dz * uz) / L;
   const h2 = Math.max(0, dx * dx + dy * dy + dz * dz - t0 * t0) + a * a, h = Math.sqrt(h2);
-  let re = Math.asinh((L - t0) / h) + Math.asinh(t0 / h), im = 0;
+  const i0 = Math.asinh((L - t0) / h) + Math.asinh(t0 / h);                               // integral of 1/R
+  let re = i0, im = 0, re1 = (Math.sqrt((L - t0) ** 2 + h2) - Math.sqrt(t0 * t0 + h2) + t0 * i0) / L, im1 = 0;   // and of (s/L)/R
   for (const [x, w] of GL4) {
-    const s = x * L - t0, R = Math.sqrt(s * s + h2), kR = k * R, hs = Math.sin(kR / 2);
-    re += w * L * (-2 * hs * hs) / R; im -= w * L * Math.sin(kR) / R;                      // cos(kR) - 1 = -2 sin^2(kR/2), exact for small kR
+    const s = x * L - t0, R = Math.sqrt(s * s + h2), kR = k * R, hs = Math.sin(kR / 2), cr = w * L * (-2 * hs * hs) / R, ci = -w * L * Math.sin(kR) / R;   // cos(kR) - 1 = -2 sin^2(kR/2)
+    re += cr; im += ci; re1 += x * cr; im1 += x * ci;
   }
-  return [re, im];
+  return [re, im, re1, im1];
 }
 // Cut the path into segments no longer than segMax. Returns the points P along the wire (every corner is one),
 // and which of them is the feed.
@@ -1074,7 +1078,7 @@ function solveComplex(Ar, Ai, br, bi, n) {
   }
 }
 // rPerM: loss resistance of the wire itself, ohms per metre.
-// The currents and feed-point impedance. Returns { R, X, P, Ir, Ii, feedNode }: Ir/Ii is the current at each
+// The currents and feed-point impedance. Returns { R, X, P, Ir, Ii, feedNode, ... }: Ir/Ii is the current at each
 // point of P (zero at both ends) for one volt at the feed.
 function wireSolve(pts, feed, fMHz, a, ground, segMax, rPerM) {
   const k = 2 * Math.PI * fMHz / 299.792458, { P, feedNode } = wireMesh(pts, feed, segMax || 299.792458 / fMHz / 20);
@@ -1084,30 +1088,43 @@ function wireSolve(pts, feed, fMHz, a, ground, segMax, rPerM) {
     const A = P[j], B = P[j + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]);
     C.push([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2]); len.push(L); dir.push([(B[0] - A[0]) / L, (B[1] - A[1]) / L, (B[2] - A[2]) / L]);
   }
-  // scalar part: psi of every whole segment seen from every segment's middle (minus its image: the image charge is opposite)
-  const Sr = new Float64Array(M * M), Si_ = new Float64Array(M * M);
-  for (let m = 0; m < M; m++) for (let j = 0; j < M; j++) {
-    let [re, im] = wirePsi(C[m][0], C[m][1], C[m][2], P[j], P[j + 1], k, a);
-    if (ground) { const g = wirePsi(C[m][0], C[m][1], -C[m][2], P[j], P[j + 1], k, a); re -= ground[0] * g[0] - ground[1] * g[1]; im -= ground[0] * g[1] + ground[1] * g[0]; }
-    Sr[m * M + j] = re; Si_[m * M + j] = im;
-  }
-  const Zr = new Float64Array(n * n), Zi = new Float64Array(n * n);
-  for (let mi = 0; mi < n; mi++) {
-    const m = mi + 1, r = P[m], dx = C[m][0] - C[m - 1][0], dy = C[m][1] - C[m - 1][1], dz = C[m][2] - C[m - 1][2];
-    for (let ni = 0; ni < n; ni++) {
-      const q = ni + 1; let vr = 0, vi = 0;
-      // vector part: the two half segments either side of point q, each along its own direction
-      for (const [j, A, B] of [[q - 1, C[q - 1], P[q]], [q, P[q], C[q]]]) {
-        const d = dir[j], dot = dx * d[0] + dy * d[1] + dz * d[2], ps = wirePsi(r[0], r[1], r[2], A, B, k, a);
-        vr += dot * ps[0]; vi += dot * ps[1];
-        if (ground) { const di = -dx * d[0] - dy * d[1] + dz * d[2], g = wirePsi(r[0], r[1], -r[2], A, B, k, a); vr += di * (ground[0] * g[0] - ground[1] * g[1]); vi += di * (ground[0] * g[1] + ground[1] * g[0]); }   // image: level part reversed
+  // For every pair of segments (i seen, j carrying current): the double integral of the kernel with weights 1, u
+  // (along i), u' (along j) and u u'. V..: the vector-potential part, already times the cosine between the two
+  // directions (its image has the level part reversed). Q: the charge part (its image has the opposite charge).
+  const MM = M * M, Vr = [0, 1, 2, 3].map(() => new Float64Array(MM)), Vi = [0, 1, 2, 3].map(() => new Float64Array(MM)), Qr = new Float64Array(MM), Qi = new Float64Array(MM);
+  for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) {
+    const di = dir[i], dj = dir[j], dot = di[0] * dj[0] + di[1] * dj[1] + di[2] * dj[2], dotI = -di[0] * dj[0] - di[1] * dj[1] + di[2] * dj[2], ix = i * M + j;
+    for (const [x, w] of GL4) {
+      const rx = P[i][0] + (P[i + 1][0] - P[i][0]) * x, ry = P[i][1] + (P[i + 1][1] - P[i][1]) * x, rz = P[i][2] + (P[i + 1][2] - P[i][2]) * x, wl = w * len[i];
+      const p = wirePsi(rx, ry, rz, P[j], P[j + 1], k, a), t = [p[0], p[1], p[0] * x, p[1] * x, p[2], p[3], p[2] * x, p[3] * x];   // 1, u, u', u u'
+      for (let q = 0; q < 4; q++) { Vr[q][ix] += wl * dot * t[2 * q]; Vi[q][ix] += wl * dot * t[2 * q + 1]; }
+      Qr[ix] += wl * p[0]; Qi[ix] += wl * p[1];
+      if (ground) {
+        const g = wirePsi(rx, ry, -rz, P[j], P[j + 1], k, a), gr = ground[0], gi = ground[1];
+        const u = [g[0], g[1], g[0] * x, g[1] * x, g[2], g[3], g[2] * x, g[3] * x];
+        for (let q = 0; q < 4; q++) { Vr[q][ix] += wl * dotI * (gr * u[2 * q] - gi * u[2 * q + 1]); Vi[q][ix] += wl * dotI * (gr * u[2 * q + 1] + gi * u[2 * q]); }
+        Qr[ix] -= wl * (gr * g[0] - gi * g[1]); Qi[ix] -= wl * (gr * g[1] + gi * g[0]);
       }
-      const sr = (Sr[m * M + q] - Sr[(m - 1) * M + q]) / len[q] - (Sr[m * M + q - 1] - Sr[(m - 1) * M + q - 1]) / len[q - 1];
-      const si = (Si_[m * M + q] - Si_[(m - 1) * M + q]) / len[q] - (Si_[m * M + q - 1] - Si_[(m - 1) * M + q - 1]) / len[q - 1];
-      const tr = k * vr - sr / k, ti = k * vi - si / k;                   // Z = j eta / 4 pi x (k x vector - scalar / k)
-      Zr[mi * n + ni] = -ETA0 / (4 * Math.PI) * ti; Zi[mi * n + ni] = ETA0 / (4 * Math.PI) * tr;
     }
-    Zr[mi * n + mi] += (rPerM || 0) * (len[m - 1] + len[m]) / 2;          // the wire's own resistance over this pulse
+  }
+  // The current is a chain of overlapping triangles, one per inner point: rising along the segment before the point
+  // and falling along the one after it, so it is continuous round every bend. The same triangles weigh the field.
+  const Zr = new Float64Array(n * n), Zi = new Float64Array(n * n), c = ETA0 / (4 * Math.PI);
+  // weight of each of the four stored integrals for (rising or falling on i) x (rising or falling on j): 1, u, u', u u'
+  const W = [[[0, 0, 0, 1], [0, 1, 0, -1]], [[0, 0, 1, -1], [1, -1, -1, 1]]];      // [test falling?][source falling?]
+  for (let mi = 0; mi < n; mi++) for (let ni = 0; ni < n; ni++) {
+    let vr = 0, vi = 0, sr = 0, si = 0;
+    for (let tf = 0; tf < 2; tf++) for (let sf = 0; sf < 2; sf++) {
+      const i = mi + tf, j = ni + sf, ix = i * M + j, w = W[tf][sf], sign = (tf ? -1 : 1) * (sf ? -1 : 1) / (len[i] * len[j]);
+      for (let q = 0; q < 4; q++) if (w[q]) { vr += w[q] * Vr[q][ix]; vi += w[q] * Vi[q][ix]; }
+      sr += sign * Qr[ix]; si += sign * Qi[ix];
+    }
+    const tr = k * vr - sr / k, ti = k * vi - si / k;                     // Z = j eta / 4 pi x (k x vector part - charge part / k)
+    Zr[mi * n + ni] = -c * ti; Zi[mi * n + ni] = c * tr;
+  }
+  if (rPerM) for (let mi = 0; mi < n; mi++) {                             // the wire's own resistance, shared out over the triangles
+    Zr[mi * n + mi] += rPerM * (len[mi] + len[mi + 1]) / 3;
+    if (mi + 1 < n) { Zr[mi * n + mi + 1] += rPerM * len[mi + 1] / 6; Zr[(mi + 1) * n + mi] += rPerM * len[mi + 1] / 6; }
   }
   const Ir = new Float64Array(n), Ii = new Float64Array(n);
   Ir[feedNode - 1] = 1;
@@ -1263,7 +1280,7 @@ const LOADS = {
       typical: () => cwSides().reduce((a, b) => a + b), onPick: () => cwTemplate('dipole'),
       resNote: 'This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph.',
       bandsNote: ' Every band is worked out from the same wire shape. A dash means the wire is too long in wavelengths for the page to solve there.',
-      note: 'One wire along a path you set, point by point, fed in series at one of its points. The currents on it are solved by the method of moments (as MININEC does), so bends, slopes, unequal sides and height above ground all count.' },
+      note: 'One wire along a path you set, point by point, fed in series at one of its points. The currents on it are solved by the method of moments (the kind of calculation NEC and MININEC do), so bends, slopes, unequal sides and height above ground all count.' },
   ],
   'Small loops': [
     { id: 'magloop', n: 'Magnetic loop (small tuned loop)', m: { t: 'magloop' }, d: 0.15, r: [0.03, 0.3], what: 'all the way round the loop', pat: { mag: true }, means: 'magloop', strict: true, zoom: 0.1,
@@ -2430,8 +2447,65 @@ const GAIN = [
     live: () => { const r = parseFloat($('oReach').textContent), lost = r > 0 ? -10 * Math.log10(r / 100) : Infinity;
       return lastGain == null || !isFinite(lost) ? lossLine() : `Antenna gain ${sgn(lastGain)} dBi, less ${lost.toFixed(1)} dB lost on the way there (coax loss plus any mismatch), leaves a net ${sgn(lastGain - lost)} dBi. ${$('oReach').textContent} of the power reaches the antenna.`; } },
 ];
-const GUIDES = { guide: STEPS, dipole: LESSON, coil: COIL, efhw: EFHW, coax: COAX, gain: GAIN };
-const LESSON_NAMES = { dipole: 'Dipole lesson', coil: 'Coil lesson', efhw: 'End-fed lesson', coax: 'Coax loss lesson', gain: 'Gain lesson' };
+// ---- lesson: designing a bent wire ---------------------------------------------------------------------------
+const WIRES_I = presetIndex('wires');
+const cwDo = fn => { fn(S.cw); S.cw = cwClean(S.cw) || S.cw; cwRows = -1; };       // a lesson button changing the drawn wire
+// A half-wave of wire for this band in three shapes: straight, one end turned sideways, both ends hanging down.
+function cwLessonShape(kind) {
+  cwTemplate('dipole');
+  const p = S.cw.pts, q = (p[2][0] - p[0][0]) / 4, h = p[1][2];
+  if (kind === 'turn') cwDo(c => { c.pts = [p[0], p[1], [q, 0, h], [q, q, h]]; });
+  if (kind === 'hang') { const d = Math.min(q, h - 1.5), r = q - d; cwDo(c => { c.pts = [[-q - r, 0, h - d], [-q - r, 0, h], p[1], [q + r, 0, h], [q + r, 0, h - d]]; c.feed = 2; }); }
+}
+const useWires = () => { if (!(cur() && cur().fixed)) pickPreset(WIRES_I); };         // every step works on the drawn wire, however it was reached
+const cwScaleSides = k => { const [a, b] = cwSides(); cwTrim(0, a * k); cwTrim(1, b * k); };
+const wireLine = () => { const z = wireZ(S.f); return `Feed point at the wire: ${fmtZ({ R: z.Rw, X: z.Xw })}. SWR at the radio: ${$('oSwr').textContent}.`; };
+const dipLine = () => { const m = $('swSay').textContent.match(/Lowest SWR at the radio is [\d.]+ : 1 at [\d.]+ MHz/); return m ? m[0] + '.' : 'Working out the SWR curve…'; };
+const WIRE = [
+  { t: 'Draw the wire you can actually hang', spot: 'chartPanel', grp: ['ant'],
+    enter: () => { if (S.f > 30) S.f = 7.15; S.wire = 'ins'; pickPreset(WIRES_I); S.span = 0.15; S.patEl = null; },
+    x: 'Most antenna formulas assume a straight wire in clear space. Yours has to fit between a house and a tree. Here the wire is a list of points: how far along your lot (x), how far across (y), and how high. The page works out the current at every point along that wire, so the shape, the height and the ground all count. ' +
+      'The lesson starts with a level half-wave dipole for your band. Try the other starting shapes, then change a number in the table and watch the drawing follow.',
+    acts: () => [['Level dipole', () => cwTemplate('dipole')], ['Inverted V', () => cwTemplate('invv')], ['Sloping', () => cwTemplate('sloper')]],
+    live: wireLine },
+  { t: 'Bend it to fit the lot', spot: 'meters', grp: ['ant'],
+    enter: () => { useWires(); cwLessonShape('straight'); },
+    x: 'A wire does not have to be straight. The middle carries the most current and does most of the work, so keep that part high and in the clear, and let the ends bend or hang. Bending changes the feed resistance and moves the SWR dip a little, which is why it gets trimmed afterwards. ' +
+      'Each button uses the same length of wire in a different shape. The strip under the drawing shows the current along the wire.',
+    acts: () => [['Straight', () => cwLessonShape('straight')], ['One end turned sideways', () => cwLessonShape('turn')], ['Both ends hanging down', () => cwLessonShape('hang')]],
+    live: () => `${dipLine()} ${wireLine()}` },
+  { t: 'Trim each side', spot: 'meters', grp: ['ant'], enter: useWires,
+    x: 'Longer wire moves the SWR dip down in frequency; shorter wire moves it up. A 1% change in length moves the dip about 1%. Under the table, "Wire each side of the feed" lengthens or shortens the last straight section on that side, which is what you do with wire cutters. ' +
+      'Use the buttons until the dip sits on your frequency, the dotted line on the graph.',
+    noPlay: true, acts: () => [['Both sides 2% shorter', () => cwScaleSides(0.98)], ['Both sides 0.5% shorter', () => cwScaleSides(0.995)], ['Both sides 0.5% longer', () => cwScaleSides(1.005)], ['Both sides 2% longer', () => cwScaleSides(1.02)]],
+    live: () => { const [a, b] = cwSides(); return `${dipLine()} Sides: ${ft2(a)} and ${ft2(b)}.`; } },
+  { t: 'Height and ground are part of the antenna', pat: true, grp: ['ant'], enter: useWires,
+    x: 'The ground under a wire reflects its signal and also soaks some of it up. A low wire over poor soil can lose half its power before it leaves the garden, and its feed resistance changes too. ' +
+      'Try the grounds, and change the heights in the table. Watch three things: the gain, the share of power radiated, and the angle the signal leaves at.',
+    acts: () => [['Perfect ground', () => cwDo(c => { c.gnd = 'perfect'; })], ['Average soil', () => cwDo(c => { c.gnd = 'avg'; })], ['Poor soil', () => cwDo(c => { c.gnd = 'poor'; })]],
+    live: () => `Strongest: ${$('tabPat').textContent}. ${$('patGain').textContent}` },
+  { t: 'Move the feed and add a transformer', spot: 'meters', grp: ['ant'],
+    enter: () => { useWires(); cwDo(c => { c.gnd = 'avg'; }); },
+    x: 'Fed in the middle, a half-wave wire is near 70 Ω and needs no transformer. Fed near one end it is a few thousand ohms, so a transformer steps it down: "Transformer turns" of 2 : 14 is the usual 49 : 1 end-fed box. The short wire on the other side of the feed is the counterpoise. ' +
+      'The feed is the dot on the drawing; the "feed" column in the table moves it.',
+    acts: () => [['Fed in the middle, no transformer', () => cwTemplate('dipole')], ['Fed near one end, 2 : 14 transformer', () => cwTemplate('efhw')]],
+    live: () => { const z = wireZ(S.f); return `At the wire: ${fmtZ({ R: z.Rw, X: z.Xw })}. At the coax: ${fmtZ(z)}. SWR at the radio: ${$('oSwr').textContent}.`; } },
+  { t: 'A published design: two wires for all of 80 m', spot: 'meters', grp: ['ant'],
+    enter: () => { useWires(); cwTemplate('twowire'); S.span = 0.15; },
+    x: 'From QEX, Nov/Dec 2026 (W6MSD): an end-fed half-wave whose short counterpoise is replaced by a second half-wave wire, cut a little short. Across 3.5 to 4.0 MHz one wire\'s impedance falls as the other\'s rises, so their sum, which is what the 2 : 13 transformer sees, stays nearly level and the SWR stays low across the whole band. ' +
+      'Step through the band and watch the current strip under the drawing: the work moves from the long wire to the short one.',
+    acts: () => [['3.5 MHz', () => { S.f = 3.5; }], ['3.75 MHz', () => { S.f = 3.75; }], ['4.0 MHz', () => { S.f = 4; }]],
+    live: () => `${wireLine()} ${dipLine()}` },
+  { t: 'Match the model to what you measure', spot: 'meters', grp: ['ant'],
+    enter: () => { useWires(); if (S.cw.pts.length !== 6) cwTemplate('twowire'); S.f = 3.75; $('cwMore').open = true; },
+    x: 'A model only knows what you tell it. Trees, a roof and gutters make real wire act longer and lossier than clean wire in the open, and a real transformer has leakage inductance, winding capacitance and core loss, all under "Transformer and loss details". ' +
+      'Measure your antenna, then adjust lengths and losses here until the curves agree. After that the model is a good guide to what a change will do. The article\'s short wire measured as if it were about 112 ft, not its 100 ft.',
+    acts: () => [['As published: 100 ft, no extra loss', () => { cwDo(c => { c.rl = 0; }); cwTrim(0, 100.2 / FT_PER_M); }], ['Short side acting as 112 ft', () => { cwDo(c => { c.rl = 0; }); cwTrim(0, 112 / FT_PER_M); }],
+      ['112 ft and 3 Ω per 100 ft of extra loss', () => { cwDo(c => { c.rl = 3; }); cwTrim(0, 112 / FT_PER_M); }]],
+    live: () => `${dipLine()} ${$('patGain').textContent.split('. ')[1] || ''}` },
+];
+const GUIDES = { guide: STEPS, dipole: LESSON, coil: COIL, efhw: EFHW, coax: COAX, gain: GAIN, wire: WIRE };
+const LESSON_NAMES = { dipole: 'Dipole lesson', coil: 'Coil lesson', efhw: 'End-fed lesson', coax: 'Coax loss lesson', gain: 'Gain lesson', wire: 'Bent wire lesson' };
 // ---- what "antenna length" measures for each type, and the sizes of its other parts ------
 // One sentence per kind of length, chosen by the type's `means` entry. lenFt writes a length (metres) in feet or inches.
 const lenFt = m => lenName(m).split(' (')[0];

@@ -291,7 +291,7 @@ test('wire solver: it resonates near 0.485 wavelengths at about 71 ohms', () => 
   let lo = 0.44, hi = 0.5; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; wdip(m, 10, null).X < 0 ? lo = m : hi = m; }
   near(lo, 0.485, 0.004); near(wdip(lo, 10, null).R, 71.5, 2.5);
 });
-test('wire solver: the answer settles as the segments get shorter', () => { const a = wdip(0.48, 10, null, 20), b = wdip(0.48, 10, null, 80); near(a.R, b.R, 2.5); near(a.X, b.X, 4); });
+test('wire solver: the answer settles as the segments get shorter', () => { const a = wdip(0.48, 10, null, 20), b = wdip(0.48, 10, null, 80); near(a.R, b.R, 2.5); near(a.X, b.X, 6); });       // 6 ohms of reactance is a quarter of a percent in frequency
 test('wire solver: free-space dipole gain is 2.15 dBi and all the power fed in is radiated', () => { const [g, p] = wSky(wdip(0.485, 10, null), null, -90); near(g, 2.15, 0.08); near(p, 1, 0.01); });
 test('wire solver: over perfect ground the power still balances, and height changes the resistance as the books say', () => {
   const q = wdip(0.485, 0.25 * WL, [1, 0]), [g, p] = wSky(q, { eps: Infinity, sigma: 0 }, 0);
@@ -300,6 +300,13 @@ test('wire solver: over perfect ground the power still balances, and height chan
   assert.ok(g > 7 && g < 8, `gain a quarter wave up ${g}`);
 });
 test('wire solver: resistance in the wire adds to the feed resistance', () => near(wdip(0.485, 10, null, 40, 1).R - wdip(0.485, 10, null).R, 7.3, 1));
+test('wire solver: a right-angle bend does not upset the answer as the segments get shorter', () => {
+  const q = 0.485 * WL / 4, pts = [[-q, 0, 6 - q], [-q, 0, 6], [0, 0, 6], [q, 0, 6], [q, 0, 6 - q]];      // a dipole with both ends hanging down
+  const fres = seg => { let lo = 9, hi = 12; for (let i = 0; i < 30; i++) { const f = (lo + hi) / 2; M.wireSolve(pts, 2, f, 0.001, null, WL / seg, 0).X < 0 ? lo = f : hi = f; } return lo; };
+  const coarse = fres(16), fine = fres(64);
+  near(coarse / fine, 1, 0.006);                                          // within 0.6% (the simple pulse scheme is 4% out here)
+  assert.ok(fine > 10.2 && fine < 10.5, `bending the ends down raises the resonance a few percent: ${fine}`);
+});
 test('wire solver: a bent wire gives the same answer listed from either end', () => {
   const pts = [[0, 0, 8], [6, 0, 12], [6, 5, 12], [14, 5, 9]], a = M.wireSolve(pts, 1, 10, 0.001, [1, 0], 0.6, 0), b = M.wireSolve([...pts].reverse(), 2, 10, 0.001, [1, 0], 0.6, 0);
   near(a.R, b.R, 1e-6 * Math.abs(a.R) + 1e-6); near(a.X, b.X, 1e-6 * Math.abs(a.X) + 1e-6);

@@ -15,7 +15,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **How it is worked out.** Click a marked figure or an ⓘ line for the formula behind it.
 - **Share.** The "Share" button gives a link that opens the page with your band, antenna, heights and coax already set.
 - **Step by step or Expert.** A switch in the header chooses between a guided walk through the controls and everything at once.
-- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, and getting the most gain. Where a step offers preset values to compare, a Play button cycles through them.
+- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, getting the most gain, and designing a bent wire that fits your lot. Where a step offers preset values to compare, a Play button cycles through them.
 
 ## Antenna types
 
@@ -24,7 +24,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **Beams and loops:** Yagi (2 to 8 elements, adjustable spacing), full-wave loop (upright, or flat as a skywire).
 - **Small loops:** magnetic loop, with its tuning capacitor, the voltage across it and its efficiency.
 - **Slots:** fed at the centre or near one end.
-- **Design your own:** a custom bent wire. You set the wire's path point by point (x, y and height in feet), pick the fed point, and set a transformer by its turns. The page solves for the currents on the wire by the method of moments, the scheme MININEC uses, so bends, slopes, unequal sides, a counterpoise wire and height above real ground all count. Ready-made shapes include a dipole, inverted V, sloper, end-fed half-wave with a counterpoise, and the two-wire 80 m end-fed from QEX Nov/Dec 2026.
+- **Design your own:** a custom bent wire. You set the wire's path point by point (x, y and height in feet), pick the fed point, and set a transformer by its turns. The page solves for the currents on the wire by the method of moments (the family of methods NEC and MININEC belong to), so bends, slopes, unequal sides, a counterpoise wire and height above real ground all count. Ready-made shapes include a dipole, inverted V, sloper, end-fed half-wave with a counterpoise, and the two-wire 80 m end-fed from QEX Nov/Dec 2026.
 - **Fixed test loads:** perfect match, 50 Ω dummy load, short, open. Or type in R and X from an analyzer.
 
 "Made from" sets the wire or tubing thickness and whether the wire is insulated. Loaded whips keep the coil they were chosen with; coil Q and ground loss are adjustable. End-fed wires take separate feed point and far end heights, so a sloping wire can be drawn.
@@ -42,7 +42,7 @@ The custom bent wire is the exception to most of the above: its impedance, patte
 
 - One wire path with one feed in series. No branches, no closed loops, no wire connected to the ground, no radials.
 - Ground loss uses reflection coefficients (as NEC-2's quick ground does), not the full Sommerfeld solution. It is fair for wire a tenth of a wavelength up or more and optimistic for wire lying close to the soil.
-- Thin-wire assumptions: sections should be much longer than the wire is thick, and bends should not be sharper than about 30°.
+- Thin-wire assumptions: sections should be much longer than the wire is thick, and two sections should not fold back on each other at less than about 30°.
 - Trees, roofs, gutters and the coax's outer surface are not in the model. "Extra loss along the wire" is there to match a curve you have measured.
 - Up to 12 points and 16 wavelengths of wire.
 
