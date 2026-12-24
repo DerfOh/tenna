@@ -8,6 +8,10 @@ An interactive page for trying out antennas: pick a band, an antenna type and it
 - "Made from" sets the wire or tubing thickness, and whether the wire is insulated.
 - Loaded whips keep the coil they were chosen with. Coil Q and ground loss are adjustable.
 - The pattern view shows a side and top view of the radiation pattern and an estimated gain for wires, verticals, loops, Yagis and slots. Every other band you tick is drawn over it as an outline, so you can see how one antenna behaves across bands.
+- A magnetic loop (small tuned loop) shows its tuning capacitor, the voltage across it, its efficiency and how narrow each tuning is.
+- End-fed wires take a separate feed point height and far end height, so a sloping wire with a high or low feed point can be drawn.
+- Five lessons under the "?" button: cutting a dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, and getting the most gain.
+- Results show how they are worked out: click a marked figure for its formula.
 - A dual-band 2 m and 70 cm mobile whip with a phasing coil is included: set the coil to 0 to see why the coil is there.
 - "Step by step" mode walks through the controls one at a time, and "Lesson: cut a dipole" walks through trimming a half-wave dipole.
 

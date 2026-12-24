@@ -273,5 +273,14 @@ test('dual-band whip: the coil puts the 70 cm signal on the horizon, a bare whip
     for (let e = 0; e <= 90; e++) { const v = M.dualField(c, Math.sin(e * Math.PI / 180)); if (v > b) { b = v; at = e; } } return at; };
   assert.ok(peak(0.25) <= 3); assert.ok(peak(0) >= 20);
 });
+test('magnetic loop: 1 m across in 1/2 in tube on 20 m is tuned, matched, sharp and partly efficient', () => {
+  const z = M.antennaZ({ t: 'magloop', f0: 14.2 }, 14.2, Math.PI, 0.00635);
+  near(z.R, 50, 1e-9); near(z.X, 0, 1e-6);
+  near(z.Rrad, 0.096, 0.005); near(z.C * 1e12, 45, 3);
+  assert.ok(z.Q > 800 && z.Q < 2500);
+  const eff = z.Rrad / (z.Rrad + z.Rloss); assert.ok(eff > 0.4 && eff < 0.7);
+  const off = M.antennaZ({ t: 'magloop', f0: 14.2 }, 14.25, Math.PI, 0.00635);     // 50 kHz away it is far off tune
+  assert.ok(M.swr(M.gammaFromZ(off.R, off.X, 50)) > 10);
+});
 
 console.log(`\n${n} tests passed`);

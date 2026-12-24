@@ -31,7 +31,24 @@
   }
   header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; padding: 8px 14px; }
   h1 { font-size: 1.15rem; margin: 0; }
-  header > .seg { margin-left: auto; }
+  header > .modeSw { margin-left: auto; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: .9rem; font-weight: 600; }
+  .modeSw span { cursor: pointer; color: var(--muted); user-select: none; }
+  .modeSw span.on { color: var(--ink); }
+  #modeSw { all: unset; box-sizing: border-box; width: 42px; height: 24px; border-radius: 12px; background: var(--in); position: relative; cursor: pointer; flex: none; }
+  #modeSw:focus-visible, .helpBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #modeSw i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  #modeSw[aria-checked="true"] i { transform: translateX(18px); }
+  .helpBtn { all: unset; box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--muted); color: var(--ink); font-weight: 700; text-align: center; line-height: 25px; cursor: pointer; flex: none; }
+  header { position: relative; }
+  #lessonMenu { position: absolute; right: 14px; top: 100%; z-index: 40; width: min(300px, calc(100vw - 28px)); background: var(--panel); border: 1px solid var(--in); border-radius: 10px; padding: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.35); display: grid; gap: 4px; }
+  #lessonMenu[hidden] { display: none; }
+  #lessonMenu > b { font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 2px 6px; }
+  #lessonMenu button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 7px 8px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: .92rem; }
+  #lessonMenu button[hidden] { display: none; }
+  #lessonMenu button small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+  #lessonMenu button:hover, #lessonMenu button:focus-visible, #lessonMenu button[aria-current="true"] { background: color-mix(in srgb, var(--in) 22%, transparent); }
+  #lessonEnd { border-top: 1px solid var(--border); border-radius: 0 0 7px 7px !important; color: var(--muted); }
+  .helpBtn[aria-pressed="true"] { background: var(--in); border-color: var(--in); color: #fff; }
   .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; padding: 5px 14px; font-weight: 600; }
 
@@ -144,15 +161,33 @@
   #patPlots .ring { fill: none; stroke: var(--grid); stroke-width: 1; }
   #patPlots .ring.in { stroke: var(--grid-faint); stroke-dasharray: 3 3; }
   #patPlots .lobe { fill: color-mix(in srgb, var(--in) 28%, transparent); stroke: var(--in); stroke-width: 2; stroke-linejoin: round; }
+  dt[data-eq], th[data-eq], span[data-eq] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+  div[data-eq], p[data-eq], small[data-eq] { cursor: help; }
+  div[data-eq]::after, p[data-eq]::after, small[data-eq]::after { content: " ⓘ"; color: var(--in); }
+  [data-eq]:empty::after { content: none; }
+  #eqPop { position: fixed; z-index: 50; max-width: min(380px, calc(100vw - 24px)); background: var(--panel); color: var(--ink); border: 1px solid var(--in); border-radius: 8px; padding: 8px 10px; font-size: .84rem; line-height: 1.45; box-shadow: 0 6px 24px rgba(0,0,0,.35); max-height: calc(100vh - 16px); overflow-y: auto; }
+  #eqPop.wide { max-width: min(540px, calc(100vw - 24px)); }
+  #eqPop .pre { white-space: pre-line; }
+  #eqPop ul { margin: 4px 0 2px; padding-left: 1.2em; }
+  #eqPop li { margin-bottom: 6px; }
+  #eqPop p { margin: 6px 0; }
+  #eqPop .x { all: unset; float: right; margin: -4px -4px 2px 8px; width: 24px; height: 24px; line-height: 22px; text-align: center; font-size: 1.15rem; border-radius: 50%; cursor: pointer; color: var(--ink); border: 1px solid var(--border); }
+  #eqPop .x:hover, #eqPop .x:focus-visible { background: var(--in); color: #fff; border-color: var(--in); }
+  #eqPop > b { display: block; margin-bottom: 3px; color: var(--muted); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
+  .gainHow p { margin: 6px 0; }
+  .gainHow .eq { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: color-mix(in srgb, var(--ink) 7%, transparent); border-radius: 6px; padding: 6px 8px; white-space: normal; overflow-wrap: anywhere; }
   #patPlots .lobe2 { fill: none; stroke-width: 2; stroke-linejoin: round; }
   #patBands { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .84rem; margin: 0; }
   #patBands i { display: inline-block; width: 12px; height: 12px; border: 2px solid; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   #patBands .muted { color: var(--muted); flex-basis: 100%; }
   #patPlots .wire { stroke: var(--load); stroke-width: 3; stroke-linecap: round; }
+  #patPlots .cam * { fill: var(--panel); stroke: var(--ink); stroke-width: 1.3; }
+  #patPlots .cam .camBg { stroke: none; opacity: .85; }
   #patPlots .aim { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
   #patPlots text { font-size: .07px; fill: var(--muted); }
   details.info { margin: 8px 0; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-size: .84rem; }
-  details.info summary { color: var(--muted); font-weight: 600; }
+  details.info summary { color: var(--muted); font-weight: 600; list-style: none; cursor: help; }
+  details.info summary::-webkit-details-marker { display: none; }
   details.info summary::before { content: "ⓘ "; color: var(--in); }
   details.info ul { margin: 6px 0 2px; font-size: inherit; }
   summary { cursor: pointer; font-weight: 600; color: var(--in); }
@@ -246,10 +281,20 @@
 <body>
 <header>
   <h1>tenna</h1>
-  <div class="seg" role="group" aria-label="How to use this page">
-    <button id="modeAll" aria-pressed="true">All controls</button>
-    <button id="modeGuide" aria-pressed="false">Step by step</button>
-    <button id="modeDipole" aria-pressed="false">Lesson: cut a dipole</button>
+  <div class="modeSw" role="group" aria-label="How to use this page">
+    <span id="modeGuide">Step by step</span>
+    <button id="modeSw" role="switch" aria-checked="true" aria-label="Expert: show all the controls at once" title="Step by step walks you through the page. Expert shows all the controls at once."><i></i></button>
+    <span id="modeAll">Expert</span>
+  </div>
+  <button id="modeDipole" class="helpBtn" aria-pressed="false" aria-haspopup="true" aria-expanded="false" aria-label="Lessons" title="Lessons: worked examples of using this page">?</button>
+  <div id="lessonMenu" role="menu" hidden>
+    <b>Lessons</b>
+    <button role="menuitem" data-l="dipole">Cut a half-wave dipole<small>Trim a wire to resonance, no coil or tuner</small></button>
+    <button role="menuitem" data-l="coil">Size a loading coil<small>For a short mobile whip such as a ham stick</small></button>
+    <button role="menuitem" data-l="efhw">Place an end-fed half-wave<small>Best height and feed point for a 49 : 1 end-fed</small></button>
+    <button role="menuitem" data-l="coax">Work out coax loss<small>How much power your cable wastes, and how to measure it</small></button>
+    <button role="menuitem" data-l="gain">Get the most gain<small>Height, aiming, more elements, and not losing it again</small></button>
+    <button role="menuitem" id="lessonEnd" data-l="" hidden>Leave the lesson</button>
   </div>
 </header>
 
@@ -377,18 +422,25 @@
       <div class="patRow"><span class="sub">Strongest: <span id="tabPat"></span></span><button id="patShow">Show the pattern</button></div>
       <p id="patSay" hidden></p>
       <p id="patGain" style="font-weight:600"></p>
+      <details class="info gainBox"><summary>How this gain is worked out</summary><div class="gainHow"></div></details>
       <div id="patCtl">
         <div class="patRow">
-          <b>Height above ground</b>
+          <b id="hLbl">Height above ground</b>
           <span><input type="number" id="hFt" min="1" max="500" step="any"> ft
           <input type="number" id="hM" min="0.3" max="152" step="any" style="margin-left:8px"> m</span>
         </div>
         <input type="range" id="hgt" min="3" max="150" step="0.5" aria-label="Antenna height above ground, 3 to 150 feet">
         <div class="ends"><span>3 ft</span><span id="hWl"></span><span>150 ft</span></div>
+        <div class="patRow" id="feedHRow" style="margin-top:8px" hidden>
+          <b>Feed point height</b>
+          <span><input type="number" id="hfFt" min="1" max="500" step="any" title="How high the transformer end of the wire is. Lower than the far end: the wire slopes up from the feed point. Higher: it slopes down from a high feed point."> ft <button id="hfSame" title="A level wire: feed point and far end at the same height">Level</button></span>
+        </div>
+        <input type="range" id="hfR" min="3" max="150" step="0.5" aria-label="Feed point height above ground, 3 to 150 feet" hidden>
+        <div class="ends" id="hfEnds" hidden><span>3 ft</span><span id="hfSay"></span><span>150 ft</span></div>
       </div>
       <div class="patRow" style="margin-top:10px">
-          <b>Top view angle</b>
-          <span><input type="number" id="pElN" min="1" max="89" step="1"> ° <button id="pElAuto">Use strongest</button></span>
+          <b title="The top view is a slice through the pattern at one angle above the horizon. This sets which angle.">Top view shows the signal at</b>
+          <span><input type="number" id="pElN" min="1" max="89" step="1"> ° up <button id="pElAuto">Use strongest</button></span>
         </div>
         <input type="range" id="pEl" min="1" max="89" step="1" style="width:100%" aria-label="Angle above the horizon for the top view, 1 to 89 degrees">
         <div class="ends"><span>1° horizon</span><span id="pElSay"></span><span>89° overhead</span></div>
@@ -398,7 +450,7 @@
         <ul>
           <li>The blue shape shows where the signal goes. The further it reaches from the middle, the stronger the signal in that direction. The outer ring is the strongest direction; the dashed rings are half and one tenth of that power.</li>
           <li><b>Side view</b> looks at the antenna from the side, along its strongest direction. It shows the take-off angle: how far above the horizon the signal leaves.</li>
-          <li><b>Top view</b> looks down from above, at that take-off angle. The orange line is the wire.</li>
+          <li><b>Top view</b> looks down from above and shows a slice of the pattern: how strong the signal is in each compass direction at one angle above the horizon. That angle is the "Top view shows the signal at" setting, and the camera mark on the side view shows where that slice is. It follows the strongest angle unless you set it, for example to 10° to see what goes out low for long distance. The orange line is the wire.</li>
           <li>The wire is taken as straight and level, over flat ground that reflects perfectly. Real soil softens the dips and weakens very low angles, most of all for verticals.</li>
           <li><b>Gain</b> compares the strongest direction with the same power spread evenly in all directions (dBi), or with a half-wave dipole (dBd, 2.15 less). Coil and ground loss set under "2. Antenna" are included. Loss in the coax is not.</li>
           <li>Yagi, loop and slot patterns are typical shapes. The inverted V has straight legs and its height is the top. The ground plane's height is its feed point. The Yagi assumes evenly spaced elements, the loop is a square standing upright or lying flat, and the slot sits in a sheet with no ground. Their settings are under "2. Antenna".</li>
@@ -496,6 +548,7 @@
       <div id="patPlots" hidden>
         <p id="patMidSay"></p>
         <p id="patGainMid" style="margin:4px 0 8px;font-weight:600"></p>
+      <details class="info gainBox"><summary>How this gain is worked out</summary><div class="gainHow"></div></details>
         <figure>
           <figcaption><b>Side view</b> <span id="patElCap"></span></figcaption>
           <svg id="patEl" viewBox="-1.2 -1.14 2.4 1.3" role="img" aria-label="Radiation pattern seen from the side: strength against angle above the horizon"></svg>
@@ -837,6 +890,15 @@ function antennaZ(m, fMHz, len, a) {
     const c0 = 306.3 / fMHz;
     return { R: 115 * (len / c0) ** 2, X: 2 * 8 * 115 * (len / c0 - 1) };
   }
+  if (m.t === 'magloop') {                     // small transmitting loop, tuned by a capacitor and fed through a coupling loop
+    // len = circumference. Radiation resistance 197 (C/wavelength)^4, copper loss from the skin effect, and the loop's
+    // inductance. The capacitor is set to resonate it at m.f0; the coupling is taken as a perfect match there.
+    const MU = 4e-7 * Math.PI, r = len / (2 * Math.PI), f0 = m.f0 || fMHz, Lh = MU * r * (Math.log(8 * r / a) - 2);
+    const rr = f => 197 * (len * f / C_M_MHZ) ** 4, rl = f => len / (2 * Math.PI * a) * Math.sqrt(Math.PI * f * 1e6 * MU / 5.8e7);
+    const w = 2 * Math.PI * fMHz * 1e6, w0 = 2 * Math.PI * f0 * 1e6, r0 = rr(f0) + rl(f0), k = 50 / r0;
+    return { R: k * (rr(fMHz) + rl(fMHz)), X: k * (w * Lh - w0 * w0 * Lh / w), Rrad: rr(fMHz), Rloss: rl(fMHz), Rgnd: 0,
+      Lh, C: 1 / (w0 * w0 * Lh), Q: w0 * Lh / r0 };
+  }
   if (m.t === 'dual') {                        // dual-band whip with a phasing coil, as the coax sees it after the base match
     // The base match is taken as ideal for the standard dimensions (m.len0, m.pos0, m.coil0) at the middle of each band:
     // a part across the feed point that cancels the leftover reactance there, then a transformer to 50 ohms.
@@ -914,7 +976,7 @@ const el = (name, attrs, text) => {
 };
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-const S = { f: 14.2, vf: 0.66, z0: 50, R: 73, X: 0, len: 0, loss: 0, cable: 'ideal', preset: '0', antLen: 10, h: 30 / FT_PER_M, q: 200, span: 0.05, patEl: null, rg: 0, swMatch: null, f0: 14.2, coilLen: 0, wire: 'w14', vAngle: 120, yagiN: 3, yagiD: 0.2, slotEdge: 35, loopFlat: false, dbPos: 50, dbCoil: 0.25 };
+const S = { f: 14.2, vf: 0.66, z0: 50, R: 73, X: 0, len: 0, loss: 0, cable: 'ideal', preset: '0', antLen: 10, h: 30 / FT_PER_M, q: 200, span: 0.05, patEl: null, rg: 0, swMatch: null, f0: 14.2, coilLen: 0, wire: 'w14', vAngle: 120, yagiN: 3, yagiD: 0.2, slotEdge: 35, loopFlat: false, dbPos: 50, dbCoil: 0.25, hFeed: null };
 
 // Antenna types. With m: impedance is worked out from the length (d = typical length in free-space
 // wavelengths, r = slider range, res = snap the typical length to the nearest X = 0). Without m: fixed R and X.
@@ -966,6 +1028,10 @@ const LOADS = {
     { n: 'Full-wave loop (quad or delta)', m: { t: 'loop' }, d: 1.022, res: 1, r: [0.85, 1.25], what: 'total wire around the loop',
       note: 'About 115 Ω at resonance. Usually fed through a quarter wave of 75 Ω coax: pick RG-6 under Coax and set a quarter wavelength to watch it bring the radio to 50 Ω. Rule-of-thumb model, only near one wavelength of wire.' },
   ],
+  'Small loops': [
+    { n: 'Magnetic loop (small tuned loop)', m: { t: 'magloop' }, d: 0.15, r: [0.03, 0.3], what: 'all the way round the loop',
+      note: 'A loop of tubing much smaller than a wavelength (often about 3 ft across), tuned with a capacitor and fed through a small coupling loop. It is retuned for every frequency, which is assumed here: the SWR graph shows how very narrow each tuning is. Thicker tubing wastes less. Copper loss only: real ones lose more in the capacitor and joints.' },
+  ],
   'Slots': [
     { n: 'Slot antenna, fed at the centre', m: { t: 'slot', feed: 0.5 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot',
       note: 'A half-wave slot cut in a metal sheet: the mirror image of a dipole. Fed across the middle it is about 500 Ω, and it behaves backwards: too long reads capacitive. Mostly a VHF and up antenna. Assumes a large sheet.' },
@@ -1010,7 +1076,8 @@ const isVert = p => LOADS['Verticals'].includes(p);
 const multiBand = p => !!(p.multi || p.m.t === 'endfed');        // types people do use on several bands
 // The model with the user's settings folded in: coil Q, the frequency the coil was chosen for, ground loss.
 // A loading coil is chosen to tune one length (S.coilLen) on one frequency (S.f0), and then stays that coil.
-function antM(p) {
+function antM(p, tuneF) {
+  if (p.m.t === 'magloop') return { ...p.m, f0: tuneF || S.f };       // the capacitor is tuned to the frequency in use
   if (p.m.t === 'dual') return { ...p.m, pos: S.dbPos / 100, coil: S.dbCoil, rg: S.rg };
   if (p.m.t !== 'loaded') return isVert(p) ? { ...p.m, rg: S.rg } : p.m;
   const f0 = S.f0 || S.f, l0 = C_M_MHZ / f0;
@@ -1026,13 +1093,13 @@ function recoil(p) {
 // The inductance (henries, per coil) that would tune the present length on this frequency.
 function coilFor(p) { const z = antZ(p, S.f, S.antLen); return (z.Xcoil - z.X) / (p.m.dip ? 2 : 1) / (2 * Math.PI * S.f * 1e6); }
 const uH = h => fmtComp({ type: 'L', value: h }).replace(' coil (inductor)', '');
-const antZ = (p, f, L) => antennaZ(antM(p), f, L * WIRES[S.wire].k, WIRES[S.wire].a);
+const antZ = (p, f, L, tuneF) => antennaZ(antM(p, tuneF), f, L * WIRES[S.wire].k, WIRES[S.wire].a);   // tuneF: magnetic loop tuned to another frequency
 const antMode = () => !!(cur() && cur().m);
 // Lengths (metres) this type's model can answer for at frequency f. The length the user set is never changed to
 // fit: outside this range the page says so and shows an open circuit.
 function validRange(p, f) {
   const l0 = C_M_MHZ / f;
-  return p.m.t === 'loop' ? [p.r[0] * l0, p.r[1] * l0] : [Math.max(0.02, 0.001 * l0), 60 * l0];
+  return p.m.t === 'loop' || p.m.t === 'magloop' ? [p.r[0] * l0, p.r[1] * l0] : [Math.max(0.02, 0.001 * l0), 60 * l0];
 }
 // Length (metres) where this antenna has no reactance. Single-band types: the one near the typical length.
 // Types used on several bands: the resonance nearest `near` (default: the current length), so a wire on a harmonic
@@ -1305,12 +1372,14 @@ function render() {
     setNum('antFt', +(S.antLen * FT_PER_M).toFixed(S.antLen * FT_PER_M < 3 ? 3 : 2)); setNum('antM', +S.antLen.toFixed(3));
     $('antWhat').textContent = `(${p.what})`;
     $('antMeans').textContent = lengthMeans(p, S.antLen);
+    if (p.m.t === 'magloop') $('antMeans').dataset.eq = EQ_MAGLOOP; else $('antMeans').removeAttribute('data-eq');
     const best = bestLength(p), [vlo, vhi] = validRange(p, S.f), wl = `${(S.antLen / l0).toFixed(3)} wavelengths. `;
     $('antRes').style.display = res || best ? '' : 'none';
     $('antRes').textContent = best ? `Best length for the ${best.n} selected bands` : 'Trim to resonance';
     $('antOut').textContent = !modelOk
       ? `${wl}Not modelled: on this band the page can only work out this antenna type between ${lenName(vlo)} and ${lenName(vhi)}. The chart shows an open circuit.`
       : wl + (coilOff ? (canCoil ? `The loading coil was chosen to tune ${lenName(S.coilLen)} on ${+(S.f0 || S.f).toPrecision(4)} MHz, so here the antenna is far from resonance.` : 'At this length the antenna needs no loading coil: pick a full-size type instead.')
+        : p.m.t === 'magloop' ? 'A magnetic loop is not trimmed to length: its capacitor is retuned for each frequency, which is assumed here.'
         : !res ? 'This type is not resonant anywhere near this length.'
         : (many ? `Nearest resonant length: ${lenName(res)} (${(res / l0).toFixed(2)} wavelengths). ` : `Resonant at about ${lenName(res)}. `) +
           (Math.abs(off) < 0.15 ? 'You are right on it.' : `You are ${Math.abs(off).toFixed(1)}% too ${off > 0 ? 'long' : 'short'}.` + (loaded ? ' Trim it, or choose a coil to suit this length.' : ''))) +
@@ -1622,6 +1691,8 @@ $('presets').addEventListener('change', e => {
     if (!(S.f >= 144 && S.f <= 148) && !(S.f >= 420 && S.f <= 450)) S.f = 146;
     bandSel.clear(); bandSel.add(146); bandSel.add(446);
   }
+  if (p && p.m && p.m.t === 'magloop') S.wire = 't50';      // these are made of tubing
+  S.hFeed = null;
   if (p && p.m) { S.antLen = typicalLen(p); S.coilLen = S.antLen; }
   if (p && /^Low dipole/.test(p.n)) S.h = clamp(0.1 * C_M_MHZ / S.f, 0.3, 152.4);      // this type means a wire about a tenth of a wavelength up
   else if (p) { S.R = p.R === null ? S.z0 : p.R; S.X = p.X; }
@@ -1704,7 +1775,7 @@ for (const [id, kind] of [['play', 'coax'], ['antPlay', 'ant']]) $(id).addEventL
 function bandRow(f) {
   const p = cur(), c = CABLES[S.cable];
   let z = { R: S.R, X: S.X };
-  if (p && p.m) { const [lo, hi] = validRange(p, f); if (S.antLen < lo || S.antLen > hi) return null; z = antZ(p, f, S.antLen); }
+  if (p && p.m) { const [lo, hi] = validRange(p, f); if (S.antLen < lo || S.antLen > hi) return null; z = antZ(p, f, S.antLen, f); }
   if (!isFinite(z.R) || !isFinite(z.X)) return null;
   const loss = c ? c.k1 * Math.sqrt(f) + c.k2 * f : S.loss;
   const gL = gammaFromZ(Math.max(0, z.R), z.X, S.z0), gIn = gammaAt(gL, S.len, wavelength(f, S.vf), alphaNpPerM(loss));
@@ -1721,7 +1792,7 @@ function renderBands() {
   const p = cur(), td = (tr, t) => { const c = document.createElement('td'); c.textContent = t; tr.append(c); return c; };
   $('bandHint').textContent = p && p.m
     ? `Your ${p.n.toLowerCase()} stays ${lenName(S.antLen)} long and the coax stays ${(S.len * FT_PER_M).toFixed(1)} ft. This is how that one setup behaves on each band.` +
-      (multiBand(p) ? '' : p.m.t === 'loop' ? ' The loop model only holds near one wavelength of wire, so other bands show a dash.' : ' This is a single-band design, so expect the other bands to be far off.')
+      (multiBand(p) ? '' : p.m.t === 'magloop' ? ' A magnetic loop is retuned for every band, so each band is shown with its capacitor set for it. A dash means the loop is too big or too small for that band.' : p.m.t === 'loop' ? ' The loop model only holds near one wavelength of wire, so other bands show a dash.' : ' This is a single-band design, so expect the other bands to be far off.')
     : 'This load is a fixed R and X, so only the coax changes from band to band.';
   $('idealNote').hidden = S.loss > 0;
   const ghosts = [];
@@ -1832,7 +1903,136 @@ const LESSON = [
     x: 'A resonant dipole is about 70 Ω, so on 50 Ω coax the SWR is about 1.4 : 1. That is a good match as it is, which is why no coil or tuner is needed. Because the antenna is resonant and close to the coax impedance, the coax length hardly matters: slide it and see. Use whatever length reaches. Mounting the dipole lower, or as an inverted V, pulls it closer to 50 Ω and shifts the tuning a little, so check it once more at its final height.',
     live: (gL, gIn) => `With this coax the radio would show SWR ${fmtSwr(swr(gIn))}, which is ${verdict(mag(gIn))}.` },
 ];
-const GUIDES = { guide: STEPS, dipole: LESSON };
+
+// ---- lesson: sizing a loading coil for a short whip ----------------------
+const WHIP_I = LOAD_LIST.findIndex(p => p.n === 'Loaded mobile whip'), EFHW_I = LOAD_LIST.findIndex(p => p.m && p.m.t === 'endfed' && p.m.ratio === 49);
+const pickPreset = i => { $('presets').value = i; $('presets').dispatchEvent(new Event('change')); };
+const coilNow = () => coilFor(cur()) * 1e6;                    // microhenries that would tune the present whip on this frequency
+// Wheeler's formula for a single-layer coil, solved for the number of turns: d = diameter in inches, tpi = turns per inch
+const turnsFor = (L, d, tpi) => { const k = 40 / tpi; return (k * L + Math.sqrt(k * k * L * L + 72 * d * d * d * L)) / (2 * d * d); };
+const setWhip = m => { S.antLen = m; recoil(cur()); };
+const COIL = [
+  { t: 'Pick the band for your whip', grp: ['band'],
+    enter: () => { if (S.f > 30) S.f = 7.15; pickPreset(WHIP_I); },
+    x: 'A whip much shorter than a quarter wave cannot tune itself: it looks like a small capacitor. A loading coil cancels that, and this lesson works out how big the coil must be. Start with the band you want the whip to work on.',
+    live: () => `On ${mhz(S.f)} a full-size quarter-wave whip would be ${ft1(C_M_MHZ / S.f / 4)} tall. A mobile whip is a fraction of that, which is why it needs a coil.` },
+  { t: 'Set the whip length and choose the coil', spot: 'chartPanel', grp: ['ant'],
+    enter: () => { pickPreset(WHIP_I); },
+    x: 'Enter how long your whip is, base to tip, not counting the coil. Then choose the coil that tunes that length: the orange dot drops onto the centre line of the chart, which means resonant. Try a shorter and a longer whip and watch the coil size change: the shorter the whip, the bigger the coil.',
+    acts: () => [['Choose the coil for this length', () => recoil(cur())], ['Try a 4 ft whip', () => setWhip(4 / FT_PER_M)], ['Try an 8 ft whip', () => setWhip(8 / FT_PER_M)]],
+    live: () => `A ${ft2(S.antLen)} whip on ${mhz(S.f)} needs a coil of about ${uH(coilNow() / 1e6)}. ` +
+      (Math.abs(S.X) < 5 ? 'With that coil in place it is tuned: the reactance is close to zero.' : `With the coil it has now it reads X = ${fx(S.X, 0)} Ω, so it is off tune. Choose the coil again.`) },
+  { t: 'See what the coil costs you', spot: 'chartPanel', grp: ['ant'],
+    x: 'No coil is perfect. Its quality is called Q: a thin coil on a small form might be 50, a big air-wound coil 300 or more. The coil\'s loss and the loss in the mount and ground share the power with the antenna. Slide "Coil Q" and "Ground and mount loss" under the antenna controls and watch how much of your power is actually radiated.',
+    live: () => $('qOut').textContent },
+  { t: 'Check how narrow it is', spot: 'meters', grp: ['ant'],
+    x: 'A short whip with a big coil only covers a small slice of the band before the SWR climbs. The graph on the right shows that slice: the green markers are where the SWR passes 2 : 1. A longer whip (smaller coil) covers more. A higher Q covers less but puts out more signal. Outside the slice you retune: a tap on the coil, a longer or shorter tip, or a tuner.',
+    live: () => $('swSay').textContent },
+  { t: 'Wind the coil', grp: ['ant'],
+    x: 'For a single-layer coil, Wheeler\'s formula gives the inductance: µH = (d × n)² ÷ (18 × d + 40 × l), with d the coil diameter and l its length in inches, and n the number of turns. Wind a few turns more than the answer, then remove turns or move a tap until the SWR dip lands on your frequency. More turns moves the dip lower in frequency.',
+    live: () => { const L = coilNow(), a = turnsFor(L, 2, 10), b = turnsFor(L, 1.5, 10);
+      return L > 0 ? `For ${uH(L / 1e6)}: about ${Math.ceil(a)} turns on a 2 in form at 10 turns per inch (${(a / 10).toFixed(1)} in long), or ${Math.ceil(b)} turns on a 1.5 in form (${(b / 10).toFixed(1)} in long).` : 'At this length the whip needs no coil.'; } },
+];
+
+// ---- lesson: placing an end-fed half-wave with a 49 : 1 transformer -------
+const setH = (far, feed) => { S.h = clamp(far, 0.3, 152.4); S.hFeed = feed == null ? null : clamp(feed, 0.3, 152.4); S.patEl = null; };
+const patLine = () => `Strongest: ${$('tabPat').textContent}. ${$('patGain').textContent.split('. ')[0]}.`;
+const EFHW = [
+  { t: 'Pick the lowest band you want', grp: ['band'],
+    enter: () => { if (S.f > 15) S.f = 7.15; bandSel.clear(); bandSel.add(S.f); pickPreset(EFHW_I); S.hFeed = null; },
+    x: 'An end-fed half-wave is one wire, half a wavelength long on its lowest band, fed at one end through a 49 : 1 transformer. The same wire also works on the bands at 2, 4 and more times that frequency, which is why it is popular. Start with the lowest band you want.',
+    live: () => `On ${mhz(S.f)} the wire is about ${ft1(typicalLen(LOAD_LIST[EFHW_I]))} long.` },
+  { t: 'Cut one length for all your bands', spot: 'chartPanel', grp: ['ant'],
+    x: 'Tick the higher bands you also want, then let the page find the one wire length that suits them best. The harmonics of a real wire never line up exactly, so this is a compromise, and the transformer box usually has a small part inside to help.',
+    acts: () => [
+      ['Tick the bands this wire also covers', () => { for (let k = 2; k <= 8; k++) { const b = ALL_BANDS.find(b => Math.abs(b[1] / (k * S.f) - 1) < 0.065 && b[1] <= 30); if (b) bandSel.add(b[1]); } }],
+      ['Use the best length', () => { const b = bestLength(cur()); if (b) S.antLen = b.len; }]],
+    live: () => { const b = bestLength(cur()); return b ? `${b.n} bands ticked. Best single length: ${ft2(b.len)}, with the SWR at the antenna between ${fmtSwr(Math.min(...b.swrs))} and ${fmtSwr(Math.max(...b.swrs))}. The wire is now ${ft2(S.antLen)}.` : `Only one band is ticked. The wire is ${ft2(S.antLen)}.`; } },
+  { t: 'Height decides where the signal goes', pat: true, grp: ['ant'],
+    enter: () => { S.hFeed = null; S.patEl = null; },
+    x: 'The middle panel now shows the radiation pattern. A level wire lower than about a quarter wave sends most of its signal straight up, which is good for contacts within a few hundred miles. Around half a wave up, the signal leaves at a low angle, which is what long distance needs. Slide "Far end height" under the antenna controls, or use the buttons.',
+    acts: () => { const l = C_M_MHZ / S.f; return [[`Low: ${ft1(l / 8)} up`, () => setH(l / 8)], [`Quarter wave up: ${ft1(l / 4)}`, () => setH(l / 4)], [`Half wave up: ${ft1(l / 2)}`, () => setH(l / 2)]]; },
+    live: patLine },
+  { t: 'Feed point high or low', pat: true, grp: ['ant'],
+    x: 'Few people can hang the whole wire level. The two usual ways are a low feed point at the house with the wire sloping up to a tree, or a high feed point on a mast or balcony with the wire sloping down. Set "Feed point height" and "Far end height" to match your place, and compare the patterns. A slope fills in the dips off the ends of the wire.',
+    acts: () => { const hi = Math.min(35, Math.round(6 + 0.35 * S.antLen * FT_PER_M));      // a gentle slope for this wire, about 20°
+      return [[`Low feed 6 ft, far end ${hi} ft`, () => setH(hi / FT_PER_M, 6 / FT_PER_M)], [`High feed ${hi} ft, far end 8 ft`, () => setH(8 / FT_PER_M, hi / FT_PER_M)], [`Level at ${hi} ft`, () => setH(hi / FT_PER_M)]]; },
+    live: patLine },
+  { t: 'Check the other bands', pat: true, grp: ['ant', 'band'],
+    x: 'The outlines on the plots are the other bands you ticked, on the same wire at the same height. On a higher band the wire is more wavelengths long and more wavelengths up, so the pattern breaks into more lobes at lower angles. Click a band to make it the filled shape. If one band matters most, set the heights for that band.',
+    live: () => [...$('patBands').children].map(c => c.textContent.trim()).join('. ') },
+  { t: 'Connect the coax', spot: 'meters', grp: ['coax'],
+    x: 'The transformer brings the wire close to 50 Ω on each band, so the coax length does not need to be anything special: slide it and see. One real-world point the page does not model: the outside of the coax acts as the other half of this antenna, so use at least 25 ft of it or add a short counterpoise wire, and a choke near the radio keeps signal out of the shack.',
+    live: (gL, gIn) => `With this coax the radio would show SWR ${fmtSwr(swr(gIn))} on ${mhz(S.f)}, which is ${verdict(mag(gIn))}.` },
+];
+
+// ---- lesson: how much power the coax loses ---------------------------------
+const OPEN_I = LOAD_LIST.findIndex(p => p.n === 'Open end'), YAGI_I = LOAD_LIST.findIndex(p => /^Yagi/.test(p.n));
+const setCable = k => { $('cables').value = k; $('cables').dispatchEvent(new Event('change')); };
+const per100 = () => { const c = CABLES[S.cable]; return c ? c.k1 * Math.sqrt(S.f) + c.k2 * S.f : S.loss; };
+const lossLine = () => `Coax loss: ${$('oLoss').textContent}. ${$('oReach').textContent} of the radio's power reaches the antenna.`;
+const toBand = f => { S.f = f; if (antMode()) S.antLen = typicalLen(cur()); };
+const COAX = [
+  { t: 'Start with a good antenna', grp: ['band'],
+    enter: () => { pickPreset(0); if (!S.cable || S.cable === 'ideal') setCable('rg58'); },
+    x: 'Coax turns part of your power into heat. How much depends on the cable, its length, the frequency, and how well the antenna is matched. This lesson starts with a resonant dipole, so at first only the cable matters. Pick the band you use.',
+    live: () => `On ${mhz(S.f)}, ${CABLES[S.cable] ? CABLES[S.cable].name : 'this cable'} loses about ${per100().toFixed(2)} dB in every 100 ft when the antenna is matched.` },
+  { t: 'Your cable and its length', spot: 'chartPanel', grp: ['coax'],
+    x: 'Choose the cable you have and set how long it is. "Coax loss" and "Reaches antenna" under the chart are the answer. As a guide, 1 dB means about 20% of the power is gone, and 3 dB means half. Thicker cable loses less.',
+    acts: () => [['RG-58', () => setCable('rg58')], ['RG-8X', () => setCable('rg8x')], ['RG-213', () => setCable('rg213')], ['LMR-400', () => setCable('lmr400')], ['Make it 100 ft', () => { S.len = 100 / FT_PER_M; }]],
+    live: lossLine },
+  { t: 'A poor match makes it worse', spot: 'chartPanel', grp: ['ant'],
+    x: 'The loss so far assumed a matched antenna. When the antenna is off, part of the power bounces back and forth along the coax and is charged the cable\'s loss on every trip. Make the dipole too long and compare "Reaches antenna" with before. On short, good coax the extra loss is small; on long, thin coax it adds up.',
+    acts: () => [['Make the antenna 20% too long', () => { S.antLen = typicalLen(cur()) * 1.2; }], ['Make it 50% too long', () => { S.antLen = typicalLen(cur()) * 1.5; }], ['Back to resonant', () => { S.antLen = typicalLen(cur()); }]],
+    live: () => `SWR at the antenna: ${$('oSwrL').textContent}. ${lossLine()}` },
+  { t: 'Loss hides a bad antenna', spot: 'meters', grp: ['coax'],
+    enter: () => { S.antLen = typicalLen(cur()) * 1.2; },
+    x: 'Lossy coax weakens the reflected power on its way back, so the SWR at the radio looks better than the SWR at the antenna. A good reading in the shack on a long thin cable does not prove the antenna is good. The dipole here is still 20% too long. Lengthen the coax and watch the two SWR figures drift apart.',
+    acts: () => [['Make the coax 300 ft', () => { S.len = 300 / FT_PER_M; }], ['Make it 50 ft', () => { S.len = 50 / FT_PER_M; }]],
+    live: () => `SWR at the antenna: ${$('oSwrL').textContent}. SWR the radio shows: ${$('oSwr').textContent}. ${$('oReach').textContent} of the power reaches the antenna.` },
+  { t: 'Higher bands lose more', spot: 'chartPanel', grp: ['band', 'coax'],
+    enter: () => { S.antLen = typicalLen(cur()); },
+    x: 'The same cable loses more as the frequency goes up. A run that is fine on 40 m can waste most of your power on 70 cm, which is why VHF and UHF stations use thick, low-loss cable and keep it short. Try other bands with the same cable and length.',
+    acts: () => [['Try 40 m', () => toBand(7.15)], ['Try 10 m', () => toBand(28.4)], ['Try 2 m', () => toBand(146)], ['Try 70 cm', () => toBand(446)]],
+    live: () => `On ${mhz(S.f)}: ${per100().toFixed(2)} dB per 100 ft. ${lossLine()}` },
+  { t: 'Measure your own coax', spot: 'chartPanel', grp: ['coax'],
+    x: 'Catalogue figures are for new cable; old or wet cable is worse. To measure yours, disconnect the antenna so the far end is open, and read the return loss at the radio end with an analyzer. With nothing connected, everything comes back, having gone through the cable twice. So the cable loss is half the return loss. If that is well above the catalogue figure, replace the cable.',
+    acts: () => [['Disconnect the antenna (open end)', () => pickPreset(OPEN_I)], ['Reconnect the dipole', () => pickPreset(0)]],
+    live: () => { const rl = parseFloat($('oRl').textContent);
+      return S.preset == OPEN_I ? (isFinite(rl) ? `With the far end open, the return loss at the radio end is ${rl.toFixed(1)} dB. Half of that, ${(rl / 2).toFixed(2)} dB, is the loss of this coax.` : 'With the far end open, everything comes back: this cable is set as loss-free.')
+        : 'Press "Disconnect the antenna" to see what an analyzer would read with the far end open.'; } },
+];
+
+// ---- lesson: getting the most gain -----------------------------------------
+let lastGain = null;                                          // dBi of the pattern last drawn (over ground when there is one)
+const sgn = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
+const GAIN = [
+  { t: 'What gain is', pat: true, grp: ['band'],
+    enter: () => { if (S.f > 60) S.f = 14.2; pickPreset(0); S.patEl = null; S.hFeed = null; },
+    x: 'An antenna cannot make power. Gain means squeezing the power you have into fewer directions, so more of it goes where you want. It is given in dBi (against power spread evenly everywhere) or dBd (against a dipole): 3 dB is double the power, 6 dB is four times. This lesson starts with a plain dipole. Pick your band.',
+    live: patLine },
+  { t: 'Height is the cheapest gain', pat: true, grp: ['ant'],
+    x: 'The ground reflects your signal. At the right height the reflection adds to the direct signal and can give up to 6 dB, and it also sets the angle the signal leaves at. Try the heights and watch both the gain and the angle. For long distance, the angle matters as much as the gain figure.',
+    acts: () => { const l = C_M_MHZ / S.f; return [[`Low: ${ft1(l / 8)} up`, () => setH(l / 8)], [`Half wave up: ${ft1(l / 2)}`, () => setH(l / 2)], [`One wave up: ${ft1(l)}`, () => setH(l)]]; },
+    live: patLine },
+  { t: 'Gain only helps where it points', pat: true, grp: ['ant'],
+    x: 'The gain figure is for the strongest direction only. The top view shows the signal at one angle above the horizon, marked by the camera on the side view. Set it to 10° to see what you send toward far-away stations, and note which compass directions are weak. A wire\'s strongest directions are at right angles to it, so turn the wire to face where you want to talk.',
+    acts: () => [['Look at 10° up', () => { S.patEl = 10; }], ['Look at 30° up', () => { S.patEl = 30; }], ['Follow the strongest angle', () => { S.patEl = null; }]],
+    live: () => `Top view ${$('patAzCap').textContent}.` },
+  { t: 'Add elements for real gain', pat: true, grp: ['ant'],
+    enter: () => { pickPreset(YAGI_I); S.patEl = null; },
+    x: 'A Yagi puts extra elements in front of and behind the fed one, so the signal goes one way instead of two. Each time you double the number of elements you gain roughly 2 to 3 dB, and the beam gets narrower, so it has to be aimed. Try different numbers of elements.',
+    acts: () => [2, 3, 5, 8].map(n => [`${n} elements`, () => { S.yagiN = n; }]),
+    live: patLine },
+  { t: 'Do not give it back in the coax', pat: true, grp: ['coax'],
+    enter: () => { if (!S.cable || S.cable === 'ideal') setCable('rg58'); },
+    x: 'Every dB lost before the antenna comes straight off the gain. Loss in the coax, in a loading coil or in a poor ground all count the same. Compare cables and lengths: a few dB of coax loss can cancel the gain of a bigger antenna.',
+    acts: () => [['RG-58', () => setCable('rg58')], ['LMR-400', () => setCable('lmr400')], ['Make the coax 100 ft', () => { S.len = 100 / FT_PER_M; }], ['Make it 25 ft', () => { S.len = 25 / FT_PER_M; }]],
+    live: () => { const r = parseFloat($('oReach').textContent), lost = r > 0 ? -10 * Math.log10(r / 100) : Infinity;
+      return lastGain == null || !isFinite(lost) ? lossLine() : `Antenna gain ${sgn(lastGain)} dBi, less ${lost.toFixed(1)} dB lost on the way there (coax loss plus any mismatch), leaves a net ${sgn(lastGain - lost)} dBi. ${$('oReach').textContent} of the power reaches the antenna.`; } },
+];
+const GUIDES = { guide: STEPS, dipole: LESSON, coil: COIL, efhw: EFHW, coax: COAX, gain: GAIN };
+const LESSON_NAMES = { dipole: 'Dipole lesson', coil: 'Coil lesson', efhw: 'End-fed lesson', coax: 'Coax loss lesson', gain: 'Gain lesson' };
 // ---- what "antenna length" measures for each type, and the sizes of its other parts ------
 function lengthMeans(p, L) {
   const ft = m => lenName(m).split(' (')[0], q = C_M_MHZ / S.f / 4, t = p.m.t, n = p.n;
@@ -1843,6 +2043,8 @@ function lengthMeans(p, L) {
   if (t === 'endfed') return 'The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.';
   if (t === 'bazooka') { const st = L * 0.25 * p.m.vf / 0.486; return `The whole antenna, tip to tip. The coax part in the middle is ${ft(2 * st)} (${ft(st)} each side of the feed point), and a plain wire tail of ${ft(L / 2 - st)} finishes each end.`; }
   if (t === 'loaded' && p.m.dip) return `The whole antenna, tip to tip, with the coils in place. Each leg is ${ft(L / 2)}; the wire wound into the coils is not counted.`;
+  if (t === 'magloop') { const z = antZ(p, S.f, L), eff = z.Rrad / (z.Rrad + z.Rloss), v = Math.sqrt(100 / (z.Rrad + z.Rloss)) * 2 * Math.PI * S.f * 1e6 * z.Lh * Math.SQRT2;
+    return `All the way round the loop: as a circle it is ${ft(L / Math.PI)} across. On this frequency the tuning capacitor is about ${z.C * 1e12 < 10 ? (z.C * 1e12).toFixed(1) : Math.round(z.C * 1e12)} pF, with about ${v >= 1000 ? (v / 1000).toFixed(1) + ' kV' : Math.round(v) + ' V'} across it at 100 W. About ${eff < 0.095 ? (eff * 100).toFixed(1) : Math.round(eff * 100)}% of the power is radiated; the rest heats the tubing.`; }
   if (t === 'dual') return `The whip from its base to its tip, with the phasing coil in place (${ft(L * S.dbPos / 100)} up). The wire wound into the coil and the matching parts in the base are not counted.`;
   if (t === 'loaded') return 'The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.';
   if (LOADS['Verticals'].includes(p)) return /whip/i.test(n)
@@ -1874,7 +2076,8 @@ function renderSweep() {
   }
   for (const b of $('swSpan').children) b.setAttribute('aria-pressed', +b.dataset.s === S.span);
   // the sweep: this antenna, at this length, with this coax, at every frequency in the window
-  const N = 200, f1 = S.f * (1 - S.span), f2 = S.f * (1 + S.span), NONE = { R: NaN, X: NaN };
+  const magL = ant && p.m.t === 'magloop', span = S.span * (magL ? 0.1 : 1);       // a magnetic loop's dip is so narrow the window is zoomed in ten times
+  const N = 200, f1 = S.f * (1 - span), f2 = S.f * (1 + span), NONE = { R: NaN, X: NaN };
   const zAt = f => {
     if (!ant) return { R: S.R, X: S.X };
     const [lo, hi] = validRange(p, f);
@@ -1913,7 +2116,7 @@ function renderSweep() {
     g.append(el('line', { class: 'ax', x1: 34, x2: 392, y1: Y(sw), y2: Y(sw) }));
     g.append(el('text', { x: 29, y: Y(sw) + 4, 'text-anchor': 'end' }, sw === SW_TOP ? '6+' : String(sw)));
   }
-  const dp = S.span < 0.03 ? 3 : S.f < 3 ? 3 : S.f < 100 ? 2 : S.f < 1000 ? 1 : 0;
+  const dp = span < 0.03 ? 3 : S.f < 3 ? 3 : S.f < 100 ? 2 : S.f < 1000 ? 1 : 0;
   for (let i = 0; i <= 4; i++) {
     const f = f1 + (f2 - f1) * i / 4;
     g.append(el('line', { class: 'ax', x1: X(f), x2: X(f), y1: 12, y2: 176 }));
@@ -1949,10 +2152,10 @@ function renderSweep() {
   }
   const pre = matched ? `Shown as if a transformer or matching section at the feed point matched the antenna's ${ohms(rDip)} Ω to the ${ohms(S.z0)} Ω line${loaded ? ', which is how these are usually set up' : ''}. `
     : wantMatch ? 'There is no resonance in this window to match, so this is shown as connected. ' : '';
-  const low = `${pre}Lowest SWR at the radio is ${fmtSwr(v[iMin][0])} at ${fm(fs[iMin])}.`;
+  const low = `${magL ? `This window is zoomed in ten times (±${+(span * 100).toFixed(2)}%) because a magnetic loop tunes so sharply. ` : ''}${pre}Lowest SWR at the radio is ${fmtSwr(v[iMin][0])} at ${fm(fs[iMin])}.`;
   $('swSay').textContent = v[iMin][0] > 2 ? `${low} It never gets under 2 : 1 in this window.` + (!wantMatch && reson ? ' Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.' : '')
-    : a === 0 && b === N ? `${low} It stays under 2 : 1 across this whole window.`
-    : a === 0 || b === N ? `${low} Under 2 : 1 ${a === 0 ? 'up to ' + fm(eB) : 'from ' + fm(eA)}; the rest is outside this window.`
+    : eA == null && eB == null ? `${low} It stays under 2 : 1 across this whole window.`
+    : eA == null || eB == null ? `${low} Under 2 : 1 ${eA == null ? 'up to ' + fm(eB) : 'from ' + fm(eA)}; the rest is outside this window.`
     : `${low} Under 2 : 1 from ${fm(eA)} to ${fm(eB)}, which is ${wide(eB - eA)} wide.`;
 }
 $('swMatch').addEventListener('click', e => { if (e.target.dataset.k) { S.swMatch = e.target.dataset.k === '1'; render(); } });
@@ -1971,8 +2174,9 @@ function patKind(p) {
   if (/^Yagi/.test(p.n)) return { yagi: true, feed: 0.5 };
   if (p.m.t === 'loop') return { loop: true, flat: S.loopFlat, feed: 0.5 };
   if (p.m.t === 'slot') return { slot: true };
+  if (p.m.t === 'magloop') return { mag: true };
   if (!LOADS['Dipoles and wires'].includes(p)) return null;
-  return { feed: p.m.t === 'endfed' ? 0 : p.m.t === 'ocf' ? p.m.feed : 0.5, invV: /^Inverted V/.test(p.n), low: /^Low dipole/.test(p.n) };
+  return { ef: p.m.t === 'endfed', feed: p.m.t === 'endfed' ? 0 : p.m.t === 'ocf' ? p.m.feed : 0.5, invV: /^Inverted V/.test(p.n), low: /^Low dipole/.test(p.n) };
 }
 const RAD = Math.PI / 180;
 // The middle panel shows either the Smith chart or the pattern plots.
@@ -1987,6 +2191,22 @@ function setMid(v) {
 $('midView').addEventListener('click', e => { if (e.target.dataset.v) setMid(e.target.dataset.v); });
 const flatCache = new Map(), vCache = new Map();
 const cachePut = (m, k, v) => { m.set(k, v); if (m.size > 24) m.delete(m.keys().next().value); return v; };
+// Strength in every direction of a bent or sloping wire, by adding up the current along it. seg: pieces of wire as
+// [x, z, tx, tz, current] in wavelengths, z measured from height h. h = null: free space, else the ground's mirror image is added.
+function segTable(seg, h, eLo) { const t = [];
+      for (let e = eLo; e <= 90; e++) for (let az = 0; az < 360; az += 4) {
+        const rx = Math.cos(e * RAD) * Math.cos(az * RAD), ry = Math.cos(e * RAD) * Math.sin(az * RAD), rz = Math.sin(e * RAD);
+        let ax = 0, bx = 0, az2 = 0, bz = 0;
+        for (const [x, z, tx, tz, c] of seg) {
+          const p1 = 2 * Math.PI * (x * rx + (z + (h || 0)) * rz), c1 = c * Math.cos(p1), s1 = c * Math.sin(p1);
+          ax += c1 * tx; bx += s1 * tx; az2 += c1 * tz; bz += s1 * tz;
+          if (h != null) { const p2 = 2 * Math.PI * (x * rx - (z + h) * rz), c2 = c * Math.cos(p2), s2 = c * Math.sin(p2); ax -= c2 * tx; bx -= s2 * tx; az2 += c2 * tz; bz += s2 * tz; }   // the image: level part reversed, upright part the same
+        }
+        const dr = ax * rx + az2 * rz, di = bx * rx + bz * rz;
+        t.push(Math.sqrt(Math.max(0, ax * ax + bx * bx + az2 * az2 + bz * bz - dr * dr - di * di)));
+      }
+      return (az, e) => { const a = (((az % 360) + 360) % 360) / 4, i = Math.floor(a) % 90, r = (Math.round(clamp(e, eLo, 90)) - eLo) * 90; return t[r + i] + (t[r + (i + 1) % 90] - t[r + i]) * (a - Math.floor(a)); };
+    }
 // The pattern of this antenna on frequency f (MHz): strength in any direction, and where it is strongest.
 function patCalc(p, kind, f) {
   const lam0 = C_M_MHZ / f, hWl = S.h / lam0, L = S.antLen * WIRES[S.wire].k / lam0;
@@ -2036,26 +2256,27 @@ function patCalc(p, kind, f) {
     const M = Math.max(24, Math.ceil(L * 24)), seg = [], cd = Math.cos(droop), sd = Math.sin(droop);
     for (let i = 0; i < M; i++) { const d = (i + 0.5) / M * L / 2, c = Math.sin(2 * Math.PI * (L / 2 - d));
       seg.push([d * cd, -d * sd, cd, -sd, c], [-d * cd, -d * sd, cd, sd, c]); }
-    const build = (h, eLo) => { const t = [];
-      for (let e = eLo; e <= 90; e++) for (let az = 0; az < 360; az += 4) {
-        const rx = Math.cos(e * RAD) * Math.cos(az * RAD), ry = Math.cos(e * RAD) * Math.sin(az * RAD), rz = Math.sin(e * RAD);
-        let ax = 0, bx = 0, az2 = 0, bz = 0;
-        for (const [x, z, tx, tz, c] of seg) {
-          const p1 = 2 * Math.PI * (x * rx + (z + (h || 0)) * rz), c1 = c * Math.cos(p1), s1 = c * Math.sin(p1);
-          ax += c1 * tx; bx += s1 * tx; az2 += c1 * tz; bz += s1 * tz;
-          if (h != null) { const p2 = 2 * Math.PI * (x * rx - (z + h) * rz), c2 = c * Math.cos(p2), s2 = c * Math.sin(p2); ax -= c2 * tx; bx -= s2 * tx; az2 += c2 * tz; bz += s2 * tz; }   // the image: level part reversed, upright part the same
-        }
-        const dr = ax * rx + az2 * rz, di = bx * rx + bz * rz;
-        t.push(Math.sqrt(Math.max(0, ax * ax + bx * bx + az2 * az2 + bz * bz - dr * dr - di * di)));
-      }
-      return (az, e) => { const a = (((az % 360) + 360) % 360) / 4, i = Math.floor(a) % 90, r = (Math.round(clamp(e, eLo, 90)) - eLo) * 90; return t[r + i] + (t[r + (i + 1) % 90] - t[r + i]) * (a - Math.floor(a)); };
-    };
     const key = [L.toFixed(4), droop.toFixed(4), hWl.toFixed(4)].join();
-    [vFree, vGnd] = vCache.get(key) || cachePut(vCache, key, [build(null, -90), build(hWl, 0)]);
+    [vFree, vGnd] = vCache.get(key) || cachePut(vCache, key, [segTable(seg, null, -90), segTable(seg, hWl, 0)]);
+  }
+  // End-fed wire with its feed point at a different height from its far end: a straight sloping wire.
+  let sl = null, slope = 0;
+  const hfWl = kind.ef && S.hFeed != null && Math.abs(S.hFeed - S.h) > 0.05 ? S.hFeed / lam0 : null;
+  if (hfWl != null) {
+    slope = Math.asin(clamp((hWl - hfWl) / L, -1, 1));
+    const key = ['s', L.toFixed(4), slope.toFixed(4), hfWl.toFixed(4)].join();
+    sl = vCache.get(key);
+    if (!sl) {
+      const M = Math.max(24, Math.ceil(L * 24)), seg = [], cs = Math.cos(slope), sn = Math.sin(slope);
+      for (let i = 0; i < M; i++) { const d = (i + 0.5) / M * L; seg.push([d * cs, d * sn, cs, sn, Math.sin(2 * Math.PI * (L - d))]); }
+      sl = cachePut(vCache, key, [segTable(seg, null, -90), segTable(seg, hfWl, 0)]);
+    }
   }
   const dc = kind.dual && dualI(antM(p), f, S.antLen * WIRES[S.wire].k, WIRES[S.wire].a);
   const dT = dc && Array.from({ length: 91 }, (_, e) => dualField(dc, Math.sin(e * RAD)));
   const free = kind.dual ? (az, e) => dT[Math.round(clamp(e, 0, 90))]
+    : kind.mag ? (az, e) => Math.sqrt(Math.max(0, 1 - (Math.cos(e * RAD) * Math.sin(az * RAD)) ** 2))      // small upright loop: nothing through its opening, full strength in its own plane
+    : sl ? sl[0]
     : kind.vert ? (az, e) => tab(Math.sin(e * RAD))
     : kind.invV ? vFree
     : kind.flat ? flat
@@ -2066,9 +2287,11 @@ function patCalc(p, kind, f) {
   // Ground plane up a mast: the radiator and its sloping radials act like an upright dipole centred on the feed point.
   // The ground's reflection of an upright antenna adds at the horizon, then splits the signal into layers higher up.
   const hMast = Math.max(hWl, 0.71 * L + 0.02);                       // the radial tips (sloping 45°) must clear the ground
-  const g = noH || fine ? free : kind.mast ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * hMast * Math.sin(e * RAD))) : kind.invV ? vGnd : (az, e) => free(az, e) * groundFactor(kind.loop && !kind.flat ? hLoop : hWl, e * RAD);
+  const g = noH || fine ? free : kind.mast ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * hMast * Math.sin(e * RAD))) : kind.invV ? vGnd : sl ? sl[1]
+    : kind.mag ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * Math.max(hWl, L / 6.28 + 0.01) * Math.sin(e * RAD)))   // its reflection adds at the horizon, like a vertical's
+    : (az, e) => free(az, e) * groundFactor(kind.loop && !kind.flat ? hLoop : hWl, e * RAD);
   let best = 0, azB = 90, elB = 0;
-  const azMax = kind.vert ? 0 : kind.yagi || kind.flat ? 358 : 180, e0 = noH || kind.vert ? 0 : 1;
+  const azMax = kind.vert ? 0 : kind.yagi || kind.flat ? 358 : 180, e0 = noH || kind.vert || kind.mag ? 0 : 1;
   for (let e = e0; e <= 89; e++) for (let az = 0; az <= azMax; az += 2) {
     const v = g(az, e); if (v > best * 1.0005) { best = v; azB = az; elB = e; }
   }
@@ -2082,11 +2305,12 @@ function patCalc(p, kind, f) {
       if (m >= 0.94 * best && (e === 89 || rowMax(e + 1)[0] <= m)) { elB = e; azB = a; break; }
     }
   }
-  return { L, hWl, fine, free, g, best, azB, elB, azMax, e0, hMast, droop, endH, N };
+  return { L, hWl, fine, free, g, best, azB, elB, azMax, e0, hMast, droop, endH, N, sloped: !!sl, slope, hfWl };
 }
 function renderPattern() {
   const p = cur(), kind = patKind(p), lam0 = C_M_MHZ / S.f, hWl = S.h / lam0;
   $('patBands').replaceChildren();
+  for (const b of document.querySelectorAll('.gainBox')) b.hidden = true;
   setNum('hFt', +(S.h * FT_PER_M).toFixed(1)); setNum('hM', +S.h.toFixed(2));
   $('hgt').value = S.h * FT_PER_M;
   $('hWl').textContent = `${hWl.toFixed(2)} wavelengths up`;
@@ -2094,6 +2318,11 @@ function renderPattern() {
   for (const id of ['hFt', 'hM', 'hgt']) $(id).disabled = !kind || noH;
   $('yagiRow').hidden = $('yagiDRow').hidden = !(kind && kind.yagi); $('yagiN').value = S.yagiN; setNum('yagiD', S.yagiD);
   $('slotRow').hidden = !(kind && kind.slot); setNum('slotEdge', S.slotEdge);
+  $('feedHRow').hidden = !(kind && kind.ef); setNum('hfFt', +((S.hFeed == null ? S.h : S.hFeed) * FT_PER_M).toFixed(1));
+  $('hLbl').textContent = kind && kind.ef ? 'Far end height' : 'Height above ground';
+  $('hfSame').setAttribute('aria-pressed', S.hFeed == null);
+  $('hfR').hidden = $('hfEnds').hidden = $('feedHRow').hidden; $('hfR').value = (S.hFeed == null ? S.h : S.hFeed) * FT_PER_M;
+  $('hfSay').textContent = S.hFeed == null || Math.abs(S.hFeed - S.h) <= 0.05 ? 'level with the far end' : S.hFeed > S.h ? 'wire slopes down from the feed point' : 'wire slopes up from the feed point';
   $('dualRow').hidden = !(kind && kind.dual); setNum('dbCoil', S.dbCoil); setNum('dbPos', S.dbPos);
   $('vRow').hidden = !(kind && kind.invV); setNum('vAngle', S.vAngle);
   $('loopRow').hidden = !(kind && kind.loop); $('loopFlat').value = S.loopFlat ? '1' : '0';
@@ -2114,7 +2343,7 @@ function renderPattern() {
       : `On this band the antenna is ${L.toFixed(1)} wavelengths long. That splits the pattern into too many thin lobes to draw usefully.`;
     return;
   }
-  const { fine, free, g, best, azB, elB, azMax, e0, hMast, droop, endH, N } = patCalc(p, kind, S.f);
+  const { fine, free, g, best, azB, elB, azMax, e0, hMast, droop, endH, N, sloped, slope } = patCalc(p, kind, S.f);
   const up = !kind.vert && !kind.slot && elB >= 80;                    // a low level wire fires straight up
   // Gain: the strongest direction compared with the same power spread evenly over the whole sky (dBi).
   // Every model here is the same above and below the level plane, so the free-space figure uses the upper half twice.
@@ -2125,10 +2354,11 @@ function renderPattern() {
   const dB = x => 10 * Math.log10(x), sg = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
   const zE = antZ(p, S.f, S.antLen), eff = zE.Rrad > 0 ? zE.Rrad / (zE.Rrad + (zE.Rloss || 0) + (zE.Rgnd || 0)) : 1;
   let [pf, tf] = sums(free);
-  if (kind.invV) { const lower = sums((az, e) => free(az, -e)); pf = Math.max(pf, lower[0]); tf = (tf + lower[1]) / 2; }    // a V is not the same above and below
+  if (kind.invV || sloped) { const lower = sums((az, e) => free(az, -e)); pf = Math.max(pf, lower[0]); tf = (tf + lower[1]) / 2; }    // a V is not the same above and below
   const dFree = dB(4 * Math.PI * pf / (2 * tf) * eff);
   const [pg, tg] = noH && !kind.vert || fine ? [0, 1] : sums(g), dGnd = pg ? dB(4 * Math.PI * pg / tg * eff) : null;
   const both = x => `${sg(x)} dBi (${sg(x - 2.15)} dBd)`;
+  lastGain = dGnd == null ? dFree : dGnd;
   $('patGain').textContent = $('patGainMid').textContent =
     (kind.vert && dGnd != null ? `Gain: about ${both(dGnd)} over perfect ground${kind.mast ? `, ${sg(dFree)} dBi in free space` : ''}. Real ground gives a few dB less at low angles.`
       : dGnd == null ? `Gain: about ${both(dFree)} in free space.` + (fine ? ' Over ground the peaks of the thin layers are up to 6 dB stronger.' : '')
@@ -2136,6 +2366,25 @@ function renderPattern() {
     (!noH && hWl < 0.1 ? ' This close to the ground, real soil soaks up a good part of the power, so expect several dB less.' : '') +
     (eff < 0.995 ? ` This includes the antenna's losses: ${eff < 0.095 ? (eff * 100).toFixed(1) : Math.round(eff * 100)}% of the power is radiated (${sg(dB(eff))} dB).` : '') +
     (kind.yagi || kind.slot ? ' Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.' : '');
+  // the working behind the gain figure, with this antenna's numbers in it
+  {
+    const Df = 4 * Math.PI * pf / (2 * tf), Dg = pg ? 4 * Math.PI * pg / tg : null, n2 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2);
+    const refl = kind.invV || sloped ? 'the signal from the antenna\'s mirror image in the ground, added up piece by piece along the wire'
+      : kind.vert || kind.mag ? 'F<sub>ground</sub> = F × 2 × |cos(2π × h × sin(el))|, with h the height in wavelengths (an upright antenna\'s reflection adds at the horizon)'
+      : 'F<sub>ground</sub> = F × 2 × |sin(2π × h × sin(el))|, with h the height in wavelengths (a level wire\'s reflection cancels at the horizon)';
+    const html =
+      '<p>Gain compares the strongest direction with the same power spread evenly over every direction:</p>' +
+      '<p class="eq">gain (dBi) = 10 × log<sub>10</sub>( 4π × F<sub>peak</sub>² ÷ ∬ F(az, el)² × cos(el) d el d az × efficiency )</p>' +
+      '<p>F is the signal strength the pattern model gives in a direction (az = compass direction, el = angle above the horizon), added up here in steps of 2° by 1°. The first part, before efficiency, is called directivity.</p>' +
+      '<p><b>Free space:</b> the sum covers the whole sphere.' + (Dg == null ? '' : ` <b>Over perfect ground:</b> the sum covers only the sky, and each direction uses ${refl}. The ground sends everything upward and can double the signal where the reflection adds, which is why this figure can be up to 6 dB higher.`) + '</p>' +
+      '<p class="eq">efficiency = R<sub>radiation</sub> ÷ (R<sub>radiation</sub> + R<sub>coil or metal loss</sub> + R<sub>ground loss</sub>)</p>' +
+      '<p class="eq">dBd = dBi − 2.15 &nbsp; (a half-wave dipole in free space is 2.15 dBi)</p>' +
+      '<p><b>With this antenna\'s numbers:</b></p>' +
+      `<p class="eq">free space: 10 × log<sub>10</sub>( ${n2(Df)} × ${eff.toFixed(3)} ) = ${sg(dFree)} dBi</p>` +
+      (Dg == null ? '' : `<p class="eq">over ground: 10 × log<sub>10</sub>( ${n2(Dg)} × ${eff.toFixed(3)} ) = ${sg(dGnd)} dBi</p>`) +
+      `<p>Here the directivity is ${n2(Df)} in free space${Dg == null ? '' : ` and ${n2(Dg)} over ground`}, and ${eff >= 0.9995 ? 'the antenna is taken as loss-free (efficiency 1)' : `${(eff * 100).toFixed(eff < 0.095 ? 1 : 0)}% of the power is radiated`}. Loss in the coax is not included.</p>`;
+    for (const b of document.querySelectorAll('.gainBox')) { b.hidden = false; const d = b.querySelector('.gainHow'); if (d.innerHTML !== html) d.innerHTML = html; }
+  }
   const elV = S.patEl == null ? elB : clamp(S.patEl, e0, 89);       // angle the top view is drawn at
   let bestV = 0, azV = azB;
   for (let az = 0; az <= azMax; az += 2) { const v = g(az, elV); if (v > bestV * 1.0005) { bestV = v; azV = az; } }
@@ -2173,6 +2422,13 @@ function renderPattern() {
     return [r * Math.cos(i * RAD), -r * Math.sin(i * RAD)];
   }) + ' 0,0' }));
   elS.append(el('line', { class: 'aim', x1: 0, y1: 0, x2: 1.02 * Math.cos(elV * RAD), y2: -1.02 * Math.sin(elV * RAD) }));
+  {                                                    // camera mark: the angle the top view is taken at
+    const cx = 0.92 * Math.cos(elV * RAD), cy = -0.92 * Math.sin(elV * RAD), cam = el('g', { class: 'cam', transform: `translate(${cx.toFixed(4)} ${cy.toFixed(4)})` });
+    cam.append(el('title', {}, `The top view shows the signal at this angle, ${elV}° above the horizon`),
+      el('circle', { class: 'camBg', r: 0.075 }), el('rect', { x: -0.05, y: -0.028, width: 0.1, height: 0.064, rx: 0.012 }),
+      el('rect', { x: -0.022, y: -0.044, width: 0.044, height: 0.02, rx: 0.006 }), el('circle', { cy: 0.004, r: 0.019 }));
+    elS.append(cam);
+  }
   // top view: compass direction around the antenna, at the take-off angle
   const azS = $('patAz'); azS.replaceChildren();
   for (const [i, r] of rings.entries()) azS.append(el('circle', { class: 'ring' + (i ? ' in' : ''), r }));
@@ -2190,10 +2446,10 @@ function renderPattern() {
     azS.append(el('circle', { cy: 0.16, r: 0.03, fill: 'var(--ink)' }));
     cap('orange square: the loop seen from above, fed at the dot');
   } else {
-    const fd = kind.feed == null ? 0.5 : kind.feed, w = kind.slot || kind.loop ? 0.22 : Math.min(0.5, Math.max(0.12, L * 0.25)) * Math.cos(droop), x0 = -w * 2 * fd, x1 = x0 + 2 * w;
+    const fd = kind.feed == null ? 0.5 : kind.feed, w = kind.slot || kind.loop || kind.mag ? 0.22 : Math.min(0.5, Math.max(0.12, L * 0.25)) * Math.cos(droop), x0 = -w * 2 * fd, x1 = x0 + 2 * w;
     azS.append(el('line', { class: 'wire', x1: x0, x2: x1, y1: 0, y2: 0 }));
     azS.append(el('circle', { r: 0.03, fill: 'var(--ink)' }));
-    cap(kind.slot ? 'orange line: the metal sheet seen from above, slot at the dot' : kind.loop ? 'orange line: the loop seen from above' : fd ? 'orange line: the wire, dot: feed point' : 'orange line: the wire, fed at the dot');
+    cap(kind.slot ? 'orange line: the metal sheet seen from above, slot at the dot' : kind.loop || kind.mag ? 'orange line: the loop seen from above' : sloped ? 'orange line: the wire, fed at the dot, far end to the right' : fd ? 'orange line: the wire, dot: feed point' : 'orange line: the wire, fed at the dot');
   }
   // which shape is which band
   if (others.length || (!kind.yagi && !kind.slot)) {
@@ -2210,20 +2466,25 @@ function renderPattern() {
   }
   // words
   const offOf = a => a > 90 ? 180 - a : a, off = offOf(azB);
-  const dirOf = off => up && S.patEl == null ? 'much the same in every direction' : kind.yagi ? 'along the boom, toward the directors' : kind.flat ? (elB >= 75 ? 'close to straight up' : 'in the direction shown in the top view') : kind.loop ? 'straight through the opening of the loop, both ways' : kind.slot ? 'straight out from both faces of the sheet' : off >= 80 ? 'at right angles to the wire' : off <= 10 ? 'off the ends of the wire' : `about ${Math.round(off / 5) * 5}° off the line of the wire`;
-  const dir = dirOf(off);
-  const use = up ? ` That is because it is only ${hWl.toFixed(2)} wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points` + (S.f > 30 ? '.' : ', which is good for contacts within a few hundred miles and poor for long distance.') + ` For a lower angle it needs to be about ${Math.round(lam0 / 2 * FT_PER_M)} ft up (half a wavelength) or more.`
+  const dirOf = off => up && S.patEl == null ? 'much the same in every direction' : kind.yagi ? 'along the boom, toward the directors' : kind.flat ? (elB >= 75 ? 'close to straight up' : 'in the direction shown in the top view') : kind.mag ? 'in line with the loop, both ways' : kind.loop ? 'straight through the opening of the loop, both ways' : kind.slot ? 'straight out from both faces of the sheet' : off >= 80 ? 'at right angles to the wire' : off <= 10 ? 'off the ends of the wire' : `about ${Math.round(off / 5) * 5}° off the line of the wire`;
+  const sideOf = a => sloped && !up && offOf(a) < 80 ? (a < 90 ? ', on the far end side' : ', on the feed point side') : '';
+  const steep = sloped && Math.abs(slope) > 75 * RAD;                  // close to upright: it behaves as a vertical
+  const dir = steep ? 'much the same in every compass direction' : dirOf(off) + sideOf(azB);
+  const use = sloped && elB <= 3 ? ' That comes from the upright part of the slope, which acts like a vertical. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.'
+    : up && sloped ? ' That is mostly straight up: good for contacts within a few hundred miles, poor for long distance.'
+    : up ? ` That is because it is only ${hWl.toFixed(2)} wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points` + (S.f > 30 ? '.' : ', which is good for contacts within a few hundred miles and poor for long distance.') + ` For a lower angle it needs to be about ${Math.round(lam0 / 2 * FT_PER_M)} ft up (half a wavelength) or more.`
     : S.f > 30 ? '' : elB >= 60 ? ' That is mostly straight up: good for contacts within a few hundred miles, poor for long distance.'
     : elB >= 25 ? ' That is a general-purpose angle: fine for medium distances.' : ' That is a low angle: good for long distance.';
   const lowest = Math.asin(1 / (4 * hWl)) / RAD, layer = 90 / Math.PI / hWl;       // fine layers: angle of the lowest one, and their spacing
-  $('tabPat').textContent = kind.vert ? (elB > 3 ? `all round, ${elB}° up` : 'all round') : kind.slot ? 'both faces' : fine ? `${lowest.toFixed(1)}° up` : up ? 'straight up' : `${elB}° up`;
-  $('patElCap').textContent = ((noH || kind.vert) && elB <= 3 ? 'strongest toward the horizon' : fine ? 'overall shape only: the thin ground layers are not drawn' : `strongest at ${elB}° above the horizon`) + `. Dashed line: the top view's angle, ${elV}°.`;
+  $('tabPat').textContent = (kind.mag || sloped) && elB <= 3 ? 'toward the horizon' : kind.vert ? (elB > 3 ? `all round, ${elB}° up` : 'all round') : kind.slot ? 'both faces' : fine ? `${lowest.toFixed(1)}° up` : up ? 'straight up' : `${elB}° up`;
+  $('patElCap').textContent = ((noH || kind.vert || kind.mag || sloped) && elB <= 3 ? 'strongest toward the horizon' : fine ? 'overall shape only: the thin ground layers are not drawn' : `strongest at ${elB}° above the horizon`) + `. Camera: the angle the top view shows, ${elV}°.`;
   $('patAzCap').textContent = kind.vert ? `at ${elV}° up: the same in every direction`
     : S.patEl == null ? `at ${elV}° up (the strongest angle), strongest ${dir}`
-    : `at ${elV}° up, strongest ${dirOf(offOf(azV))}, ${share}% of the peak power`;
+    : `at ${elV}° up, strongest ${steep ? 'much the same in every compass direction' : dirOf(offOf(azV)) + sideOf(azV)}, ${share}% of the peak power`;
   const fb = kind.yagi ? 20 * Math.log10(g(90, elB) / Math.max(1e-6, g(270, elB))) : 0;
   const extra = kind.yagi ? ` This is a typical shape for a ${N}-element Yagi mounted flat, with elements ${S.yagiD} wavelengths apart: about ${Math.round(fb)} dB weaker off the back. A real one also depends on how its elements are tuned.`
     : kind.invV ? ` Drawn as an inverted V with its top at this height and ${Math.round(180 - 2 * droop / RAD)}° between the legs, which puts the ends ${lenName(endH * lam0).split(' (')[0]} above the ground.` + (Math.round(180 - 2 * droop / RAD) > S.vAngle + 1 ? ' The V has been opened out to keep the ends off the ground.' : '') + ' Sloping the legs fills in the dips off the ends of a flat dipole.'
+    : sloped ? ` Drawn as a straight wire sloping ${slope > 0 ? 'up' : 'down'} from the feed point to the far end, ${Math.round(Math.abs(slope) / RAD)}° from level.` + (Math.abs(slope) / RAD > 89 ? ' The wire is shorter than the difference in height, so it hangs straight.' : '') + ' A sloping wire fills in the dips of a level one and sends some signal at lower angles.'
     : kind.low && hWl > 0.13 ? ` Note: this antenna type takes its impedance from a wire under 1/8 wavelength high, which on this band is below ${Math.round(lam0 / 8 * FT_PER_M)} ft. At this height, "Half-wave dipole, up high" is the better match.`
     : kind.flat ? ' Drawn for a square loop lying flat (a skywire), one wavelength of wire around. On its lowest band it sends most of its signal upward, which suits nearby contacts. On higher bands a real skywire breaks into lower lobes, which this page does not work out.'
     : kind.loop ? ' Drawn for an upright loop fed at the bottom or top, with the height taken to the middle of the loop. A loop laid flat behaves differently.' : '';
@@ -2234,6 +2495,9 @@ function renderPattern() {
       ` Height is the feed point, where the radials meet the radiator; the radial tips are then ${lenName(tips).split(' (')[0]} above the ground.` + (hMast > hWl + 1e-6 ? ' It has been raised to keep the radial tips off the ground.' : '') + ' Real ground weakens the lowest angles, so the true peak sits a little above the horizon.'
     : kind.slot
     ? 'An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.'
+    : kind.mag
+    ? `A small upright loop with its middle ${+(S.h * FT_PER_M).toFixed(1)} ft up sends its strongest signal ${elB <= 3 ? 'toward the horizon' : `at ${elB}° above the horizon`}, in line with the loop both ways, and nothing straight through its opening: turn the loop to aim it or to null out noise. ` +
+      'It also sends a good part of its signal straight up, so it covers nearby and distant contacts alike, and it works much the same at any height. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.'
     : kind.dual
     ? `A ${lenName(S.antLen).split(' (')[0]} whip with its phasing coil, on a large metal surface such as a car roof, sends the same signal in every compass direction, strongest ${elB > 3 ? `at ${elB}° above the horizon` : 'toward the horizon'}. ` +
       (S.dbCoil < 0.03 ? 'With no coil it is a plain whip: on 70 cm the upper and lower parts work against each other and the signal goes upward.'
@@ -2243,11 +2507,15 @@ function renderPattern() {
     : kind.vert
     ? `A ${lenName(S.antLen).split(' (')[0]} vertical standing on the ground sends the same signal in every compass direction, strongest ${elB > 3 ? `at ${elB}° above the horizon, because it is ${L.toFixed(2)} wavelengths tall: past about 5/8 of a wavelength a vertical starts sending its signal upward and loses the low angles` : 'toward the horizon'}. Height is not used for verticals here. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.`
     : fine ? `At ${+(S.h * FT_PER_M).toFixed(1)} ft up the antenna is ${hWl.toFixed(1)} wavelengths above the ground on this band. Reflections from the ground slice the signal into thin layers about ${layer.toFixed(1)}° apart, too fine to draw, so the plots show the overall shape. The lowest layer leaves at about ${lowest.toFixed(1)}° above the horizon, strongest ${dir}.${extra}`
-    : `At ${+(S.h * FT_PER_M).toFixed(1)} ft up (${hWl.toFixed(2)} wavelengths on this band), the strongest signal leaves ${up ? 'almost straight up' : `at ${elB}° above the horizon, ${dir}`}.${use}${extra}`;
+    : `${sloped ? `With the feed point ${+(S.hFeed * FT_PER_M).toFixed(1)} ft up and the far end ${+(S.h * FT_PER_M).toFixed(1)} ft up` : `At ${+(S.h * FT_PER_M).toFixed(1)} ft up (${hWl.toFixed(2)} wavelengths on this band)`}, the strongest signal leaves ${up ? 'almost straight up' : sloped && elB <= 3 ? `toward the horizon, ${dir}` : `at ${elB}° above the horizon, ${dir}`}.${use}${extra}`;
 }
 for (const id of ['pEl', 'pElN']) $(id).addEventListener('input', e => { if (e.target.value !== '' && isFinite(+e.target.value)) { S.patEl = clamp(Math.round(+e.target.value), 1, 89); render(); } });
 $('pElN').addEventListener('blur', render);
 $('pElAuto').addEventListener('click', () => { S.patEl = null; render(); });
+$('hfR').addEventListener('input', e => { S.hFeed = clamp(+e.target.value / FT_PER_M, 0.3, 152.4); render(); });
+$('hfFt').addEventListener('input', e => { if (e.target.value !== '' && isFinite(+e.target.value)) { S.hFeed = clamp(+e.target.value / FT_PER_M, 0.3, 152.4); render(); } });
+$('hfFt').addEventListener('blur', render);
+$('hfSame').addEventListener('click', () => { S.hFeed = null; render(); });
 $('patShow').addEventListener('click', () => setMid(midView === 'pat' ? 'chart' : 'pat'));
 $('yagiN').addEventListener('change', e => { S.yagiN = +e.target.value; render(); });
 $('vAngle').addEventListener('input', e => { if (e.target.value !== '' && isFinite(+e.target.value)) { S.vAngle = clamp(+e.target.value, 60, 180); render(); } });
@@ -2270,7 +2538,7 @@ function showRes(id) {
 }
 $('resTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showRes(b.dataset.r); });
 showRes(resTab);
-// In "All controls" the three control groups are tabs; each tab shows its main value so nothing important is hidden.
+// In "Expert" the three control groups are tabs; each tab shows its main value so nothing important is hidden.
 let ctlTab = 'band';
 $('ctlTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ctlTab = b.dataset.g; shownStep = ''; render(); } });
 let mode = 'all', step = 0, shownStep = '';
@@ -2284,7 +2552,11 @@ function setMode(m, s = 0) {
 let guideActs = [];
 function renderGuide(gL, gIn, lam) {
   const steps = GUIDES[mode], on = !!steps, st = on && steps[step];
-  for (const [id, m] of [['modeAll', 'all'], ['modeGuide', 'guide'], ['modeDipole', 'dipole']]) $(id).setAttribute('aria-pressed', mode === m);
+  $('modeSw').setAttribute('aria-checked', mode === 'all');
+  $('modeAll').classList.toggle('on', mode === 'all'); $('modeGuide').classList.toggle('on', mode === 'guide');
+  $('modeDipole').setAttribute('aria-pressed', mode in LESSON_NAMES);
+  for (const b of $('lessonMenu').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.l === mode);
+  $('lessonEnd').hidden = !(mode in LESSON_NAMES);
   $('guide').hidden = !on;
   document.body.classList.toggle('lesson', mode === 'dipole');
   document.body.classList.toggle('guided', on);
@@ -2301,20 +2573,25 @@ function renderGuide(gL, gIn, lam) {
   for (const id of ['chartPanel', 'meters', 'results']) $(id).classList.toggle('spot', on && st.spot === id);
   if (!on) return;
   if (st.spot === 'meters' || st.spot === 'results') showRes(st.spot);       // bring the tab this step talks about to the front
-  else if (midView !== 'chart') setMid('chart');                           // the steps talk about the Smith chart, so make sure it is showing
-  $('gNo').textContent = `${mode === 'dipole' ? 'Dipole lesson · step' : 'Step'} ${step + 1} of ${steps.length}`;
+  if (st.pat) { if (midView !== 'pat') setMid('pat'); }                     // a step about the radiation pattern
+  else if (midView !== 'chart' && (LESSON_NAMES[mode] || !st.spot || st.spot === 'chartPanel')) setMid('chart');   // the other steps talk about the Smith chart                           // the steps talk about the Smith chart, so make sure it is showing
+  $('gNo').textContent = `${LESSON_NAMES[mode] ? LESSON_NAMES[mode] + ' · step' : 'Step'} ${step + 1} of ${steps.length}`;
   $('gTitle').textContent = st.t; $('gText').textContent = st.x;
   guideActs = st.acts ? st.acts() : [];
   $('gActs').hidden = !guideActs.length;
   $('gActs').replaceChildren(...guideActs.map(([label], i) => chip(label, 'i', i)));
   $('gBack').style.visibility = step ? '' : 'hidden';
-  $('gNext').textContent = step === steps.length - 1 ? 'Done: show all controls' : 'Next →';
+  $('gNext').textContent = step === steps.length - 1 ? 'Done: switch to expert' : 'Next →';
   $('colCtl').scrollTop = 0;
 }
 $('gActs').addEventListener('click', e => { const a = guideActs[e.target.dataset.i]; if (a) { a[1](); shownStep = ''; render(); } });
 $('modeAll').addEventListener('click', () => setMode('all'));
 $('modeGuide').addEventListener('click', () => setMode('guide'));
-$('modeDipole').addEventListener('click', () => setMode('dipole'));
+$('modeDipole').addEventListener('click', e => { e.stopPropagation(); const m = $('lessonMenu'); m.hidden = !m.hidden; $('modeDipole').setAttribute('aria-expanded', !m.hidden); });
+$('lessonMenu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('lessonMenu').hidden = true; setMode(b.dataset.l || 'all'); });
+document.addEventListener('click', e => { if (!e.target.closest('#lessonMenu')) $('lessonMenu').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lessonMenu').hidden = true; });
+$('modeSw').addEventListener('click', () => setMode(mode === 'all' ? 'guide' : 'all'));
 $('gBack').addEventListener('click', () => setMode(mode, step - 1));
 $('gNext').addEventListener('click', () => step === GUIDES[mode].length - 1 ? setMode('all') : setMode(mode, step + 1));
 try { if (localStorage.getItem('tennaMode') === 'guide') mode = 'guide'; } catch (e) {}
@@ -2322,6 +2599,57 @@ try { if (localStorage.getItem('tennaMode') === 'guide') mode = 'guide'; } catch
 const phone = matchMedia('(max-width: 699px)');
 const placeSide = () => (phone.matches ? $('colRes') : $('chartRow')).append($('side'));
 phone.addEventListener('change', placeSide); placeSide();
+
+// ---- how each result is worked out: hover for a tooltip, click or tap for the same text in a box --------------
+const EQ_SWR = 'SWR = (1 + |Γ|) ÷ (1 − |Γ|)\nΓ = (Z − 50) ÷ (Z + 50), with Z the impedance at the radio end of the coax and 50 Ω what the radio expects.';
+const EQ_MAGLOOP = 'Capacitor: C = 1 ÷ ((2πf)² × L)\nLoop inductance: L = μ0 × r × (ln(8r ÷ a) − 2), r = loop radius, a = tube radius\nRadiation resistance: 197 × (circumference ÷ wavelength)⁴ Ω\nCopper loss: circumference ÷ (2πa) × √(π × f × μ0 ÷ σ), σ = 5.8 × 10⁷ S/m\nVolts across the capacitor (peak): √2 × I × 2πfL, with I = √(100 W ÷ (R radiation + R loss))\nPower radiated: R radiation ÷ (R radiation + R loss)';
+const EQS = [
+  ['oZ', 'prev', 'Z = Z0 × (1 + Γin) ÷ (1 − Γin)\nΓin = Γantenna × e^(−2αℓ) × e^(−j4πℓ ÷ λ)\nΓantenna = (Zantenna − Z0) ÷ (Zantenna + Z0)\nℓ = coax length, λ = wavelength inside the coax (299.79 ÷ MHz × velocity factor, in metres), α = coax loss, Z0 = coax impedance.'],
+  ['oEq', 'prev', 'The resistor plus one coil or capacitor that would read the same on this frequency.\nCoil when X is positive: L = X ÷ (2πf)\nCapacitor when X is negative: C = 1 ÷ (2πf × |X|)'],
+  ['oSwr', 'prev', EQ_SWR],
+  ['oSwrL', 'prev', 'SWR = (1 + |Γ|) ÷ (1 − |Γ|)\nΓ = (Zantenna − Z0) ÷ (Zantenna + Z0), taken at the antenna against the coax impedance Z0. This is the SWR standing on the coax itself.'],
+  ['oG', 'prev', 'Γ = (Z − Z0) ÷ (Z + Z0) at the radio end, shown as size and angle.\n0 = nothing reflected, 1 = everything reflected. The angle is where the point sits around the chart.'],
+  ['oRl', 'prev', 'Return loss (dB) = −20 × log10(|Γ|)\nHow far down the reflected signal is. Bigger is better.'],
+  ['oLoss', 'prev', 'Matched loss (dB) = (k1 × √MHz + k2 × MHz) × length ÷ 100 ft\nk1 and k2 come from the cable\'s catalogue loss figures.\nPercent lost = 1 − 10^(−dB ÷ 10)'],
+  ['oReach', 'prev', 'Share reaching the antenna = a × (1 − |Γ|²) ÷ (a² − |Γ|²)\na = 10^(matched loss in dB ÷ 10), Γ = the reflection at the antenna.\nThis includes the extra loss a high SWR causes in the coax. It assumes the radio end is matched (by the radio or a tuner).'],
+  ['m1v', 'prev', EQ_SWR],
+  ['tV', 'prev', 'The tuner is taken as two loss-free parts, one in line and one across (an L network), chosen so the radio sees exactly 50 Ω.\nWith R + jX at the radio end and R below 50: in-line reactance = ±√(R × (50 − R)) − X, then a part across the radio side of ±50 × √(R ÷ (50 − R)) Ω.\nAbove 50 Ω the across part goes on the antenna side instead.\nCoil: L = X ÷ (2πf). Capacitor: C = 1 ÷ (2πf × X).'],
+  ['antOut', 'self', 'Wavelengths = length ÷ (299.79 ÷ MHz), in metres.\nResonant length = the length where this antenna type\'s impedance formula gives no reactance (X = 0), found by stepping the length and homing in on where X changes sign.\nPlain dipoles and verticals use the induced-EMF formula for a thin straight wire of the thickness chosen under "Made from". Insulated wire is counted 3% longer than it measures.'],
+  ['lenOut', 'self', 'Wavelengths of coax = length ÷ (299.79 ÷ MHz × velocity factor), in metres.\nEvery half wavelength of coax brings the impedance back to where it started (apart from loss).'],
+  ['qOut', 'self', 'Coil loss resistance = coil reactance ÷ Q\nCoil reactance = 2πf × L\nPower radiated = R radiation ÷ (R radiation + R coil + R ground)'],
+  ['swSay', 'self', 'For each frequency across the window: the antenna model gives its impedance, the coax formula carries it to the radio end, and SWR = (1 + |Γ|) ÷ (1 − |Γ|) against 50 Ω.\nThe width is the distance between the two frequencies where that curve crosses 2 : 1.'],
+  ['tabPat', 'parent', 'The signal strength is worked out every 2° of compass direction and every 1° above the horizon, and the largest is reported.\nWhen two lobes are within about half a dB of each other, the lower one is given, since that is the one that matters for distance.'],
+];
+for (const [id, where, text] of EQS) { const e = $(id), t = where === 'prev' ? e.previousElementSibling : where === 'parent' ? e.parentElement : e; if (t) t.dataset.eq = text; }
+for (const [i, text] of [[2, 'The antenna\'s impedance on that band from its model, at the length set under "2. Antenna".'], [3, EQ_SWR + '\nWorked out for each band with the same antenna and the same coax.'],
+  [4, 'none: SWR 1.5 or less. built-in: up to 3 : 1, which a radio\'s own tuner handles. external: up to 10 : 1. too far: beyond that, or outside 1.8 to 54 MHz.'],
+  [5, 'Watts at the antenna out of 100 W = 100 × a × (1 − |Γ|²) ÷ (a² − |Γ|²)\na = 10^(matched coax loss in dB ÷ 10), Γ = the reflection at the antenna.']]) {
+  const th = document.querySelector('thead tr').children[i]; if (th) th.dataset.eq = text;
+}
+{
+  const pop = document.createElement('div'); pop.id = 'eqPop'; pop.hidden = true; pop.setAttribute('role', 'note'); document.body.append(pop);
+  for (const e of document.querySelectorAll('[data-eq]')) if (!e.title) e.title = 'Click to see how this is worked out';
+  for (const e of document.querySelectorAll('details.info > summary')) e.title = 'Click to read';
+  document.addEventListener('click', e => {
+    const sum = e.target.closest && e.target.closest('details.info > summary');
+    const t = sum || (e.target.closest && e.target.closest('[data-eq]'));
+    if (sum) e.preventDefault();                           // these never unfold in place: their text opens in the same box as the formulas
+    if (e.target.closest('#eqPop')) { if (e.target.closest('.x')) pop.hidden = true; return; }      // inside the box only the × closes it, so the text can be selected
+    if (!t) { pop.hidden = true; return; }
+    const head = document.createElement('b'); head.textContent = sum ? sum.textContent : 'How this is worked out';
+    const body = document.createElement('div');
+    if (sum) body.append(...[...sum.parentElement.children].filter(c => c !== sum).map(c => c.cloneNode(true)));
+    else { body.className = 'pre'; body.textContent = t.dataset.eq; }
+    pop.classList.toggle('wide', !!sum);
+    const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Close'); x.title = 'Close';
+    pop.replaceChildren(x, head, body); pop.hidden = false; pop.scrollTop = 0;
+    const r = t.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = clamp(r.left, 8, innerWidth - w - 8) + 'px';
+    pop.style.top = clamp(r.bottom + h + 8 > innerHeight && r.top - h - 6 > 0 ? r.top - h - 6 : r.bottom + 6, 8, Math.max(8, innerHeight - h - 8)) + 'px';
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') pop.hidden = true; });
+  addEventListener('scroll', e => { if (e.target !== pop) pop.hidden = true; }, true);
+}
 
 render();
 </script>
