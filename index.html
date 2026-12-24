@@ -2256,20 +2256,33 @@ const flatCache = new Map(), vCache = new Map();
 const cachePut = (m, k, v) => { m.set(k, v); if (m.size > 24) m.delete(m.keys().next().value); return v; };
 // Strength in every direction of a bent or sloping wire, by adding up the current along it. seg: pieces of wire as
 // [x, z, tx, tz, current] in wavelengths, z measured from height h. h = null: free space, else the ground's mirror image is added.
-function segTable(seg, h, eLo) { const t = [];
-      for (let e = eLo; e <= 90; e++) for (let az = 0; az < 360; az += 4) {
-        const rx = Math.cos(e * RAD) * Math.cos(az * RAD), ry = Math.cos(e * RAD) * Math.sin(az * RAD), rz = Math.sin(e * RAD);
-        let ax = 0, bx = 0, az2 = 0, bz = 0;
-        for (const [x, z, tx, tz, c] of seg) {
-          const p1 = 2 * Math.PI * (x * rx + (z + (h || 0)) * rz), c1 = c * Math.cos(p1), s1 = c * Math.sin(p1);
-          ax += c1 * tx; bx += s1 * tx; az2 += c1 * tz; bz += s1 * tz;
-          if (h != null) { const p2 = 2 * Math.PI * (x * rx - (z + h) * rz), c2 = c * Math.cos(p2), s2 = c * Math.sin(p2); ax -= c2 * tx; bx -= s2 * tx; az2 += c2 * tz; bz += s2 * tz; }   // the image: level part reversed, upright part the same
-        }
-        const dr = ax * rx + az2 * rz, di = bx * rx + bz * rz;
-        t.push(Math.sqrt(Math.max(0, ax * ax + bx * bx + az2 * az2 + bz * bz - dr * dr - di * di)));
+function segTable(seg, h, eLo) {
+  // seg: [x, z, tx, tz, current] for each short piece of wire, all in the upright x-z plane (lengths in wavelengths).
+  // h: height of the origin above the ground, or null for free space. Returns a lookup (az, e) => strength,
+  // tabulated every 4° round the compass and every 1° of elevation from eLo to 90.
+  // The wire lies in one upright plane, so the pattern is the same either side of it: only half the compass is
+  // worked out. The phase of each piece splits into a part that depends on the compass direction (A) and a part
+  // that depends only on elevation (B), so the elevation part is worked out once per row.
+  const n = seg.length, rows = 90 - eLo + 1, t = new Float64Array(rows * 90);
+  const cB = new Float64Array(n), sB = new Float64Array(n);
+  for (let e = eLo; e <= 90; e++) {
+    const ce = Math.cos(e * RAD), rz = Math.sin(e * RAD), row = (e - eLo) * 90;
+    for (let k = 0; k < n; k++) { const B = 2 * Math.PI * (seg[k][1] + (h || 0)) * rz; cB[k] = Math.cos(B); sB[k] = Math.sin(B); }
+    for (let i = 0; i <= 45; i++) {
+      const rx = ce * Math.cos(i * 4 * RAD);
+      let ax = 0, bx = 0, az2 = 0, bz = 0;
+      for (let k = 0; k < n; k++) {
+        const [x, , tx, tz, c] = seg[k], A = 2 * Math.PI * x * rx, cA = Math.cos(A), sA = Math.sin(A);
+        const cc = c * cA * cB[k], ss = c * sA * sB[k], sc = c * sA * cB[k], cs = c * cA * sB[k];
+        if (h == null) { ax += (cc - ss) * tx; bx += (sc + cs) * tx; az2 += (cc - ss) * tz; bz += (sc + cs) * tz; }
+        else { ax -= 2 * ss * tx; bx += 2 * cs * tx; az2 += 2 * cc * tz; bz += 2 * sc * tz; }      // wire plus its image: level part reversed, upright part the same way up
       }
-      return (az, e) => { const a = (((az % 360) + 360) % 360) / 4, i = Math.floor(a) % 90, r = (Math.round(clamp(e, eLo, 90)) - eLo) * 90; return t[r + i] + (t[r + (i + 1) % 90] - t[r + i]) * (a - Math.floor(a)); };
+      const dr = ax * rx + az2 * rz, di = bx * rx + bz * rz;                    // the part pointing along the direction does not radiate
+      t[row + i] = t[row + (90 - i) % 90] = Math.sqrt(Math.max(0, ax * ax + bx * bx + az2 * az2 + bz * bz - dr * dr - di * di));
     }
+  }
+  return (az, e) => { const a = (((az % 360) + 360) % 360) / 4, i = Math.floor(a) % 90, r = (Math.round(clamp(e, eLo, 90)) - eLo) * 90; return t[r + i] + (t[r + (i + 1) % 90] - t[r + i]) * (a - Math.floor(a)); };
+}
 // The strongest angle reported is the lowest lobe within this fraction of the peak (about half a dB):
 // two lobes that close are equal in practice, and the lower one is the one that matters for distance.
 const LOBE_PICK = 0.94;
@@ -2322,8 +2335,9 @@ function patCalc(p, kind, f) {
     const M = Math.max(24, Math.ceil(L * 24)), seg = [], cd = Math.cos(droop), sd = Math.sin(droop);
     for (let i = 0; i < M; i++) { const d = (i + 0.5) / M * L / 2, c = Math.sin(2 * Math.PI * (L / 2 - d));
       seg.push([d * cd, -d * sd, cd, -sd, c], [-d * cd, -d * sd, cd, sd, c]); }
-    const key = [L.toFixed(4), droop.toFixed(4), hWl.toFixed(4)].join();
-    [vFree, vGnd] = vCache.get(key) || cachePut(vCache, key, [segTable(seg, null, -90), segTable(seg, hWl, 0)]);
+    const kF = ['vf', L.toFixed(4), droop.toFixed(4)].join(), kG = [kF, hWl.toFixed(4)].join();      // the free-space table does not depend on height
+    vFree = vCache.get(kF) || cachePut(vCache, kF, segTable(seg, null, -90));
+    vGnd = vCache.get(kG) || cachePut(vCache, kG, segTable(seg, hWl, 0));
   }
   // End-fed wire with its feed point at a different height from its far end: a straight sloping wire.
   let sl = null, slope = 0;
