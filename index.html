@@ -146,7 +146,7 @@
   #loadSay { margin: 8px 0; padding: 7px 10px; border-left: 3px solid var(--load); background: var(--bg); border-radius: 0 6px 6px 0; }
   details { margin-top: 6px; }
   details > .ctl:first-of-type, details > .chips:first-of-type { margin-top: 8px; }
-  #swBox { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  #swBox { max-width: 600px; margin: 10px auto 0; }
   #swSpan button, #swMatch button, #gridBar .seg button { padding: 3px 9px; font-size: .78rem; }
   #swG { display: block; width: 100%; height: auto; }
   #swG * { vector-effect: non-scaling-stroke; }
@@ -567,7 +567,7 @@
       <div id="chartCell">
       <div id="gridBar">
         <div class="seg" id="midView" role="group" aria-label="What the middle panel shows">
-          <button data-v="chart" aria-pressed="true">Smith chart</button><button data-v="pat" aria-pressed="false">Radiation pattern</button>
+          <button data-v="chart" aria-pressed="true">Smith chart</button><button data-v="sw" aria-pressed="false">SWR graph</button><button data-v="pat" aria-pressed="false">Radiation pattern</button>
         </div>
         <div class="seg" id="gridMode" role="group" aria-label="Chart grid">
           <button data-m="z" aria-pressed="true">Impedance</button><button data-m="y" aria-pressed="false">Admittance (flipped)</button><button data-m="zy" aria-pressed="false">Both</button>
@@ -607,6 +607,17 @@
           <svg id="patAz" viewBox="-1.2 -1.1 2.4 2.34" role="img" aria-label="Radiation pattern seen from above: strength against compass direction around the antenna"></svg>
         </figure>
         <p id="patBands"></p>
+      </div>
+      <div id="swBox" hidden>
+        <div class="patRow"><b>SWR across frequency</b>
+          <div class="seg" id="swSpan" role="group" aria-label="Width of the graph"><button data-s="0.02">±2%</button><button data-s="0.05">±5%</button><button data-s="0.15">±15%</button><button data-s="0.4">±40%</button></div>
+        </div>
+        <div class="patRow" id="swMatchRow" hidden><span class="sub">Show it</span>
+          <div class="seg" id="swMatch" role="group" aria-label="How the graph treats the match"><button data-k="0">As connected</button><button data-k="1">Matched at the dip</button></div>
+        </div>
+        <svg id="swG" viewBox="0 0 400 200" role="img" aria-label="SWR against frequency around the chosen frequency"></svg>
+        <div class="legend" style="margin:2px 0 4px"><span><i class="swatch" style="background:var(--in)"></i>at the radio</span><span><i class="swatch" style="background:var(--load)"></i>at the antenna</span><span>dotted line: your frequency</span><span><i class="swatch" style="background:var(--adm)"></i>edges of SWR under 2 : 1</span></div>
+        <p id="swSay" style="margin:0"></p>
       </div>
       <div class="legend" id="chartLegend">
         <span><i style="background:var(--load)"></i>antenna (drag it); orange line: where its length can take it</span>
@@ -689,17 +700,6 @@
         <div class="hookup">antenna ━━ coax ━━ <b id="tP">tuner</b> ━━ radio</div>
         <div id="tR"><span class="badge" id="tRb"></span></div>
         <small id="tS"></small>
-      </div>
-      <div id="swBox">
-        <div class="patRow"><b>SWR across frequency</b>
-          <div class="seg" id="swSpan" role="group" aria-label="Width of the graph"><button data-s="0.02">±2%</button><button data-s="0.05">±5%</button><button data-s="0.15">±15%</button><button data-s="0.4">±40%</button></div>
-        </div>
-        <div class="patRow" id="swMatchRow" hidden><span class="sub">Show it</span>
-          <div class="seg" id="swMatch" role="group" aria-label="How the graph treats the match"><button data-k="0">As connected</button><button data-k="1">Matched at the dip</button></div>
-        </div>
-        <svg id="swG" viewBox="0 0 400 200" role="img" aria-label="SWR against frequency around the chosen frequency"></svg>
-        <div class="legend" style="margin:2px 0 4px"><span><i class="swatch" style="background:var(--in)"></i>at the radio</span><span><i class="swatch" style="background:var(--load)"></i>at the antenna</span><span>dotted line: your frequency</span><span><i class="swatch" style="background:var(--adm)"></i>edges of SWR under 2 : 1</span></div>
-        <p id="swSay" style="margin:0"></p>
       </div>
     </div>
 
@@ -2299,7 +2299,7 @@ const LESSON = [
     x: 'The formula is only an estimate: wire thickness, insulation and height above ground all shift it. You can always take wire off but you cannot easily put it back, so add about 5% and cut both legs the same. ' +
       'The orange dot is this too-long antenna. It sits above the centre line, which means inductive, and for a dipole inductive means too long.',
     live: gL => `Cut ${ft2(S.antLen)} of wire in total, ${ft2(S.antLen / 2)} for each leg. On ${mhz(S.f)} it reads X = ${fx(S.X, 1)} Ω and SWR ${fmtSwr(swr(gL))}.` },
-  { t: 'Find where it is really tuned', spot: 'chartPanel', grp: [],
+  { t: 'Find where it is really tuned', spot: 'chartPanel', sw: true, grp: [],
     x: 'Hang it where it will live and connect an antenna analyzer or NanoVNA. No analyzer? Step your radio across the band on low power and note the SWR. Look for the frequency where the SWR is lowest. ' +
       'If that dip is below the frequency you want, the antenna is too long; if it is above, too short. A single SWR reading cannot tell you which way to go, but the dip can.',
     live: () => { const d = dipFreq(S.antLen), off = (d.f / S.f - 1) * 100;
@@ -2339,8 +2339,8 @@ const COIL = [
     x: 'No coil is perfect. Its quality is called Q: a thin coil on a small form might be 50, a big air-wound coil 300 or more. The coil\'s loss and the loss in the mount and ground share the power with the antenna. ' +
       'Slide "Coil Q" and "Ground and mount loss" under the antenna controls and watch how much of your power is actually radiated.',
     live: () => $('qOut').textContent },
-  { t: 'Check how narrow it is', spot: 'meters', grp: ['ant'],
-    x: 'A short whip with a big coil only covers a small slice of the band before the SWR climbs. The graph on the right shows that slice: the green markers are where the SWR passes 2 : 1. ' +
+  { t: 'Check how narrow it is', spot: 'chartPanel', sw: true, grp: ['ant'],
+    x: 'A short whip with a big coil only covers a small slice of the band before the SWR climbs. The SWR graph shows that slice: the green markers are where the SWR passes 2 : 1. ' +
       'A longer whip (smaller coil) covers more. A higher Q covers less but puts out more signal. Outside the slice you retune: a tap on the coil, a longer or shorter tip, or a tuner.',
     live: () => $('swSay').textContent },
   { t: 'Wind the coil', grp: ['ant'],
@@ -2470,13 +2470,13 @@ const WIRE = [
       'The lesson starts with a level half-wave dipole for your band. Try the other starting shapes, then change a number in the table and watch the drawing follow.',
     acts: () => [['Level dipole', () => cwTemplate('dipole')], ['Inverted V', () => cwTemplate('invv')], ['Sloping', () => cwTemplate('sloper')]],
     live: wireLine },
-  { t: 'Bend it to fit the lot', spot: 'meters', grp: ['ant'],
+  { t: 'Bend it to fit the lot', spot: 'chartPanel', sw: true, grp: ['ant'],
     enter: () => { useWires(); cwLessonShape('straight'); },
     x: 'A wire does not have to be straight. The middle carries the most current and does most of the work, so keep that part high and in the clear, and let the ends bend or hang. Bending changes the feed resistance and moves the SWR dip a little, which is why it gets trimmed afterwards. ' +
       'Each button uses the same length of wire in a different shape. The strip under the drawing shows the current along the wire.',
     acts: () => [['Straight', () => cwLessonShape('straight')], ['One end turned sideways', () => cwLessonShape('turn')], ['Both ends hanging down', () => cwLessonShape('hang')]],
     live: () => `${dipLine()} ${wireLine()}` },
-  { t: 'Trim each side', spot: 'meters', grp: ['ant'], enter: useWires,
+  { t: 'Trim each side', spot: 'chartPanel', sw: true, grp: ['ant'], enter: useWires,
     x: 'Longer wire moves the SWR dip down in frequency; shorter wire moves it up. A 1% change in length moves the dip about 1%. Under the table, "Wire each side of the feed" lengthens or shortens the last straight section on that side, which is what you do with wire cutters. ' +
       'Use the buttons until the dip sits on your frequency, the dotted line on the graph.',
     noPlay: true, acts: () => [['Both sides 2% shorter', () => cwScaleSides(0.98)], ['Both sides 0.5% shorter', () => cwScaleSides(0.995)], ['Both sides 0.5% longer', () => cwScaleSides(1.005)], ['Both sides 2% longer', () => cwScaleSides(1.02)]],
@@ -2492,13 +2492,13 @@ const WIRE = [
       'The feed is the dot on the drawing; the "feed" column in the table moves it.',
     acts: () => [['Fed in the middle, no transformer', () => cwTemplate('dipole')], ['Fed near one end, 2 : 14 transformer', () => cwTemplate('efhw')]],
     live: () => { const z = wireZ(S.f); return `At the wire: ${fmtZ({ R: z.Rw, X: z.Xw })}. At the coax: ${fmtZ(z)}. SWR at the radio: ${$('oSwr').textContent}.`; } },
-  { t: 'A published design: two wires for all of 80 m', spot: 'meters', grp: ['ant'],
+  { t: 'A published design: two wires for all of 80 m', spot: 'chartPanel', sw: true, grp: ['ant'],
     enter: () => { useWires(); cwTemplate('twowire'); S.span = 0.15; },
     x: 'From QEX, Nov/Dec 2026 (W6MSD): an end-fed half-wave whose short counterpoise is replaced by a second half-wave wire, cut a little short. Across 3.5 to 4.0 MHz one wire\'s impedance falls as the other\'s rises, so their sum, which is what the 2 : 13 transformer sees, stays nearly level and the SWR stays low across the whole band. ' +
       'Step through the band and watch the current strip under the drawing: the work moves from the long wire to the short one.',
     acts: () => [['3.5 MHz', () => { S.f = 3.5; }], ['3.75 MHz', () => { S.f = 3.75; }], ['4.0 MHz', () => { S.f = 4; }]],
     live: () => `${wireLine()} ${dipLine()}` },
-  { t: 'Match the model to what you measure', spot: 'meters', grp: ['ant'],
+  { t: 'Match the model to what you measure', spot: 'chartPanel', sw: true, grp: ['ant'],
     enter: () => { useWires(); if (S.cw.pts.length !== 6) cwTemplate('twowire'); S.f = 3.75; $('cwMore').open = true; },
     x: 'A model only knows what you tell it. Trees, a roof and gutters make real wire act longer and lossier than clean wire in the open, and a real transformer has leakage inductance, winding capacitance and core loss, all under "Transformer and loss details". ' +
       'Measure your antenna, then adjust lengths and losses here until the curves agree. After that the model is a good guide to what a change will do. The article\'s short wire measured as if it were about 112 ft, not its 100 ft.',
@@ -2547,7 +2547,7 @@ function renderLossControls(p, loaded, vert) {
     $('qOut').textContent = !z ? '' : loaded
       ? `Coil${p.m.dip ? 's' : ''}: about ${fmtComp({ type: 'L', value: z.Xcoil / (p.m.dip ? 2 : 1) / (2 * Math.PI * S.f * 1e6) }).replace(' coil (inductor)', '')}${p.m.dip ? ' each' : ''}, chosen to tune ${lenName(S.coilLen || S.antLen)} on ${+(S.f0 || S.f).toPrecision(4)} MHz. ` +
         `The coil${p.m.dip ? 's add' : ' adds'} ${ohms(z.Rloss)} Ω of loss${vert ? ` and the ground ${ohms(z.Rgnd)} Ω` : ''}, against ${ohms(z.Rrad)} Ω of useful (radiation) resistance. About ${pct(eff)} of the power is radiated and the rest becomes heat. ` +
-        'A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the graph under "SWR at radio".'
+        'A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.'
       : `Ground loss adds ${ohms(z.Rgnd)} Ω to ${ohms(z.Rrad)} Ω of useful (radiation) resistance, so about ${pct(eff)} of the power is radiated. ` +
         'Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.';
   }
@@ -2660,13 +2660,13 @@ function patKind(p) {
   return p.pat.loop ? { ...p.pat, flat: S.loopFlat } : p.pat;
 }
 const RAD = Math.PI / 180;
-// The middle panel shows either the Smith chart or the pattern plots.
+// The middle panel shows the Smith chart, the SWR graph or the pattern plots.
 let midView = 'chart';
 function setMid(v) {
   midView = v;
   for (const b of $('midView').children) b.setAttribute('aria-pressed', b.dataset.v === v);
   for (const id of ['chart', 'chartLegend', 'gridMode', 'gridUnit']) $(id).style.display = v === 'chart' ? '' : 'none';
-  $('patPlots').hidden = v !== 'pat';
+  $('patPlots').hidden = v !== 'pat'; $('swBox').hidden = v !== 'sw';
   $('patShow').textContent = v === 'pat' ? 'Back to the Smith chart' : 'Show the pattern';
 }
 $('midView').addEventListener('click', e => { if (e.target.dataset.v) setMid(e.target.dataset.v); });
@@ -3205,7 +3205,7 @@ function renderGuide(gL, gIn, lam) {
   for (const id of ['chartPanel', 'meters', 'results']) $(id).classList.toggle('spot', on && st.spot === id);
   if (!on) return;
   if (st.spot === 'meters' || st.spot === 'results') showRes(st.spot);       // bring the tab this step talks about to the front
-  if (st.pat) { if (midView !== 'pat') setMid('pat'); }                     // a step about the radiation pattern
+  if (st.pat || st.sw) { const want = st.pat ? 'pat' : 'sw'; if (midView !== want) setMid(want); }                     // a step about the radiation pattern or the SWR graph
   else if (midView !== 'chart' && (LESSON_NAMES[mode] || !st.spot || st.spot === 'chartPanel')) setMid('chart');   // the other steps talk about the Smith chart                           // the steps talk about the Smith chart, so make sure it is showing
   $('gNo').textContent = `${LESSON_NAMES[mode] ? LESSON_NAMES[mode] + ' · step' : 'Step'} ${step + 1} of ${steps.length}`;
   $('gTitle').textContent = st.t; $('gText').textContent = st.x;
@@ -3281,7 +3281,7 @@ function loadShared(hash) {
   }
   if (typeof o.a === 'string') { const i = LOAD_LIST.findIndex(p => p.n === o.a); S.preset = i < 0 ? '' : String(i); }
   if (Array.isArray(o.b)) { const ok = o.b.filter(f => ALL_BANDS.some(b => b[1] === f)); bandSel.clear(); for (const f of ok) bandSel.add(f); if (!bandSel.size) bandSel.add(S.f); }
-  if (o.m === 'pat' || o.m === 'chart') midView = o.m;
+  if (o.m === 'pat' || o.m === 'chart' || o.m === 'sw') midView = o.m;
   return true;
 }
 let showPop;
