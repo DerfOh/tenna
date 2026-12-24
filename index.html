@@ -985,72 +985,89 @@ const S = { f: 14.2, vf: 0.66, z0: 50, R: 73, X: 0, len: 0, loss: 0, cable: 'ide
 
 // Antenna types. With m: impedance is worked out from the length (d = typical length in free-space
 // wavelengths, r = slider range, res = snap the typical length to the nearest X = 0). Without m: fixed R and X.
+// Everything that is particular to one type lives on its entry:
+//   id        short name used by the lessons          what      what "antenna length" measures, in a few words
+//   multi     people use it on several bands          means     which sentence in MEANS explains that length
+//   pat       how its radiation pattern is drawn (see renderPattern); none = no pattern
+//   strict    the model only holds inside r           typical   its usual length, when that is not d wavelengths
+//   onPick    extra setup when the type is chosen     zoom      SWR graph window scale (narrow antennas)
+//   resNote, bandsNote   wording for types that are not trimmed, or that behave unusually across bands
 const DIP = { t: 'dipole', k: 1, mul: 1 }, MONO = { t: 'dipole', k: 0.5, mul: 2 };
 const LOADS = {
   'Dipoles and wires': [
-    { n: 'Half-wave dipole, up high', m: DIP, d: 0.48, res: 1, r: [0.2, 0.75], multi: true, what: 'tip to tip',
+    { id: 'dipole', n: 'Half-wave dipole, up high', m: DIP, d: 0.48, res: 1, r: [0.2, 0.75], multi: true, what: 'tip to tip', pat: { feed: 0.5 },
       note: 'A straight wire fed in the middle, well clear of the ground. About 70 Ω when trimmed to resonance.' },
-    { n: 'Inverted V dipole', m: { t: 'dipole', k: 0.7, mul: 1 }, d: 0.48, res: 1, r: [0.2, 0.75], multi: true, what: 'total wire, tip to tip',
+    { id: 'invv', n: 'Inverted V dipole', m: { t: 'dipole', k: 0.7, mul: 1 }, d: 0.48, res: 1, r: [0.2, 0.75], multi: true, what: 'total wire, tip to tip', pat: { feed: 0.5, invV: true }, means: 'invV',
       note: 'Drooping the ends lowers the impedance to about 70% of a flat dipole (roughly 50 Ω at resonance).' },
-    { n: 'Low dipole (under 1/8 wave high)', m: { t: 'dipole', k: 0.5, mul: 1 }, d: 0.48, res: 1, r: [0.2, 0.75], multi: true, what: 'tip to tip',
+    { id: 'lowdipole', n: 'Low dipole (under 1/8 wave high)', m: { t: 'dipole', k: 0.5, mul: 1 }, d: 0.48, res: 1, r: [0.2, 0.75], multi: true, what: 'tip to tip', pat: { feed: 0.5, low: true }, onPick: () => { S.h = clamp(0.1 * C_M_MHZ / S.f, 0.3, 152.4); },
       note: 'Close to the ground the impedance drops, taken here as half of a high dipole. The real figure depends on height and soil.' },
-    { n: 'Dipole on its 3rd harmonic', m: DIP, d: 1.45, res: 1, r: [1.25, 1.75], multi: true, what: 'tip to tip',
+    { id: 'dipole3', n: 'Dipole on its 3rd harmonic', m: DIP, d: 1.45, res: 1, r: [1.25, 1.75], multi: true, what: 'tip to tip', pat: { feed: 0.5 },
       note: 'A dipole one and a half wavelengths long, for example a 40 m dipole used on 15 m.' },
-    { n: 'Folded dipole', m: { t: 'dipole', k: 4, mul: 1 }, d: 0.48, res: 1, r: [0.35, 0.6], what: 'tip to tip',
+    { id: 'folded', n: 'Folded dipole', m: { t: 'dipole', k: 4, mul: 1 }, d: 0.48, res: 1, r: [0.35, 0.6], what: 'tip to tip', pat: { feed: 0.5 }, means: 'folded',
       note: 'Four times a plain dipole, so close to 300 Ω at resonance. Made for 300 Ω twinlead.' },
-    { n: 'Off-centre-fed dipole, at the wire', m: { t: 'ocf', feed: 1 / 3 }, d: 0.48, res: 1, r: [0.3, 0.7], multi: true, what: 'tip to tip',
+    { id: 'ocf', n: 'Off-centre-fed dipole, at the wire', m: { t: 'ocf', feed: 1 / 3 }, d: 0.48, res: 1, r: [0.3, 0.7], multi: true, what: 'tip to tip', pat: { feed: 1 / 3 }, means: 'ocf',
       note: 'Fed one third of the way along, before any balun. About 100 Ω on its lowest band and 120 to 180 Ω on the even multiples (an 80 m one on 40, 20 and 10 m). Very high on the 3rd and 6th (30 and 15 m). Rough model.' },
-    { n: 'Off-centre-fed dipole with its 4 : 1 balun', m: { t: 'ocf', feed: 1 / 3, ratio: 4 }, d: 0.48, res: 1, r: [0.3, 0.7], multi: true, what: 'tip to tip',
+    { id: 'ocfbalun', n: 'Off-centre-fed dipole with its 4 : 1 balun', m: { t: 'ocf', feed: 1 / 3, ratio: 4 }, d: 0.48, res: 1, r: [0.3, 0.7], multi: true, what: 'tip to tip', pat: { feed: 1 / 3 }, means: 'ocf',
       note: 'A commercial multiband off-centre-fed dipole (Windom style) as the coax sees it, after the balun. Cut for the lowest band, it also works on the even multiples: an 80 m one covers 40, 20 and 10 m, but not 30 or 15 m. Rough model.' },
-    { n: 'End-fed half-wave with its 49 : 1 transformer', m: { t: 'endfed', ratio: 49, comp: 1 }, d: 0.485, res: 1, r: [0.35, 8], what: 'wire length',
+    { id: 'efhw', n: 'End-fed half-wave with its 49 : 1 transformer', m: { t: 'endfed', ratio: 49, comp: 1 }, d: 0.485, res: 1, r: [0.35, 8], what: 'wire length', multi: true, pat: { ef: true, feed: 0 }, means: 'endfed',
       note: 'A commercial multiband end-fed as the coax sees it, after the transformer box. Enter the full wire length (about 130 ft for an 80 to 6 m model). Commercial units add a small coil or capacitor so the harmonics line up, which is assumed here. Rough model.' },
-    { n: 'End-fed half-wave, bare wire (no transformer)', m: { t: 'endfed' }, d: 0.485, res: 1, r: [0.35, 8], what: 'wire length',
+    { id: 'efbare', n: 'End-fed half-wave, bare wire (no transformer)', m: { t: 'endfed' }, d: 0.485, res: 1, r: [0.35, 8], what: 'wire length', multi: true, pat: { ef: true, feed: 0 }, means: 'endfed',
       note: 'The wire alone, with no transformer: thousands of ohms near a half wave and its multiples. Coax connected straight to this is badly mismatched. Each harmonic lands a little higher than an exact multiple. Rough model.' },
-    { n: 'End-fed random wire', m: { t: 'endfed' }, d: 0.31, r: [0.1, 1.5], what: 'wire length',
+    { id: 'efrandom', n: 'End-fed random wire', m: { t: 'endfed' }, d: 0.31, r: [0.1, 1.5], what: 'wire length', multi: true, pat: { ef: true, feed: 0 }, means: 'endfed',
       note: 'An end-fed wire of any length against ground, before any unun. Rough model: it shows why some lengths are easy and half-wave multiples are not.' },
-    { n: 'Double bazooka (coaxial dipole)', m: { t: 'bazooka', vf: 0.66, z0: 50, a: 0.0025 }, d: 0.48, res: 1, r: [0.38, 0.58], what: 'tip to tip',
+    { id: 'bazooka', n: 'Double bazooka (coaxial dipole)', m: { t: 'bazooka', vf: 0.66, z0: 50, a: 0.0025 }, d: 0.48, res: 1, r: [0.38, 0.58], what: 'tip to tip', pat: { feed: 0.5 }, means: 'bazooka',
       note: 'A dipole whose middle section is made from RG-58 coax. It has no coils. Classic sizes: 460 ÷ MHz feet overall, with a coax section of 325 ÷ MHz feet. The ideal wire modelled here comes out a few percent longer than that. Rough model.' },
-    { n: 'Shortened dipole with loading coils', m: { t: 'loaded', dip: 1, h0: 0.3, rloss: 6 }, d: 0.3, res: 1, r: [0.18, 0.42], what: 'tip to tip',
+    { id: 'loadeddipole', n: 'Shortened dipole with loading coils', m: { t: 'loaded', dip: 1, h0: 0.3, rloss: 6 }, d: 0.3, res: 1, r: [0.18, 0.42], what: 'tip to tip', pat: { feed: 0.5 }, means: 'loadedDipole', typical: p => p.d * C_M_MHZ / S.f,
       note: 'About 60% of full size, with a coil in each leg chosen to tune it at the typical length. Lower resistance and much touchier: a small trim moves it a long way.' },
   ],
   'Verticals': [
-    { n: 'Quarter-wave vertical, flat radials', m: MONO, d: 0.24, res: 1, r: [0.1, 0.375], multi: true, what: 'height of the radiator',
+    { id: 'qwvert', n: 'Quarter-wave vertical, flat radials', m: MONO, d: 0.24, res: 1, r: [0.1, 0.375], multi: true, what: 'height of the radiator', pat: { vert: true }, means: 'radiator',
       note: 'Half of a dipole: about 35 Ω at resonance over good radials. Ground loss adds to this.' },
-    { n: 'Ground plane, radials sloped 45°', m: { t: 'dipole', k: 0.68, mul: 2 }, d: 0.24, res: 1, r: [0.1, 0.375], multi: true, what: 'height of the radiator',
+    { id: 'groundplane', n: 'Ground plane, radials sloped 45°', m: { t: 'dipole', k: 0.68, mul: 2 }, d: 0.24, res: 1, r: [0.1, 0.375], multi: true, what: 'height of the radiator', pat: { vert: true, mast: true }, means: 'radiator',
       note: 'Sloping the radials down raises the impedance to about 50 Ω at resonance. One cut for 2 m (about 19 in) also matches on 70 cm, where it is three quarter-waves tall, though there it sends much of its signal upward instead of toward the horizon.' },
-    { n: '5/8-wave vertical, no matching coil', m: MONO, d: 0.625, r: [0.55, 0.7], what: 'height of the radiator',
+    { id: 'fiveeighths', n: '5/8-wave vertical, no matching coil', m: MONO, d: 0.625, r: [0.55, 0.7], what: 'height of the radiator', pat: { vert: true }, means: 'radiator',
       note: 'Strongly capacitive at any length in this range, which is why these come with a coil at the base.' },
-    { n: 'Dual-band mobile whip, 2 m and 70 cm (phasing coil)', m: { t: 'dual', len0: 0.84, pos0: 0.5, coil0: 0.25 }, d: 0.41, res: 1, r: [0.1, 8], multi: true, rg: 0, what: 'whip length, base to tip',
+    { id: 'dualwhip', n: 'Dual-band mobile whip, 2 m and 70 cm (phasing coil)', m: { t: 'dual', len0: 0.84, pos0: 0.5, coil0: 0.25 }, d: 0.41, res: 1, r: [0.1, 8], multi: true, rg: 0, what: 'whip length, base to tip', pat: { vert: true, dual: true }, means: 'dual', typical: p => p.m.len0 / WIRES[S.wire].k,
+      onPick: p => {                                       // made for two bands: start on them, at the standard size
+        S.dbCoil = p.m.coil0; S.dbPos = p.m.pos0 * 100;
+        if (!(S.f >= 144 && S.f <= 148) && !(S.f >= 420 && S.f <= 450)) S.f = 146;
+        bandSel.clear(); bandSel.add(146); bandSel.add(446);
+      },
       note: 'The common 33 in or so dual-bander with a small coil half-way up, as the coax sees it after the matching parts in its base. On 2 m the whole whip is one half wave. On 70 cm the coil makes the two halves work together, which keeps the signal on the horizon. The base match is assumed set for the standard size, so trimming detunes it. Rough model, not a particular make.' },
-    { n: 'Loaded mobile whip', m: { t: 'loaded', h0: 0.06, rloss: 12 }, d: 0.06, res: 1, r: [0.03, 0.12], rg: 10, what: 'whip length',
+    { id: 'whip', n: 'Loaded mobile whip', m: { t: 'loaded', h0: 0.06, rloss: 12 }, d: 0.06, res: 1, r: [0.03, 0.12], rg: 10, what: 'whip length', pat: { vert: true }, means: 'loadedWhip', typical: p => p.d * C_M_MHZ / S.f,
       note: 'A short whip with a loading coil (a ham stick or screwdriver style antenna). The coil is chosen for the band you are on when you pick this type. Trimming the whip detunes it quickly.' },
-    { n: 'Short whip, no loading coil', m: MONO, d: 0.05, r: [0.02, 0.2], rg: 10, what: 'whip length',
+    { id: 'shortwhip', n: 'Short whip, no loading coil', m: MONO, d: 0.05, r: [0.02, 0.2], rg: 10, what: 'whip length', pat: { vert: true }, means: 'whip',
       note: 'Much too short: tiny resistance and huge capacitive reactance, near the edge of the chart.' },
   ],
   'Beams and loops': [
-    { n: 'Yagi driven element, unmatched', m: { t: 'dipole', k: 0.36, mul: 1 }, d: 0.47, res: 1, r: [0.4, 0.55], what: 'driven element, tip to tip',
+    { id: 'yagi', n: 'Yagi driven element, unmatched', m: { t: 'dipole', k: 0.36, mul: 1 }, d: 0.47, res: 1, r: [0.4, 0.55], what: 'driven element, tip to tip', pat: { yagi: true, feed: 0.5 }, means: 'yagi',
       note: 'The other elements pull the impedance down to roughly a third of a dipole; Yagis use a gamma or hairpin match to fix it. Rough model.' },
-    { n: 'Full-wave loop (quad or delta)', m: { t: 'loop' }, d: 1.022, res: 1, r: [0.85, 1.25], what: 'total wire around the loop',
+    { id: 'loop', n: 'Full-wave loop (quad or delta)', m: { t: 'loop' }, d: 1.022, res: 1, r: [0.85, 1.25], what: 'total wire around the loop', pat: { loop: true, feed: 0.5 }, means: 'loop', strict: true,
+      bandsNote: ' The loop model only holds near one wavelength of wire, so other bands show a dash.',
       note: 'About 115 Ω at resonance. Usually fed through a quarter wave of 75 Ω coax: pick RG-6 under Coax and set a quarter wavelength to watch it bring the radio to 50 Ω. Rule-of-thumb model, only near one wavelength of wire.' },
   ],
   'Small loops': [
-    { n: 'Magnetic loop (small tuned loop)', m: { t: 'magloop' }, d: 0.15, r: [0.03, 0.3], what: 'all the way round the loop',
+    { id: 'magloop', n: 'Magnetic loop (small tuned loop)', m: { t: 'magloop' }, d: 0.15, r: [0.03, 0.3], what: 'all the way round the loop', pat: { mag: true }, means: 'magloop', strict: true, zoom: 0.1,
+      onPick: () => { S.wire = 't50'; },                   // these are made of tubing
+      resNote: 'A magnetic loop is not trimmed to length: its capacitor is retuned for each frequency, which is assumed here.',
+      bandsNote: ' A magnetic loop is retuned for every band, so each band is shown with its capacitor set for it. A dash means the loop is too big or too small for that band.',
       note: 'A loop of tubing much smaller than a wavelength (often about 3 ft across), tuned with a capacitor and fed through a small coupling loop. It is retuned for every frequency, which is assumed here: the SWR graph shows how very narrow each tuning is. Thicker tubing wastes less. Copper loss only: real ones lose more in the capacitor and joints.' },
   ],
   'Slots': [
-    { n: 'Slot antenna, fed at the centre', m: { t: 'slot', feed: 0.5 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot',
+    { id: 'slot', n: 'Slot antenna, fed at the centre', m: { t: 'slot', feed: 0.5 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot', pat: { slot: true }, means: 'slot',
       note: 'A half-wave slot cut in a metal sheet: the mirror image of a dipole. Fed across the middle it is about 500 Ω, and it behaves backwards: too long reads capacitive. Mostly a VHF and up antenna. Assumes a large sheet.' },
-    { n: 'Slot antenna, fed near one end', m: { t: 'slot', feed: 0.1 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot',
+    { id: 'slotend', n: 'Slot antenna, fed near one end', m: { t: 'slot', feed: 0.1 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot', pat: { slot: true }, means: 'slot',
       note: 'The same slot fed one tenth of the way along, which is how slots are brought down to about 50 Ω for coax. Assumes a large sheet.' },
   ],
   'Fixed test loads (no length)': [
-    { n: 'Perfect match', R: null, X: 0, note: 'Whatever the coax impedance is. The dot sits dead centre.' },
-    { n: '50 Ω dummy load', R: 50, X: 0, note: 'A resistor. Matched on 50 Ω coax, mismatched on anything else.' },
-    { n: 'Shorted end', R: 0, X: 0, note: 'Everything reflects. Left edge of the chart.' },
-    { n: 'Open end', R: 1e6, X: 0, note: 'Everything reflects. Right edge of the chart.' },
+    { id: 'match', n: 'Perfect match', R: null, X: 0, note: 'Whatever the coax impedance is. The dot sits dead centre.' },
+    { id: 'dummy', n: '50 Ω dummy load', R: 50, X: 0, note: 'A resistor. Matched on 50 Ω coax, mismatched on anything else.' },
+    { id: 'short', n: 'Shorted end', R: 0, X: 0, note: 'Everything reflects. Left edge of the chart.' },
+    { id: 'open', n: 'Open end', R: 1e6, X: 0, note: 'Everything reflects. Right edge of the chart.' },
   ],
 };
 const LOAD_LIST = Object.values(LOADS).flat();
+const presetIndex = id => LOAD_LIST.findIndex(p => p.id === id);
 {
   const sel = $('presets'), opt = (t, v) => { const o = document.createElement('option'); o.textContent = t; o.value = v; return o; };
   let i = 0;
@@ -1077,8 +1094,8 @@ const RADIO_Z = 50;                                  // what a radio and its SWR
 const radioG = z => gammaFromZ(z.R, z.X, RADIO_Z);   // the reflection the radio sees, whatever the impedance of the line
 const tunerBand = f => f >= 1.8 && f <= 54;          // the range antenna tuners are made for
 const cur = () => LOAD_LIST[S.preset];
-const isVert = p => LOADS['Verticals'].includes(p);
-const multiBand = p => !!(p.multi || p.m.t === 'endfed');        // types people do use on several bands
+const isVert = p => !!(p.pat && p.pat.vert);
+const multiBand = p => !!p.multi;                                // types people do use on several bands
 // The model with the user's settings folded in: coil Q, the frequency the coil was chosen for, ground loss.
 // A loading coil is chosen to tune one length (S.coilLen) on one frequency (S.f0), and then stays that coil.
 function antM(p, tuneF) {
@@ -1104,7 +1121,7 @@ const antMode = () => !!(cur() && cur().m);
 // fit: outside this range the page says so and shows an open circuit.
 function validRange(p, f) {
   const l0 = C_M_MHZ / f;
-  return p.m.t === 'loop' || p.m.t === 'magloop' ? [p.r[0] * l0, p.r[1] * l0] : [Math.max(0.02, 0.001 * l0), 60 * l0];
+  return p.strict ? [p.r[0] * l0, p.r[1] * l0] : [Math.max(0.02, 0.001 * l0), 60 * l0];
 }
 // Length (metres) where this antenna has no reactance. Single-band types: the one near the typical length.
 // Types used on several bands: the resonance nearest `near` (default: the current length), so a wire on a harmonic
@@ -1147,7 +1164,7 @@ function bestLength(p) {
   scan(Math.max(lo, best - step), Math.min(hi, best + step), 60);
   return bestVal = { len: best, n: fs.length, swrs: fs.map(f => { const m = refl(f, best); return m >= 1 ? Infinity : (1 + m) / (1 - m); }) };
 }
-const typicalLen = p => p.m.t === 'dual' ? p.m.len0 / WIRES[S.wire].k : p.m.t === 'loaded' ? p.d * C_M_MHZ / S.f : (p.res && resLen(p, p.d * C_M_MHZ / S.f)) || p.d * C_M_MHZ / S.f;
+const typicalLen = p => p.typical ? p.typical(p) : (p.res && resLen(p, p.d * C_M_MHZ / S.f)) || p.d * C_M_MHZ / S.f;
 let modelOk = true;                                  // false: the antenna's length is outside its model on this band
 function applyPreset() {
   const p = cur();
@@ -1377,14 +1394,14 @@ function render() {
     setNum('antFt', +(S.antLen * FT_PER_M).toFixed(S.antLen * FT_PER_M < 3 ? 3 : 2)); setNum('antM', +S.antLen.toFixed(3));
     $('antWhat').textContent = `(${p.what})`;
     $('antMeans').textContent = lengthMeans(p, S.antLen);
-    if (p.m.t === 'magloop') $('antMeans').dataset.eq = EQ_MAGLOOP; else $('antMeans').removeAttribute('data-eq');
+    if (p.means === 'magloop') $('antMeans').dataset.eq = EQ_MAGLOOP; else $('antMeans').removeAttribute('data-eq');
     const best = bestLength(p), [vlo, vhi] = validRange(p, S.f), wl = `${(S.antLen / l0).toFixed(3)} wavelengths. `;
     $('antRes').style.display = res || best ? '' : 'none';
     $('antRes').textContent = best ? `Best length for the ${best.n} selected bands` : 'Trim to resonance';
     $('antOut').textContent = !modelOk
       ? `${wl}Not modelled: on this band the page can only work out this antenna type between ${lenName(vlo)} and ${lenName(vhi)}. The chart shows an open circuit.`
       : wl + (coilOff ? (canCoil ? `The loading coil was chosen to tune ${lenName(S.coilLen)} on ${+(S.f0 || S.f).toPrecision(4)} MHz, so here the antenna is far from resonance.` : 'At this length the antenna needs no loading coil: pick a full-size type instead.')
-        : p.m.t === 'magloop' ? 'A magnetic loop is not trimmed to length: its capacitor is retuned for each frequency, which is assumed here.'
+        : p.resNote ? p.resNote
         : !res ? 'This type is not resonant anywhere near this length.'
         : (many ? `Nearest resonant length: ${lenName(res)} (${(res / l0).toFixed(2)} wavelengths). ` : `Resonant at about ${lenName(res)}. `) +
           (Math.abs(off) < 0.15 ? 'You are right on it.' : `You are ${Math.abs(off).toFixed(1)}% too ${off > 0 ? 'long' : 'short'}.` + (loaded ? ' Trim it, or choose a coil to suit this length.' : ''))) +
@@ -1691,15 +1708,9 @@ $('presets').addEventListener('change', e => {
   const p = cur();
   S.f0 = S.f;                                               // a loading coil is chosen for the band in use when the type is picked
   S.rg = (p && p.rg) || 0;
-  if (p && p.m && p.m.t === 'dual') {                       // made for two bands: start on them, at the standard size
-    S.dbCoil = p.m.coil0; S.dbPos = p.m.pos0 * 100;
-    if (!(S.f >= 144 && S.f <= 148) && !(S.f >= 420 && S.f <= 450)) S.f = 146;
-    bandSel.clear(); bandSel.add(146); bandSel.add(446);
-  }
-  if (p && p.m && p.m.t === 'magloop') S.wire = 't50';      // these are made of tubing
   S.hFeed = null;
+  if (p && p.onPick) p.onPick(p);                           // before the length: it may change the band or the wire
   if (p && p.m) { S.antLen = typicalLen(p); S.coilLen = S.antLen; }
-  if (p && /^Low dipole/.test(p.n)) S.h = clamp(0.1 * C_M_MHZ / S.f, 0.3, 152.4);      // this type means a wire about a tenth of a wavelength up
   if (p && !p.m) { S.R = p.R === null ? S.z0 : p.R; S.X = p.X; }                       // a fixed test load
   render();
 });
@@ -1797,7 +1808,7 @@ function renderBands() {
   const p = cur(), td = (tr, t) => { const c = document.createElement('td'); c.textContent = t; tr.append(c); return c; };
   $('bandHint').textContent = p && p.m
     ? `Your ${p.n.toLowerCase()} stays ${lenName(S.antLen)} long and the coax stays ${(S.len * FT_PER_M).toFixed(1)} ft. This is how that one setup behaves on each band.` +
-      (multiBand(p) ? '' : p.m.t === 'magloop' ? ' A magnetic loop is retuned for every band, so each band is shown with its capacitor set for it. A dash means the loop is too big or too small for that band.' : p.m.t === 'loop' ? ' The loop model only holds near one wavelength of wire, so other bands show a dash.' : ' This is a single-band design, so expect the other bands to be far off.')
+      (multiBand(p) ? '' : p.bandsNote || ' This is a single-band design, so expect the other bands to be far off.')
     : 'This load is a fixed R and X, so only the coax changes from band to band.';
   $('idealNote').hidden = S.loss > 0;
   const ghosts = [];
@@ -1910,7 +1921,7 @@ const LESSON = [
 ];
 
 // ---- lesson: sizing a loading coil for a short whip ----------------------
-const WHIP_I = LOAD_LIST.findIndex(p => p.n === 'Loaded mobile whip'), EFHW_I = LOAD_LIST.findIndex(p => p.m && p.m.t === 'endfed' && p.m.ratio === 49);
+const WHIP_I = presetIndex('whip'), EFHW_I = presetIndex('efhw');
 const pickPreset = i => { $('presets').value = i; $('presets').dispatchEvent(new Event('change')); };
 const coilNow = () => coilFor(cur()) * 1e6;                    // microhenries that would tune the present whip on this frequency
 // Wheeler's formula for a single-layer coil, solved for the number of turns: d = diameter in inches, tpi = turns per inch
@@ -1972,7 +1983,7 @@ const EFHW = [
 ];
 
 // ---- lesson: how much power the coax loses ---------------------------------
-const OPEN_I = LOAD_LIST.findIndex(p => p.n === 'Open end'), YAGI_I = LOAD_LIST.findIndex(p => /^Yagi/.test(p.n));
+const OPEN_I = presetIndex('open'), YAGI_I = presetIndex('yagi');
 const setCable = k => { $('cables').value = k; $('cables').dispatchEvent(new Event('change')); };
 const per100 = () => { const c = CABLES[S.cable]; return c ? c.k1 * Math.sqrt(S.f) + c.k2 * S.f : S.loss; };
 const lossLine = () => `Coax loss: ${$('oLoss').textContent}. ${$('oReach').textContent} of the radio's power reaches the antenna.`;
@@ -2039,26 +2050,27 @@ const GAIN = [
 const GUIDES = { guide: STEPS, dipole: LESSON, coil: COIL, efhw: EFHW, coax: COAX, gain: GAIN };
 const LESSON_NAMES = { dipole: 'Dipole lesson', coil: 'Coil lesson', efhw: 'End-fed lesson', coax: 'Coax loss lesson', gain: 'Gain lesson' };
 // ---- what "antenna length" measures for each type, and the sizes of its other parts ------
-function lengthMeans(p, L) {
-  const ft = m => lenName(m).split(' (')[0], q = C_M_MHZ / S.f / 4, t = p.m.t, n = p.n;
-  if (/Yagi/.test(n)) return `This is the driven element only: the one the coax connects to, tip to tip. The other elements are not set here. As a guide, the reflector is about 5% longer (${ft(L * 1.05)}) and the first director about 5% shorter (${ft(L * 0.95)}).`;
-  if (/Folded/.test(n)) return `The width of the folded loop, end to end. Both parallel wires are this long, so it takes about ${ft(2 * L)} of wire.`;
-  if (/Inverted V/.test(n)) return `Both sloping legs added together, not the distance between the ends on the ground. Each leg is ${ft(L / 2)}.`;
-  if (t === 'ocf') return `The whole wire, end to end. The feed point splits it into a short leg of ${ft(L * p.m.feed)} and a long leg of ${ft(L * (1 - p.m.feed))}.`;
-  if (t === 'endfed') return 'The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.';
-  if (t === 'bazooka') { const st = L * 0.25 * p.m.vf / 0.486; return `The whole antenna, tip to tip. The coax part in the middle is ${ft(2 * st)} (${ft(st)} each side of the feed point), and a plain wire tail of ${ft(L / 2 - st)} finishes each end.`; }
-  if (t === 'loaded' && p.m.dip) return `The whole antenna, tip to tip, with the coils in place. Each leg is ${ft(L / 2)}; the wire wound into the coils is not counted.`;
-  if (t === 'magloop') { const z = antZ(p, S.f, L), eff = z.Rrad / (z.Rrad + z.Rloss), v = Math.sqrt(100 / (z.Rrad + z.Rloss)) * 2 * Math.PI * S.f * 1e6 * z.Lh * Math.SQRT2;
-    return `All the way round the loop: as a circle it is ${ft(L / Math.PI)} across. On this frequency the tuning capacitor is about ${z.C * 1e12 < 10 ? (z.C * 1e12).toFixed(1) : Math.round(z.C * 1e12)} pF, with about ${v >= 1000 ? (v / 1000).toFixed(1) + ' kV' : Math.round(v) + ' V'} across it at 100 W. About ${eff < 0.095 ? (eff * 100).toFixed(1) : Math.round(eff * 100)}% of the power is radiated; the rest heats the tubing.`; }
-  if (t === 'dual') return `The whip from its base to its tip, with the phasing coil in place (${ft(L * S.dbPos / 100)} up). The wire wound into the coil and the matching parts in the base are not counted.`;
-  if (t === 'loaded') return 'The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.';
-  if (LOADS['Verticals'].includes(p)) return /whip/i.test(n)
-    ? 'The whip from its base to its tip. The vehicle body or ground it works against is not counted.'
-    : `The upright radiator only. Radials are not counted: make each about a quarter wave, ${ft(q)}.`;
-  if (t === 'loop') return `All the wire around the loop. As a square, each side is ${ft(L / 4)}; as a triangle, each side is ${ft(L / 3)}.`;
-  if (t === 'slot') return 'The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.';
-  return `One straight wire, tip to tip, fed in the middle. Each leg is ${ft(L / 2)}.`;
-}
+// One sentence per kind of length, chosen by the type's `means` entry. lenFt writes a length (metres) in feet or inches.
+const lenFt = m => lenName(m).split(' (')[0];
+const MEANS = {
+  dipole: (p, L) => `One straight wire, tip to tip, fed in the middle. Each leg is ${lenFt(L / 2)}.`,
+  yagi: (p, L) => `This is the driven element only: the one the coax connects to, tip to tip. The other elements are not set here. As a guide, the reflector is about 5% longer (${lenFt(L * 1.05)}) and the first director about 5% shorter (${lenFt(L * 0.95)}).`,
+  folded: (p, L) => `The width of the folded loop, end to end. Both parallel wires are this long, so it takes about ${lenFt(2 * L)} of wire.`,
+  invV: (p, L) => `Both sloping legs added together, not the distance between the ends on the ground. Each leg is ${lenFt(L / 2)}.`,
+  ocf: (p, L) => `The whole wire, end to end. The feed point splits it into a short leg of ${lenFt(L * p.m.feed)} and a long leg of ${lenFt(L * (1 - p.m.feed))}.`,
+  endfed: () => 'The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.',
+  bazooka: (p, L) => { const st = L * 0.25 * p.m.vf / 0.486; return `The whole antenna, tip to tip. The coax part in the middle is ${lenFt(2 * st)} (${lenFt(st)} each side of the feed point), and a plain wire tail of ${lenFt(L / 2 - st)} finishes each end.`; },
+  loadedDipole: (p, L) => `The whole antenna, tip to tip, with the coils in place. Each leg is ${lenFt(L / 2)}; the wire wound into the coils is not counted.`,
+  magloop: (p, L) => { const z = antZ(p, S.f, L), eff = z.Rrad / (z.Rrad + z.Rloss), v = Math.sqrt(100 / (z.Rrad + z.Rloss)) * 2 * Math.PI * S.f * 1e6 * z.Lh * Math.SQRT2;
+    return `All the way round the loop: as a circle it is ${lenFt(L / Math.PI)} across. On this frequency the tuning capacitor is about ${z.C * 1e12 < 10 ? (z.C * 1e12).toFixed(1) : Math.round(z.C * 1e12)} pF, with about ${v >= 1000 ? (v / 1000).toFixed(1) + ' kV' : Math.round(v) + ' V'} across it at 100 W. About ${eff < 0.095 ? (eff * 100).toFixed(1) : Math.round(eff * 100)}% of the power is radiated; the rest heats the tubing.`; },
+  dual: (p, L) => `The whip from its base to its tip, with the phasing coil in place (${lenFt(L * S.dbPos / 100)} up). The wire wound into the coil and the matching parts in the base are not counted.`,
+  loadedWhip: () => 'The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.',
+  whip: () => 'The whip from its base to its tip. The vehicle body or ground it works against is not counted.',
+  radiator: () => `The upright radiator only. Radials are not counted: make each about a quarter wave, ${lenFt(C_M_MHZ / S.f / 4)}.`,
+  loop: (p, L) => `All the wire around the loop. As a square, each side is ${lenFt(L / 4)}; as a triangle, each side is ${lenFt(L / 3)}.`,
+  slot: () => 'The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.',
+};
+const lengthMeans = (p, L) => MEANS[p.means || 'dipole'](p, L);
 
 // ---- SWR against frequency, and coil Q ---------------------------------------
 const SW_TOP = 6;                                    // the graph clips here
@@ -2081,7 +2093,7 @@ function renderSweep() {
   }
   for (const b of $('swSpan').children) b.setAttribute('aria-pressed', +b.dataset.s === S.span);
   // the sweep: this antenna, at this length, with this coax, at every frequency in the window
-  const magL = ant && p.m.t === 'magloop', span = S.span * (magL ? 0.1 : 1);       // a magnetic loop's dip is so narrow the window is zoomed in ten times
+  const magL = ant && !!p.zoom, span = S.span * (p && p.zoom || 1);                // a magnetic loop's dip is so narrow the window is zoomed in ten times
   const N = 200, f1 = S.f * (1 - span), f2 = S.f * (1 + span), NONE = { R: NaN, X: NaN };
   const zAt = f => {
     if (!ant) return { R: S.R, X: S.X };
@@ -2173,15 +2185,10 @@ $('qN').addEventListener('blur', render);
 // ---- radiation pattern ----------------------------------------------------
 // Which pattern model fits this antenna type: a level wire (with its feed point), a ground-mounted vertical,
 // a Yagi, an upright full-wave loop, a slot in a metal sheet, or none.
+// How this type's pattern is drawn: its `pat` entry, with the loop's flat or upright setting folded in.
 function patKind(p) {
-  if (!p || !p.m) return null;
-  if (LOADS['Verticals'].includes(p)) return { vert: true, mast: /^Ground plane/.test(p.n), dual: p.m.t === 'dual' };       // mast: raised off the ground, with its own radials
-  if (/^Yagi/.test(p.n)) return { yagi: true, feed: 0.5 };
-  if (p.m.t === 'loop') return { loop: true, flat: S.loopFlat, feed: 0.5 };
-  if (p.m.t === 'slot') return { slot: true };
-  if (p.m.t === 'magloop') return { mag: true };
-  if (!LOADS['Dipoles and wires'].includes(p)) return null;
-  return { ef: p.m.t === 'endfed', feed: p.m.t === 'endfed' ? 0 : p.m.t === 'ocf' ? p.m.feed : 0.5, invV: /^Inverted V/.test(p.n), low: /^Low dipole/.test(p.n) };
+  if (!p || !p.m || !p.pat) return null;
+  return p.pat.loop ? { ...p.pat, flat: S.loopFlat } : p.pat;
 }
 const RAD = Math.PI / 180;
 // The middle panel shows either the Smith chart or the pattern plots.
