@@ -1894,6 +1894,22 @@ const STEPS = [
     live: () => $('tS').textContent },
 ];
 
+// ---- lessons ---------------------------------------------------------------
+// Each lesson is a list of steps like the step-by-step guide's: t title, x text, live a line worked out from the
+// present state, acts buttons that set something up, spot the part of the page to point at, pat show the pattern.
+// Helpers the lessons share: things their buttons do, and lines they quote from the page.
+const WHIP_I = presetIndex('whip'), EFHW_I = presetIndex('efhw'), OPEN_I = presetIndex('open'), YAGI_I = presetIndex('yagi');
+const pickPreset = i => { $('presets').value = i; $('presets').dispatchEvent(new Event('change')); };
+const setCable = k => { $('cables').value = k; $('cables').dispatchEvent(new Event('change')); };
+const toBand = f => { S.f = f; if (antMode()) S.antLen = typicalLen(cur()); };
+const setWhip = m => { S.antLen = m; recoil(cur()); };
+const setH = (far, feed) => { S.h = clamp(far, H_MIN, H_MAX); S.hFeed = feed == null ? null : clamp(feed, H_MIN, H_MAX); S.patEl = null; };
+const coilNow = () => coilFor(cur()) * 1e6;                    // microhenries that would tune the present whip on this frequency
+// Wheeler's formula for a single-layer coil, solved for the number of turns: d = diameter in inches, tpi = turns per inch
+const turnsFor = (L, d, tpi) => { const k = 40 / tpi; return (k * L + Math.sqrt(k * k * L * L + 72 * d * d * d * L)) / (2 * d * d); };
+const per100 = () => { const c = CABLES[S.cable]; return c ? c.k1 * Math.sqrt(S.f) + c.k2 * S.f : S.loss; };
+const patLine = () => `Strongest: ${$('tabPat').textContent}. ${$('patGain').textContent.split('. ')[0]}.`;
+const lossLine = () => `Coax loss: ${$('oLoss').textContent}. ${$('oReach').textContent} of the radio's power reaches the antenna.`;
 // ---- lesson: cutting a half-wave dipole --------------------------------
 const DIPOLE = LOAD_LIST[0];
 const ft2 = m => (m * FT_PER_M).toFixed(2) + ' ft';
@@ -1951,12 +1967,6 @@ const LESSON = [
 ];
 
 // ---- lesson: sizing a loading coil for a short whip ----------------------
-const WHIP_I = presetIndex('whip'), EFHW_I = presetIndex('efhw');
-const pickPreset = i => { $('presets').value = i; $('presets').dispatchEvent(new Event('change')); };
-const coilNow = () => coilFor(cur()) * 1e6;                    // microhenries that would tune the present whip on this frequency
-// Wheeler's formula for a single-layer coil, solved for the number of turns: d = diameter in inches, tpi = turns per inch
-const turnsFor = (L, d, tpi) => { const k = 40 / tpi; return (k * L + Math.sqrt(k * k * L * L + 72 * d * d * d * L)) / (2 * d * d); };
-const setWhip = m => { S.antLen = m; recoil(cur()); };
 const COIL = [
   { t: 'Pick the band for your whip', grp: ['band'],
     enter: () => { if (S.f > 30) S.f = 7.15; pickPreset(WHIP_I); },
@@ -1985,8 +1995,6 @@ const COIL = [
 ];
 
 // ---- lesson: placing an end-fed half-wave with a 49 : 1 transformer -------
-const setH = (far, feed) => { S.h = clamp(far, H_MIN, H_MAX); S.hFeed = feed == null ? null : clamp(feed, H_MIN, H_MAX); S.patEl = null; };
-const patLine = () => `Strongest: ${$('tabPat').textContent}. ${$('patGain').textContent.split('. ')[0]}.`;
 const EFHW = [
   { t: 'Pick the lowest band you want', grp: ['band'],
     enter: () => { if (S.f > 15) S.f = 7.15; bandSel.clear(); bandSel.add(S.f); pickPreset(EFHW_I); S.hFeed = null; },
@@ -2021,11 +2029,6 @@ const EFHW = [
 ];
 
 // ---- lesson: how much power the coax loses ---------------------------------
-const OPEN_I = presetIndex('open'), YAGI_I = presetIndex('yagi');
-const setCable = k => { $('cables').value = k; $('cables').dispatchEvent(new Event('change')); };
-const per100 = () => { const c = CABLES[S.cable]; return c ? c.k1 * Math.sqrt(S.f) + c.k2 * S.f : S.loss; };
-const lossLine = () => `Coax loss: ${$('oLoss').textContent}. ${$('oReach').textContent} of the radio's power reaches the antenna.`;
-const toBand = f => { S.f = f; if (antMode()) S.antLen = typicalLen(cur()); };
 const COAX = [
   { t: 'Start with a good antenna', grp: ['band'],
     enter: () => { pickPreset(0); if (!S.cable || S.cable === 'ideal') setCable('rg58'); },

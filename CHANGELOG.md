@@ -2,6 +2,10 @@
 
 ## 2026-12-24
 
+- Cleanup with no change to results: each antenna type's special cases now sit on its own table entry, the three longest drawing functions are split into named pieces, and dead code is gone.
+- Dragging the height slider with a sloping end-fed wire or an inverted V is two to four times faster.
+- Tests for the whole page (`test/browser/run.mjs`), run on every push together with the maths tests.
+- Favicon and page description.
 - Share link: a "Share" button gives a link that carries the whole design, with a Copy button.
 - Magnetic loop antenna type, with tuning capacitor, capacitor voltage and efficiency.
 - End-fed wires: separate feed point height, so a sloping wire can be drawn.
