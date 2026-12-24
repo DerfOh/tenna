@@ -7,7 +7,8 @@ An interactive page for trying out antennas: pick a band, an antenna type and it
 - The antenna keeps the length you set when you change band, so one real antenna can be checked on every band.
 - "Made from" sets the wire or tubing thickness, and whether the wire is insulated.
 - Loaded whips keep the coil they were chosen with. Coil Q and ground loss are adjustable.
-- The pattern view shows a side and top view of the radiation pattern for wire antennas and verticals at a chosen height.
+- The pattern view shows a side and top view of the radiation pattern and an estimated gain for wires, verticals, loops, Yagis and slots. Every other band you tick is drawn over it as an outline, so you can see how one antenna behaves across bands.
+- A dual-band 2 m and 70 cm mobile whip with a phasing coil is included: set the coil to 0 to see why the coil is there.
 - "Step by step" mode walks through the controls one at a time, and "Lesson: cut a dipole" walks through trimming a half-wave dipole.
 
 Everything is in `index.html`: no build step and no dependencies. Open the file in a browser, or serve the folder with GitHub Pages.
@@ -15,7 +16,7 @@ Everything is in `index.html`: no build step and no dependencies. Open the file 
 ## What the models leave out
 
 - Antennas are worked out in free space. Height above ground, sag and nearby objects shift a real antenna by a few percent, and height does not change the impedance here.
-- End-fed and off-centre-fed wires, the double bazooka, loops, slots and Yagi elements are rule-of-thumb models: good for which bands work and roughly how well, not for exact cut lengths.
+- End-fed and off-centre-fed wires, the double bazooka, loops, slots, Yagi elements and the dual-band whip (whose base match is assumed ideal at the standard size) are rule-of-thumb models: good for which bands work and roughly how well, not for exact cut lengths.
 - Near a full wavelength the figures are the right size (thousands of ohms) but not exact.
 - Transformers, baluns and tuners are treated as loss-free. The pattern assumes perfect ground.
 - Cable loss figures are typical catalogue values.

@@ -7,7 +7,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const block = html.match(/\/\/ MATH-BEGIN[\s\S]*?\/\/ MATH-END/);
 assert.ok(block, 'math block not found in index.html');
 const M = new Function(block[0] + `
-  return { wirePattern, groundFactor, lNetworks, antennaZ, Si, Ci, dipoleZ, resonantLength, roots, usefulLengths, wavelength, gammaFromZ, zFromGamma, alphaNpPerM, gammaAt, mag, swr, returnLoss, seriesEquiv };`)();
+  return { wirePattern, groundFactor, lNetworks, antennaZ, dualI, dualField, dualRaw, Si, Ci, dipoleZ, resonantLength, roots, usefulLengths, wavelength, gammaFromZ, zFromGamma, alphaNpPerM, gammaAt, mag, swr, returnLoss, seriesEquiv };`)();
 
 const near = (a, b, tol = 1e-6, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ''} expected ${b}, got ${a}`);
 const zin = (R, X, Z0, lenWl, lossDb = 0, lam = 10) =>
@@ -257,6 +257,21 @@ test('end-fed wire without compensation: each harmonic lands a little higher tha
 test('vertical: ground loss adds straight onto the feed resistance and is reported separately', () => {
   const m = { t: 'dipole', k: 0.5, mul: 2 }, len = 0.243 * 299.792458 / 7.15, z0 = M.antennaZ(m, 7.15, len, 0.001), z = M.antennaZ({ ...m, rg: 12 }, 7.15, len, 0.001);
   near(z.R, z0.R + 12, 1e-9); near(z.X, z0.X, 1e-9); near(z.Rrad, z0.R, 1e-9); near(z.Rgnd, 12, 1e-12);
+});
+test('dual-band whip: with no coil it is a plain quarter-wave vertical', () => {
+  const z = M.dualRaw({ pos: 0.5, coil: 0 }, 146, 299.792458 / 146 / 4, 0.0016);
+  near(z.R, 36.5, 1.5); near(z.X, 0, 1);
+});
+test('dual-band whip: matched on both bands at the standard size, and detuned by trimming', () => {
+  const m = { t: 'dual', len0: 0.84, pos0: 0.5, coil0: 0.25, pos: 0.5, coil: 0.25 };
+  for (const f of [146, 446]) { const z = M.antennaZ(m, f, 0.84, 0.0016); near(z.R, 50, 1e-6); near(z.X, 0, 1e-6); }
+  const z = M.antennaZ(m, 146, 0.78, 0.0016);
+  assert.ok(M.swr(M.gammaFromZ(z.R, z.X, 50)) > 1.5);
+});
+test('dual-band whip: the coil puts the 70 cm signal on the horizon, a bare whip sends it upward', () => {
+  const peak = coil => { const c = M.dualI({ pos: 0.5, coil }, 446, 0.84, 0.0016); let b = 0, at = 0;
+    for (let e = 0; e <= 90; e++) { const v = M.dualField(c, Math.sin(e * Math.PI / 180)); if (v > b) { b = v; at = e; } } return at; };
+  assert.ok(peak(0.25) <= 3); assert.ok(peak(0) >= 20);
 });
 
 console.log(`\n${n} tests passed`);
