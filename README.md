@@ -1,35 +1,51 @@
 # tenna
 
-An interactive page for trying out antennas: pick a band, an antenna type and its length, and a cable, and see on a Smith chart what the radio would see.
+An interactive page for trying out antennas. Pick a band, an antenna type and its length, and a cable, and see what your radio would see: on a Smith chart, as an SWR graph, and as a radiation pattern.
 
-- The chart shows the antenna (orange) and what the radio sees through the coax (blue). The green and amber zones are where a 50 Ω radio sees SWR up to 1.5 and 3.
-- The right-hand side shows the SWR, an SWR-against-frequency graph with its 2 : 1 edges, every band at once, what a tuner at the radio would do, and what to change to make the antenna resonant.
-- The antenna keeps the length you set when you change band, so one real antenna can be checked on every band.
-- "Made from" sets the wire or tubing thickness, and whether the wire is insulated.
-- Loaded whips keep the coil they were chosen with. Coil Q and ground loss are adjustable.
-- The pattern view shows a side and top view of the radiation pattern and an estimated gain for wires, verticals, loops, Yagis and slots. Every other band you tick is drawn over it as an outline, so you can see how one antenna behaves across bands.
-- A magnetic loop (small tuned loop) shows its tuning capacitor, the voltage across it, its efficiency and how narrow each tuning is.
-- End-fed wires take a separate feed point height and far end height, so a sloping wire with a high or low feed point can be drawn.
-- A "Share" button gives a link that opens the page with your band, antenna, heights and coax already set.
-- Five lessons under the "?" button: cutting a dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, and getting the most gain.
-- Results show how they are worked out: click a marked figure for its formula.
-- A dual-band 2 m and 70 cm mobile whip with a phasing coil is included: set the coil to 0 to see why the coil is there.
-- "Step by step" mode walks through the controls one at a time, and "Lesson: cut a dipole" walks through trimming a half-wave dipole.
+Live page: http://codingwiththeflow.com/tenna/
 
-Everything is in `index.html`: no build step and no dependencies. Open the file in a browser, or serve the folder with GitHub Pages.
+The page is built around one idea: fix the antenna first, fall back on a tuner if you cannot, and do not expect the coax length to fix anything.
+
+## What it does
+
+- **Smith chart.** The antenna is the orange dot and what the radio sees through the coax is the blue dot. The green and amber zones are where a 50 Ω radio sees an SWR up to 1.5 and 3.
+- **SWR.** The SWR at the radio, an SWR-against-frequency graph with its 2 : 1 edges, every band at once, what a tuner at the radio would have to do, and what to change to make the antenna resonant.
+- **One antenna, every band.** The antenna keeps the length you set when you change band. Tick several bands to find the one length that suits them best.
+- **Radiation pattern and gain.** A side view and a top view at a chosen height, with an estimated gain in dBi and dBd. Every other ticked band is drawn over it as an outline.
+- **How it is worked out.** Click a marked figure or an ⓘ line for the formula behind it.
+- **Share.** The "Share" button gives a link that opens the page with your band, antenna, heights and coax already set.
+- **Step by step or Expert.** A switch in the header chooses between a guided walk through the controls and everything at once.
+- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, and getting the most gain.
+
+## Antenna types
+
+- **Dipoles and wires:** half-wave dipole, inverted V, low dipole, dipole on its 3rd harmonic, folded dipole, off-centre-fed dipole (at the wire, and with its 4 : 1 balun), end-fed half-wave (with its 49 : 1 transformer, and bare), end-fed random wire, double bazooka, shortened dipole with loading coils.
+- **Verticals:** quarter-wave with flat radials, ground plane with sloped radials (on a mast), 5/8-wave, dual-band 2 m and 70 cm whip with a phasing coil, loaded mobile whip, short whip with no coil.
+- **Beams and loops:** Yagi (2 to 8 elements, adjustable spacing), full-wave loop (upright, or flat as a skywire).
+- **Small loops:** magnetic loop, with its tuning capacitor, the voltage across it and its efficiency.
+- **Slots:** fed at the centre or near one end.
+- **Fixed test loads:** perfect match, 50 Ω dummy load, short, open. Or type in R and X from an analyzer.
+
+"Made from" sets the wire or tubing thickness and whether the wire is insulated. Loaded whips keep the coil they were chosen with; coil Q and ground loss are adjustable. End-fed wires take separate feed point and far end heights, so a sloping wire can be drawn.
 
 ## What the models leave out
 
-- Antennas are worked out in free space. Height above ground, sag and nearby objects shift a real antenna by a few percent, and height does not change the impedance here.
+- Impedance is worked out in free space. Height above ground, sag and nearby objects shift a real antenna by a few percent, and height does not change the impedance or SWR here.
 - End-fed and off-centre-fed wires, the double bazooka, loops, slots, Yagi elements and the dual-band whip (whose base match is assumed ideal at the standard size) are rule-of-thumb models: good for which bands work and roughly how well, not for exact cut lengths.
 - Near a full wavelength the figures are the right size (thousands of ohms) but not exact.
-- Transformers, baluns and tuners are treated as loss-free. The pattern assumes perfect ground.
+- Transformers, baluns and tuners are treated as loss-free. The magnetic loop counts copper loss only.
+- Patterns assume flat, perfectly reflecting ground. Bent wires such as an inverted L are not modelled.
 - Cable loss figures are typical catalogue values.
+
+## Running it
+
+Everything is in `index.html`: no build step and no dependencies. Open the file in a browser, or serve the folder with GitHub Pages.
 
 ## Tests
 
 ```
-node test/math.test.mjs
+node test/math.test.mjs       # the antenna and transmission-line maths against textbook cases
+node test/browser/run.mjs     # the whole page in headless Chrome
 ```
 
-Checks the math block in `index.html` against textbook cases (quarter-wave inversion, half-wave repeat, stubs, loss, antenna models).
+The browser run needs Chrome (set `CHROME` to its path if it is not found). It loads every antenna type on eight bands, walks every step of every lesson, and round-trips a share link. It compares what the page shows with `test/browser/snapshot.txt`, so a change that is meant to leave results alone can prove it did. After a change that is meant to alter results, run it with `--update` and review the diff of the snapshot.
