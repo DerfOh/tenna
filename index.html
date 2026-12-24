@@ -1335,18 +1335,9 @@ function placeZones() {
 }
 function setNum(id, v) { const e = $(id); if (document.activeElement !== e) e.value = v; }
 
-function render() {
-  applyCable();
-  applyPreset();
-  const lam = maxLen(), alpha = alphaNpPerM(S.loss);
-  S.len = clamp(S.len, 0, MAX_LEN);
-  const gL = gammaFromZ(S.R, S.X, S.z0);
-  const gIn = gammaAt(gL, S.len, lam, alpha);
-  const zIn = zFromGamma(gIn, S.z0);
-  const gR = radioG(zIn), odd = Math.abs(S.z0 - RADIO_Z) > 0.5;      // gR: what a 50 ohm radio sees. odd: the line is not 50 ohms
-  const el8 = S.len / lam;
-
-  // controls
+// The sliders, number boxes and band buttons, set from the state.
+function renderControls(v) {
+  const { lam, el8 } = v;
   const laps = S.len / (lam / 2), lapStart = Math.floor(laps + 1e-9) * lam / 2;
   $('len').value = S.len * FT_PER_M;
   $('lenFine').value = Math.round((S.len - lapStart) / (lam / 2) * 1000);
@@ -1366,7 +1357,10 @@ function render() {
     b.style.setProperty('--bc', bandColor(i));
   });
   for (const b of $('lenChips').children) b.setAttribute('aria-pressed', Math.abs(+b.dataset.l - el8) < 0.0006);
-
+}
+// The "2. Antenna" tab: type, length, what the length means, and the antenna's own trace on the chart.
+function renderAntenna(v) {
+  const { gL } = v;
   $('presets').value = S.preset;
   if (S.preset === '' && lastPreset !== '') $('rxBox').open = true;
   lastPreset = S.preset;
@@ -1410,8 +1404,10 @@ function render() {
   }
   $('z0Echo').textContent = ohms(S.z0);
   $('loadSay').textContent = describeLoad(gL);
-
-  // chart
+}
+// The Smith chart: zones, the coax trace and the two dots.
+function renderChart(v) {
+  const { lam, alpha, gL, gIn } = v;
   buildLabels();
   placeZones();
   $('swr').setAttribute('r', mag(gL));
@@ -1430,8 +1426,10 @@ function render() {
   $('traceOld').setAttribute('d', d1 > d0 ? arc(d0, d1, S.loss > 0 ? 48 : 0) : '');
   place('loadDot', gL); place('loadHandle', gL); place('inDot', gIn);
   tag('loadTag', gL, -1); tag('inTag', gIn, 1);
-
-  // SWR meter, and what a tuner would do
+}
+// The SWR meter and what a tuner at the radio would have to do.
+function renderTuner(v) {
+  const { gL, zIn, gR, odd } = v;
   meter('m1', gR, odd ? `Your antenna, through this ${ohms(S.z0)} Ω line, straight into a 50 Ω radio with no tuner or balun. This line is not 50 Ω, so its length changes this reading.`
     : S.loss > 0 ? 'Your antenna, through this coax, with no tuner. Cable loss improves this a little, but only by burning power.'
     : 'Your antenna, through this coax, with no tuner. Changing the antenna moves this needle; coax length does not.');
@@ -1454,8 +1452,10 @@ function render() {
     : `The coil goes in line and the capacitor goes across the ${tu.sol.side} side. ` +
       (tu.auto ? '' : 'This one needs a different arrangement from a simple autotuner (coil in line, capacitor across); a manual tuner usually copes. ') + power;
   $('oReach').textContent = `${tu.reach.toFixed(0)}%`;
-
-  // readouts
+}
+// The "Numbers at the radio end of the coax" readouts.
+function renderReadouts(v) {
+  const { gL, zIn, gR, el8 } = v;
   $('oZ').textContent = fmtZ(zIn);
   $('oEq').textContent = fmtEq(zIn).replace(' (inductor)', '');
   $('oSwr').textContent = fmtSwr(swr(gR));
@@ -1466,6 +1466,20 @@ function render() {
   const lossDb = S.loss * S.len * FT_PER_M / 100;
   $('oLoss').textContent = `${lossDb.toFixed(2)} dB (${(100 - 100 * Math.pow(10, -lossDb / 10)).toFixed(0)}% lost)`;
   $('note').textContent = note(gL, el8);
+}
+// Everything on the page, from the state. Called after every change.
+function render() {
+  applyCable();
+  applyPreset();
+  const lam = maxLen(), alpha = alphaNpPerM(S.loss);
+  S.len = clamp(S.len, 0, MAX_LEN);
+  const gL = gammaFromZ(S.R, S.X, S.z0);
+  const gIn = gammaAt(gL, S.len, lam, alpha);
+  const zIn = zFromGamma(gIn, S.z0);
+  const gR = radioG(zIn), odd = Math.abs(S.z0 - RADIO_Z) > 0.5;      // gR: what a 50 ohm radio sees. odd: the line is not 50 ohms
+  const el8 = S.len / lam;
+  const v = { lam, alpha, gL, gIn, zIn, gR, odd, el8 };
+  renderControls(v); renderAntenna(v); renderChart(v); renderTuner(v); renderReadouts(v);
 
   renderStrip(gL, lam, alpha);
   renderFixes(gL, gR, zIn, lam, alpha);
@@ -2074,9 +2088,8 @@ const lengthMeans = (p, L) => MEANS[p.means || 'dipole'](p, L);
 
 // ---- SWR against frequency, and coil Q ---------------------------------------
 const SW_TOP = 6;                                    // the graph clips here
-function renderSweep() {
-  const p = cur(), ant = !!(p && p.m), c = CABLES[S.cable], loaded = ant && p.m.t === 'loaded', vert = ant && isVert(p);
-  // loss controls: coil Q for loaded antennas, ground loss for anything worked against ground
+// Loss controls: coil Q for loaded antennas, ground loss for anything worked against ground, and what they cost.
+function renderLossControls(p, loaded, vert) {
   $('qCtl').hidden = !loaded && !vert;
   $('qRows').hidden = !loaded;
   $('rgCtl').hidden = !vert;
@@ -2091,8 +2104,11 @@ function renderSweep() {
       : `Ground loss adds ${ohms(z.Rgnd)} Ω to ${ohms(z.Rrad)} Ω of useful (radiation) resistance, so about ${pct(eff)} of the power is radiated. ` +
         'Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.';
   }
-  for (const b of $('swSpan').children) b.setAttribute('aria-pressed', +b.dataset.s === S.span);
-  // the sweep: this antenna, at this length, with this coax, at every frequency in the window
+}
+// SWR against frequency for this antenna, at this length, through this coax.
+// Returns the frequencies fs and, for each, v = [SWR at the radio, SWR at the antenna] (null where the model does not hold).
+function sweepCalc(p, ant, loaded) {
+  const c = CABLES[S.cable];
   const magL = ant && !!p.zoom, span = S.span * (p && p.zoom || 1);                // a magnetic loop's dip is so narrow the window is zoomed in ten times
   const N = 200, f1 = S.f * (1 - span), f2 = S.f * (1 + span), NONE = { R: NaN, X: NaN };
   const zAt = f => {
@@ -2115,8 +2131,6 @@ function renderSweep() {
     }
   }
   const wantMatch = ant && (S.swMatch == null ? loaded : S.swMatch), matched = wantMatch && reson && rDip > 0, ratio = matched ? S.z0 / rDip : 1;
-  $('swMatchRow').hidden = !ant;
-  for (const b of $('swMatch').children) b.setAttribute('aria-pressed', (b.dataset.k === '1') === wantMatch);
   const at = f => {
     const z0 = zAt(f), z = { R: z0.R * ratio, X: z0.X * ratio };
     if (!isFinite(z.R) || !isFinite(z.X)) return null;
@@ -2124,7 +2138,16 @@ function renderSweep() {
     const gL = gammaFromZ(Math.max(0, z.R), z.X, S.z0), gIn = gammaAt(gL, S.len, wavelength(f, S.vf), alphaNpPerM(loss));
     return [swr(radioG(zFromGamma(gIn, S.z0))), swr(gL)];
   };
-  const fs = Array.from({ length: N + 1 }, (_, i) => f1 + (f2 - f1) * i / N), v = fs.map(at);
+  const fs = Array.from({ length: N + 1 }, (_, i) => f1 + (f2 - f1) * i / N);
+  return { N, f1, f2, span, magL, fs, v: fs.map(at), rDip, reson, wantMatch, matched };
+}
+function renderSweep() {
+  const p = cur(), ant = !!(p && p.m), loaded = ant && p.m.t === 'loaded', vert = ant && isVert(p);
+  renderLossControls(p, loaded, vert);
+  for (const b of $('swSpan').children) b.setAttribute('aria-pressed', +b.dataset.s === S.span);
+  const { N, f1, f2, span, magL, fs, v, rDip, reson, wantMatch, matched } = sweepCalc(p, ant, loaded);
+  $('swMatchRow').hidden = !ant;
+  for (const b of $('swMatch').children) b.setAttribute('aria-pressed', (b.dataset.k === '1') === wantMatch);
   const X = f => 34 + (f - f1) / (f2 - f1) * 358, Y = sw => 172 - (Math.min(sw, SW_TOP) - 1) / (SW_TOP - 1) * 160;
   const g = $('swG'); g.replaceChildren();
   g.append(el('rect', { x: 34, width: 358, y: Y(3), height: Y(1.5) - Y(3), fill: 'var(--amber, #f59f00)', opacity: 0.13 }));
@@ -2319,44 +2342,12 @@ function patCalc(p, kind, f) {
   }
   return { L, hWl, fine, free, g, best, azB, elB, azMax, e0, hMast, droop, endH, N, sloped: !!sl, slope, hfWl };
 }
-function renderPattern() {
-  const p = cur(), kind = patKind(p), lam0 = C_M_MHZ / S.f, hWl = S.h / lam0;
-  $('patBands').replaceChildren();
-  for (const b of document.querySelectorAll('.gainBox')) b.hidden = true;
-  setNum('hFt', +(S.h * FT_PER_M).toFixed(1)); setNum('hM', +S.h.toFixed(2));
-  $('hgt').value = S.h * FT_PER_M;
-  $('hWl').textContent = `${hWl.toFixed(2)} wavelengths up`;
-  const noH = !!kind && !!((kind.vert && !kind.mast) || kind.slot);                    // drawn without a height: verticals stand on the ground, slots are VHF and up
-  for (const id of ['hFt', 'hM', 'hgt']) $(id).disabled = !kind || noH;
-  $('yagiRow').hidden = $('yagiDRow').hidden = !(kind && kind.yagi); $('yagiN').value = S.yagiN; setNum('yagiD', S.yagiD);
-  $('slotRow').hidden = !(kind && kind.slot); setNum('slotEdge', S.slotEdge);
-  $('feedHRow').hidden = !(kind && kind.ef); setNum('hfFt', +((S.hFeed == null ? S.h : S.hFeed) * FT_PER_M).toFixed(1));
-  $('hLbl').textContent = kind && kind.ef ? 'Far end height' : 'Height above ground';
-  $('hfSame').setAttribute('aria-pressed', S.hFeed == null);
-  $('hfR').hidden = $('hfEnds').hidden = $('feedHRow').hidden; $('hfR').value = (S.hFeed == null ? S.h : S.hFeed) * FT_PER_M;
-  $('hfSay').textContent = S.hFeed == null || Math.abs(S.hFeed - S.h) <= 0.05 ? 'level with the far end' : S.hFeed > S.h ? 'wire slopes down from the feed point' : 'wire slopes up from the feed point';
-  $('dualRow').hidden = !(kind && kind.dual); setNum('dbCoil', S.dbCoil); setNum('dbPos', S.dbPos);
-  $('vRow').hidden = !(kind && kind.invV); setNum('vAngle', S.vAngle);
-  $('loopRow').hidden = !(kind && kind.loop); $('loopFlat').value = S.loopFlat ? '1' : '0';
-  for (const id of ['pEl', 'pElN', 'pElAuto']) $(id).disabled = !kind;
-  if (!kind) {
-    $('tabPat').textContent = 'n/a';
-    $('patEl').replaceChildren(); $('patAz').replaceChildren(); $('patElCap').textContent = $('patAzCap').textContent = $('pElSay').textContent = $('patGain').textContent = $('patGainMid').textContent = '';
-    $('patMidSay').textContent = antMode()
-      ? `This page cannot work out a pattern for this antenna type (${p.n.split(',')[0]}).`
-      : 'A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".';
-    return;
-  }
-  const L = S.antLen * WIRES[S.wire].k / lam0, span = kind.vert ? 2 * L : L;
-  if (!modelOk || span > 12) {                        // too long in wavelengths: hundreds of hair-thin lobes
-    $('tabPat').textContent = 'n/a';
-    $('patEl').replaceChildren(); $('patAz').replaceChildren(); $('patElCap').textContent = $('patAzCap').textContent = $('pElSay').textContent = $('patGain').textContent = $('patGainMid').textContent = '';
-    $('patMidSay').textContent = !modelOk ? 'No pattern: this antenna is not modelled at this length on this band.'
-      : `On this band the antenna is ${L.toFixed(1)} wavelengths long. That splits the pattern into too many thin lobes to draw usefully.`;
-    return;
-  }
-  const { fine, free, g, best, azB, elB, azMax, e0, hMast, droop, endH, N, sloped, slope } = patCalc(p, kind, S.f);
-  const up = !kind.vert && !kind.slot && elB >= 80;                    // a low level wire fires straight up
+// Shared by both plots: points along a curve as an SVG list, and the three guide rings (full, half and a tenth of the peak power).
+const patPts = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i)).map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(' ');
+const PAT_RINGS = [1, Math.SQRT1_2, Math.sqrt(0.1)];
+// The gain line, and the working behind it for the "How this gain is worked out" popup.
+function patGainText(v) {
+  const { p, kind, hWl, noH, fine, free, g, sloped, up } = v;
   // Gain: the strongest direction compared with the same power spread evenly over the whole sky (dBi).
   // Every model here is the same above and below the level plane, so the free-space figure uses the upper half twice.
   const sums = f => { let pk = 0, tot = 0;
@@ -2397,13 +2388,10 @@ function renderPattern() {
       `<p>Here the directivity is ${n2(Df)} in free space${Dg == null ? '' : ` and ${n2(Dg)} over ground`}, and ${eff >= 0.9995 ? 'the antenna is taken as loss-free (efficiency 1)' : `${(eff * 100).toFixed(eff < 0.095 ? 1 : 0)}% of the power is radiated`}. Loss in the coax is not included.</p>`;
     for (const b of document.querySelectorAll('.gainBox')) { b.hidden = false; const d = b.querySelector('.gainHow'); if (d.innerHTML !== html) d.innerHTML = html; }
   }
-  const elV = S.patEl == null ? elB : clamp(S.patEl, e0, 89);       // angle the top view is drawn at
-  let bestV = 0, azV = azB;
-  for (let az = 0; az <= azMax; az += 2) { const v = g(az, elV); if (v > bestV * 1.0005) { bestV = v; azV = az; } }
-  const share = Math.round((bestV / best) ** 2 * 100);
-  setNum('pElN', elV); $('pEl').value = elV;
-  $('pElAuto').setAttribute('aria-pressed', S.patEl == null);
-  $('pElSay').textContent = S.patEl == null ? 'following the strongest angle' : `${share}% of peak power here`;
+}
+// The other ticked bands that can be drawn at this length, and the names of those that cannot.
+function patOthers(v) {
+  const { p, kind } = v;
   // The other selected bands, drawn as outlines over the working band so the change in shape is plain to see.
   // Each is scaled to its own strongest direction. Yagis and slots are single-band designs, so they get none.
   const sel = kind.yagi || kind.slot ? [] : ALL_BANDS.map((b, i) => [b[0], b[1], bandColor(i)]).filter(b => bandSel.has(b[1]) && Math.abs(b[1] - S.f) > 1e-6);
@@ -2413,23 +2401,25 @@ function renderPattern() {
     return { name, col, ...patCalc(p, kind, f) };
   });
   const skipped = sel.filter((b, i) => !others[i]).map(b => b[0]);
-  others = others.filter(Boolean);
-  const pts = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i)).map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(' ');
-  const rings = [1, Math.SQRT1_2, Math.sqrt(0.1)];
+  return { others: others.filter(Boolean), skipped };
+}
+// Side view: signal against the angle above the horizon.
+function patSideView(v) {
+  const { g, best, azB, elV, others } = v;
   // side view: angle above the horizon, strongest direction to the right and the opposite direction to the left
   const elS = $('patEl'); elS.replaceChildren();
-  for (const [i, r] of rings.entries()) elS.append(el('path', { class: 'ring' + (i ? ' in' : ''), d: `M${-r} 0 A${r} ${r} 0 0 1 ${r} 0` }));
+  for (const [i, r] of PAT_RINGS.entries()) elS.append(el('path', { class: 'ring' + (i ? ' in' : ''), d: `M${-r} 0 A${r} ${r} 0 0 1 ${r} 0` }));
   elS.append(el('line', { class: 'ring', x1: -1.15, x2: 1.15, y1: 0, y2: 0 }));
   for (const a of [30, 60, 90, 120, 150]) {
     elS.append(el('line', { class: 'ring in', x1: 0, y1: 0, x2: Math.cos(a * RAD), y2: -Math.sin(a * RAD) }));
     elS.append(el('text', { x: 1.08 * Math.cos(a * RAD), y: -1.06 * Math.sin(a * RAD), 'text-anchor': 'middle' }, `${a > 90 ? 180 - a : a}°`));
   }
   elS.append(el('text', { x: 0, y: 0.11, 'text-anchor': 'middle' }, 'ground'));
-  elS.append(el('polygon', { class: 'lobe', points: pts(180, i => {
+  elS.append(el('polygon', { class: 'lobe', points: patPts(180, i => {
     const e = Math.min(i, 180 - i), r = g(i <= 90 ? azB : azB + 180, e) / best;
     return [r * Math.cos(i * RAD), -r * Math.sin(i * RAD)];
   }) + ' 0,0' }));
-  for (const o of others) elS.append(el('polygon', { class: 'lobe2', stroke: o.col, points: pts(180, i => {
+  for (const o of others) elS.append(el('polygon', { class: 'lobe2', stroke: o.col, points: patPts(180, i => {
     const e = Math.max(o.e0, Math.min(i, 180 - i)), r = o.g(i <= 90 ? o.azB : o.azB + 180, e) / o.best;
     return [r * Math.cos(i * RAD), -r * Math.sin(i * RAD)];
   }) + ' 0,0' }));
@@ -2441,12 +2431,16 @@ function renderPattern() {
       el('rect', { x: -0.022, y: -0.044, width: 0.044, height: 0.02, rx: 0.006 }), el('circle', { cy: 0.004, r: 0.019 }));
     elS.append(cam);
   }
+}
+// Top view: signal against compass direction, at the camera angle.
+function patTopView(v) {
+  const { kind, L, g, best, droop, N, sloped, elV, others } = v;
   // top view: compass direction around the antenna, at the take-off angle
   const azS = $('patAz'); azS.replaceChildren();
-  for (const [i, r] of rings.entries()) azS.append(el('circle', { class: 'ring' + (i ? ' in' : ''), r }));
+  for (const [i, r] of PAT_RINGS.entries()) azS.append(el('circle', { class: 'ring' + (i ? ' in' : ''), r }));
   for (const a of [0, 45, 90, 135]) azS.append(el('line', { class: 'ring in', x1: -Math.cos(a * RAD), y1: Math.sin(a * RAD), x2: Math.cos(a * RAD), y2: -Math.sin(a * RAD) }));
-  azS.append(el('polygon', { class: 'lobe', points: pts(360, i => { const r = g(i, elV) / best; return [r * Math.cos(i * RAD), -r * Math.sin(i * RAD)]; }) }));
-  for (const o of others) azS.append(el('polygon', { class: 'lobe2', stroke: o.col, points: pts(360, i => { const r = Math.min(1, o.g(i, Math.max(o.e0, elV)) / o.best); return [r * Math.cos(i * RAD), -r * Math.sin(i * RAD)]; }) }));
+  azS.append(el('polygon', { class: 'lobe', points: patPts(360, i => { const r = g(i, elV) / best; return [r * Math.cos(i * RAD), -r * Math.sin(i * RAD)]; }) }));
+  for (const o of others) azS.append(el('polygon', { class: 'lobe2', stroke: o.col, points: patPts(360, i => { const r = Math.min(1, o.g(i, Math.max(o.e0, elV)) / o.best); return [r * Math.cos(i * RAD), -r * Math.sin(i * RAD)]; }) }));
   const cap = t => azS.append(el('text', { x: 0, y: 1.17, 'text-anchor': 'middle' }, t));
   if (kind.vert) azS.append(el('circle', { r: 0.035, fill: 'var(--load)' }));
   else if (kind.yagi) {
@@ -2463,6 +2457,10 @@ function renderPattern() {
     azS.append(el('circle', { r: 0.03, fill: 'var(--ink)' }));
     cap(kind.slot ? 'orange line: the metal sheet seen from above, slot at the dot' : kind.loop || kind.mag ? 'orange line: the loop seen from above' : sloped ? 'orange line: the wire, fed at the dot, far end to the right' : fd ? 'orange line: the wire, dot: feed point' : 'orange line: the wire, fed at the dot');
   }
+}
+// The legend under the plots: which shape is which band.
+function patLegend(v) {
+  const { kind, span, up, others, skipped } = v;
   // which shape is which band
   if (others.length || (!kind.yagi && !kind.slot)) {
     const here = ALL_BANDS.find(b => Math.abs(b[1] - S.f) < 1e-6), box = $('patBands');
@@ -2476,6 +2474,10 @@ function renderPattern() {
       (skipped.length ? ` Not drawn: ${skipped.join(', ')} (this antenna is not modelled at this length there).` : '');
     box.append(n);
   }
+}
+// The tab label, the two captions and the paragraph that describes the pattern.
+function patWords(v) {
+  const { kind, lam0, hWl, noH, L, fine, g, azB, elB, hMast, droop, endH, N, sloped, slope, up, elV, azV, share } = v;
   // words
   const offOf = a => a > 90 ? 180 - a : a, off = offOf(azB);
   const dirOf = off => up && S.patEl == null ? 'much the same in every direction' : kind.yagi ? 'along the boom, toward the directors' : kind.flat ? (elB >= 75 ? 'close to straight up' : 'in the direction shown in the top view') : kind.mag ? 'in line with the loop, both ways' : kind.loop ? 'straight through the opening of the loop, both ways' : kind.slot ? 'straight out from both faces of the sheet' : off >= 80 ? 'at right angles to the wire' : off <= 10 ? 'off the ends of the wire' : `about ${Math.round(off / 5) * 5}° off the line of the wire`;
@@ -2520,6 +2522,57 @@ function renderPattern() {
     ? `A ${lenName(S.antLen).split(' (')[0]} vertical standing on the ground sends the same signal in every compass direction, strongest ${elB > 3 ? `at ${elB}° above the horizon, because it is ${L.toFixed(2)} wavelengths tall: past about 5/8 of a wavelength a vertical starts sending its signal upward and loses the low angles` : 'toward the horizon'}. Height is not used for verticals here. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.`
     : fine ? `At ${+(S.h * FT_PER_M).toFixed(1)} ft up the antenna is ${hWl.toFixed(1)} wavelengths above the ground on this band. Reflections from the ground slice the signal into thin layers about ${layer.toFixed(1)}° apart, too fine to draw, so the plots show the overall shape. The lowest layer leaves at about ${lowest.toFixed(1)}° above the horizon, strongest ${dir}.${extra}`
     : `${sloped ? `With the feed point ${+(S.hFeed * FT_PER_M).toFixed(1)} ft up and the far end ${+(S.h * FT_PER_M).toFixed(1)} ft up` : `At ${+(S.h * FT_PER_M).toFixed(1)} ft up (${hWl.toFixed(2)} wavelengths on this band)`}, the strongest signal leaves ${up ? 'almost straight up' : sloped && elB <= 3 ? `toward the horizon, ${dir}` : `at ${elB}° above the horizon, ${dir}`}.${use}${extra}`;
+}
+// Set the antenna tab's pattern controls from the state, and show only the rows this type uses.
+function patControls(kind, hWl, noH) {
+  setNum('hFt', +(S.h * FT_PER_M).toFixed(1)); setNum('hM', +S.h.toFixed(2));
+  $('hgt').value = S.h * FT_PER_M;
+  $('hWl').textContent = `${hWl.toFixed(2)} wavelengths up`;
+  for (const id of ['hFt', 'hM', 'hgt']) $(id).disabled = !kind || noH;
+  $('yagiRow').hidden = $('yagiDRow').hidden = !(kind && kind.yagi); $('yagiN').value = S.yagiN; setNum('yagiD', S.yagiD);
+  $('slotRow').hidden = !(kind && kind.slot); setNum('slotEdge', S.slotEdge);
+  $('feedHRow').hidden = !(kind && kind.ef); setNum('hfFt', +((S.hFeed == null ? S.h : S.hFeed) * FT_PER_M).toFixed(1));
+  $('hLbl').textContent = kind && kind.ef ? 'Far end height' : 'Height above ground';
+  $('hfSame').setAttribute('aria-pressed', S.hFeed == null);
+  $('hfR').hidden = $('hfEnds').hidden = $('feedHRow').hidden; $('hfR').value = (S.hFeed == null ? S.h : S.hFeed) * FT_PER_M;
+  $('hfSay').textContent = S.hFeed == null || Math.abs(S.hFeed - S.h) <= 0.05 ? 'level with the far end' : S.hFeed > S.h ? 'wire slopes down from the feed point' : 'wire slopes up from the feed point';
+  $('dualRow').hidden = !(kind && kind.dual); setNum('dbCoil', S.dbCoil); setNum('dbPos', S.dbPos);
+  $('vRow').hidden = !(kind && kind.invV); setNum('vAngle', S.vAngle);
+  $('loopRow').hidden = !(kind && kind.loop); $('loopFlat').value = S.loopFlat ? '1' : '0';
+  for (const id of ['pEl', 'pElN', 'pElAuto']) $(id).disabled = !kind;
+}
+// Nothing to draw: clear both plots and say why.
+function patNone(why) {
+  $('tabPat').textContent = 'n/a';
+  $('patEl').replaceChildren(); $('patAz').replaceChildren();
+  for (const id of ['patElCap', 'patAzCap', 'pElSay', 'patGain', 'patGainMid']) $(id).textContent = '';
+  $('patMidSay').textContent = why;
+}
+function renderPattern() {
+  const p = cur(), kind = patKind(p), lam0 = C_M_MHZ / S.f, hWl = S.h / lam0;
+  $('patBands').replaceChildren();
+  for (const b of document.querySelectorAll('.gainBox')) b.hidden = true;
+  const noH = !!kind && !!((kind.vert && !kind.mast) || kind.slot);                    // drawn without a height: verticals stand on the ground, slots are VHF and up
+  patControls(kind, hWl, noH);
+  if (!kind) return patNone(antMode()
+    ? `This page cannot work out a pattern for this antenna type (${p.n.split(',')[0]}).`
+    : 'A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".');
+  const L = S.antLen * WIRES[S.wire].k / lam0, span = kind.vert ? 2 * L : L;
+  if (!modelOk || span > 12) return patNone(!modelOk ? 'No pattern: this antenna is not modelled at this length on this band.'    // or too long: hundreds of hair-thin lobes
+    : `On this band the antenna is ${L.toFixed(1)} wavelengths long. That splits the pattern into too many thin lobes to draw usefully.`);
+  const v = { p, kind, lam0, hWl, noH, L, span, ...patCalc(p, kind, S.f) };
+  v.up = !kind.vert && !kind.slot && v.elB >= 80;                  // a low level wire fires straight up
+  patGainText(v);
+  const { g, best, azB, elB, azMax, e0 } = v;
+  const elV = S.patEl == null ? elB : clamp(S.patEl, e0, 89);       // angle the top view is drawn at
+  let bestV = 0, azV = azB;
+  for (let az = 0; az <= azMax; az += 2) { const r = g(az, elV); if (r > bestV * 1.0005) { bestV = r; azV = az; } }
+  const share = Math.round((bestV / best) ** 2 * 100);
+  setNum('pElN', elV); $('pEl').value = elV;
+  $('pElAuto').setAttribute('aria-pressed', S.patEl == null);
+  $('pElSay').textContent = S.patEl == null ? 'following the strongest angle' : `${share}% of peak power here`;
+  Object.assign(v, { elV, azV, share }, patOthers(v));
+  patSideView(v); patTopView(v); patLegend(v); patWords(v);
 }
 for (const id of ['pEl', 'pElN']) $(id).addEventListener('input', e => { if (e.target.value !== '' && isFinite(+e.target.value)) { S.patEl = clamp(Math.round(+e.target.value), 1, 89); render(); } });
 $('pElN').addEventListener('blur', render);
