@@ -896,8 +896,8 @@ const LOADS = {
   'Verticals': [
     { n: 'Quarter-wave vertical, flat radials', m: MONO, d: 0.24, res: 1, r: [0.1, 0.375], multi: 1.6, what: 'height of the radiator',
       note: 'Half of a dipole: about 35 Ω at resonance over good radials. Ground loss adds to this.' },
-    { n: 'Ground plane, radials sloped 45°', m: { t: 'dipole', k: 0.68, mul: 2 }, d: 0.24, res: 1, r: [0.1, 0.375], what: 'height of the radiator',
-      note: 'Sloping the radials down raises the impedance to about 50 Ω at resonance.' },
+    { n: 'Ground plane, radials sloped 45°', m: { t: 'dipole', k: 0.68, mul: 2 }, d: 0.24, res: 1, r: [0.1, 0.375], multi: 1.6, what: 'height of the radiator',
+      note: 'Sloping the radials down raises the impedance to about 50 Ω at resonance. One cut for 2 m (about 19 in) also matches on 70 cm, where it is three quarter-waves tall, though there it sends much of its signal upward instead of toward the horizon.' },
     { n: '5/8-wave vertical, no matching coil', m: MONO, d: 0.625, r: [0.55, 0.7], what: 'height of the radiator',
       note: 'Strongly capacitive at any length in this range, which is why these come with a coil at the base.' },
     { n: 'Loaded mobile whip', m: { t: 'loaded', h0: 0.06, rloss: 12 }, d: 0.06, res: 1, r: [0.03, 0.12], rg: 10, what: 'whip length',
@@ -2124,7 +2124,7 @@ function renderPattern() {
     : kind.loop ? ' Drawn for an upright loop fed at the bottom or top, with the height taken to the middle of the loop. A loop laid flat behaves differently.' : '';
   const tips = (hMast - 0.71 * L) * lam0, layers = Math.max(1, Math.round(2 * hMast));
   $('patMidSay').textContent = $('patSay').textContent = kind.mast
-    ? `A ground plane antenna with its feed point ${+(hMast * lam0 * FT_PER_M).toFixed(1)} ft up (${hMast.toFixed(2)} wavelengths on this band) sends the same signal in every compass direction, strongest toward the horizon. ` +
+    ? `A ground plane antenna with its feed point ${+(hMast * lam0 * FT_PER_M).toFixed(1)} ft up (${hMast.toFixed(2)} wavelengths on this band) sends the same signal in every compass direction, strongest ${L > 0.64 && elB > 3 ? `at about ${elB}° above the horizon, because the radiator is ${L.toFixed(2)} wavelengths tall on this band: past about 5/8 of a wavelength it sends its signal upward and loses the low angles` : 'toward the horizon'}. ` +
       (fine ? 'This high up, reflections from the ground slice the signal into layers too thin to draw, so the plots show the overall shape.' : hMast > 0.6 ? `Being this high splits the signal into about ${layers + 1} layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon.` : 'This low it behaves much like a vertical standing on the ground.') +
       ` Height is the feed point, where the radials meet the radiator; the radial tips are then ${lenName(tips).split(' (')[0]} above the ground.` + (hMast > hWl + 1e-6 ? ' It has been raised to keep the radial tips off the ground.' : '') + ' Real ground weakens the lowest angles, so the true peak sits a little above the horizon.'
     : kind.slot
