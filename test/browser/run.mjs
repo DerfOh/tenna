@@ -38,6 +38,7 @@ function probe() {
       pick(i);
       if (S.f !== f) { S.f = f; applyPreset(); }           // a type that moves the band when picked: put it back
       setMid('pat'); render();
+      if (p.fixed) wireFlush();                            // a drawn wire is solved in the background: finish it before reading the page
       out.snap.push([`## ${p.n} @ ${f} MHz`,
         `Z ${S.R.toPrecision(6)} ${S.X.toPrecision(6)} ok=${modelOk} len=${S.antLen.toPrecision(6)}`,
         `swr ${txt('tabSwr')} | fix ${txt('tabFix')} | pat ${txt('tabPat')}`,
@@ -105,6 +106,42 @@ function probe() {
     if (badText()) out.fail.push('share: bad text after a hostile link');
     $('shareBtn').click();
     if ($('eqPop').hidden || !$('eqPop').querySelector('.shareRow button')) out.fail.push('share: popup or copy button missing');
+  });
+
+  // 3b. the custom wire: editor, background solving, share link
+  guard('wires', () => {
+    S.f = 14.2; pick(presetIndex('wires')); render();
+    if (!cur().fixed || $('cwBox').hidden || !$('antNums').offsetParent === false) out.fail.push('wires: editor not shown');
+    if ($('cwTab').tBodies[0].rows.length !== 3) out.fail.push('wires: a new wire should be a three-point dipole');
+    const z0 = wireZ(S.f); if (!(z0.Rw > 40 && z0.Rw < 110)) out.fail.push(`wires: a level dipole should be near 70 ohms, got ${z0.Rw}`);
+    $('cwTpl').value = 'twowire'; $('cwTpl').dispatchEvent(new Event('change'));
+    if (S.f !== 3.75 || S.cw.pts.length !== 6 || $('cwTab').tBodies[0].rows.length !== 6) out.fail.push('wires: the two-wire shape did not load');
+    render();
+    if (!wireQ.size) out.fail.push('wires: the SWR graph should be queued, not solved in one go');
+    wireFlush();
+    if (wireQ.size) out.fail.push('wires: queue not emptied');
+    out.snap.push(['## custom wire: two-wire end-fed on 80 m', `ant ${txt('antOut')}`, `gain ${txt('patGain')}`, `say ${txt('patMidSay')}`, `sweep ${txt('swSay')}`, `swr ${txt('tabSwr')}`].join('\n'));
+    const before = wireZ(S.f), sides = cwSides();
+    $('cwFlip').click(); const flipped = wireZ(S.f);
+    if (Math.abs(flipped.R - before.R) > 1e-6 * before.R || S.cw.feed !== 3) out.fail.push('wires: listing the points the other way changed the antenna');
+    $('cwFlip').click();
+    $('cwA').value = 110; $('cwA').dispatchEvent(new Event('input'));
+    if (Math.abs(cwSides()[0] * FT_PER_M - 110) > 0.01 || Math.abs(cwSides()[1] - sides[1]) > 1e-9) out.fail.push('wires: trimming one side went wrong');
+    $('cwAdd').click(); if (S.cw.pts.length !== 7) out.fail.push('wires: add a point');
+    $('cwTab').querySelector('[data-del="6"]').click(); if (S.cw.pts.length !== 6) out.fail.push('wires: remove a point');
+    const inp = $('cw0_2'); inp.value = -5; inp.dispatchEvent(new Event('input')); if (!(S.cw.pts[0][2] >= 0.15)) out.fail.push('wires: a point went below the ground');
+    wireFlush();
+    const want = JSON.stringify(shareState()), hash = '#' + shareLink().split('#')[1], zWant = wireZ(S.f).R;
+    pick(0); S.cw = structuredClone(CW_START); render();
+    if (!loadShared(hash)) out.fail.push('wires: share link refused');
+    render(); wireFlush();
+    if (JSON.stringify(shareState()) !== want || Math.abs(wireZ(S.f).R - zWant) > 1e-3 * zWant) out.fail.push('wires: the wire changed on the share round trip');
+    const keep = JSON.stringify(S.cw);
+    loadShared('#d=' + b64u(JSON.stringify({ v: 1, cw: { pts: [[0, 0, 5], [1, 0, 5]], feed: 9 } })));
+    loadShared('#d=' + b64u(JSON.stringify({ v: 1, cw: { pts: [[0, 0, 5], [1, 0, 'x'], [2, 0, 5]] } })));
+    loadShared('#d=' + b64u(JSON.stringify({ v: 1, cw: 'nope' })));
+    if (JSON.stringify(S.cw) !== keep) out.fail.push('wires: a broken wire in a link was accepted');
+    if (badText()) out.fail.push('wires: bad text on the page');
   });
 
   // 4. info popups

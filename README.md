@@ -24,6 +24,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **Beams and loops:** Yagi (2 to 8 elements, adjustable spacing), full-wave loop (upright, or flat as a skywire).
 - **Small loops:** magnetic loop, with its tuning capacitor, the voltage across it and its efficiency.
 - **Slots:** fed at the centre or near one end.
+- **Design your own:** a custom bent wire. You set the wire's path point by point (x, y and height in feet), pick the fed point, and set a transformer by its turns. The page solves for the currents on the wire by the method of moments, the scheme MININEC uses, so bends, slopes, unequal sides, a counterpoise wire and height above real ground all count. Ready-made shapes include a dipole, inverted V, sloper, end-fed half-wave with a counterpoise, and the two-wire 80 m end-fed from QEX Nov/Dec 2026.
 - **Fixed test loads:** perfect match, 50 Ω dummy load, short, open. Or type in R and X from an analyzer.
 
 "Made from" sets the wire or tubing thickness and whether the wire is insulated. Loaded whips keep the coil they were chosen with; coil Q and ground loss are adjustable. End-fed wires take separate feed point and far end heights, so a sloping wire can be drawn.
@@ -36,6 +37,14 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - Transformers, baluns and tuners are treated as loss-free. The magnetic loop counts copper loss only.
 - Patterns assume flat, perfectly reflecting ground. Bent wires such as an inverted L are not modelled.
 - Cable loss figures are typical catalogue values.
+
+The custom bent wire is the exception to most of the above: its impedance, pattern and gain come from solved currents, over the ground type you choose, with copper loss and a transformer that can have leakage inductance, winding capacitance and core loss. Its own limits:
+
+- One wire path with one feed in series. No branches, no closed loops, no wire connected to the ground, no radials.
+- Ground loss uses reflection coefficients (as NEC-2's quick ground does), not the full Sommerfeld solution. It is fair for wire a tenth of a wavelength up or more and optimistic for wire lying close to the soil.
+- Thin-wire assumptions: sections should be much longer than the wire is thick, and bends should not be sharper than about 30°.
+- Trees, roofs, gutters and the coax's outer surface are not in the model. "Extra loss along the wire" is there to match a curve you have measured.
+- Up to 12 points and 16 wavelengths of wire.
 
 ## Running it
 

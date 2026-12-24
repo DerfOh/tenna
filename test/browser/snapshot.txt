@@ -2078,6 +2078,110 @@ sweep Lowest SWR at the radio is 2.29 : 1 at 1292.11 MHz. It never gets under 2 
 nums 24.4 − j15.6 Ω | R + 7.9 pF capacitor | 2.30 : 1 | 2.30 : 1 | 0.394 ∠ −137° | 8.1 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
+## Custom bent wire (draw the shape) @ 1.9 MHz
+Z 34.8110 6.35078 ok=true len=76.5260
+swr 1.48 : 1 | fix Adjust the shape | pat straight up
+gain Gain: about 6.4 dBi (4.3 dBd) over average soil ground. About 63% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal close to straight up, much the same in every direction. That is mostly straight up: good for contacts within a few hundred miles, poor for long distance. Level wire less than about a quarter of a wavelength up does this. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 160 m (the band you are on)20 m: 17° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
+caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
+ant 251.07 ft of wire, 0.49 wavelengths on this band. At the wire the feed point is 34.8 + j6.4 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 125.53 ft on one side of the feed and 125.53 ft on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.45 : 1 at 1.895 MHz. Under 2 : 1 from 1.871 MHz to 1.920 MHz, which is 49 kHz wide.
+nums 36.2 + j9.6 Ω | R + 808 nH coil | 1.48 : 1 | 1.48 : 1 | 0.194 ∠ 139° | 14.3 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Custom bent wire (draw the shape) @ 7.15 MHz
+Z 83.7824 8.01622 ok=true len=20.3360
+swr 1.70 : 1 | fix Adjust the shape | pat 62° up
+gain Gain: about 5.9 dBi (3.7 dBd) over average soil ground. About 76% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 62° above the horizon, in the direction shown in the top view. That is mostly straight up: good for contacts within a few hundred miles, poor for long distance. Level wire less than about a quarter of a wavelength up does this. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 40 m (the band you are on)20 m: 28° up2 m: 3° upEach outline is scaled to its own strongest direction.
+caps strongest at 62° above the horizon. Camera: the angle the top view shows, 62°. | at 62° up (the strongest angle), strongest in the direction shown in the top view
+ant 66.72 ft of wire, 0.49 wavelengths on this band. At the wire the feed point is 83.8 + j8.0 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 33.36 ft on one side of the feed and 33.36 ft on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.64 : 1 at 7.10 MHz. Under 2 : 1 from 6.96 MHz to 7.24 MHz, which is 282 kHz wide.
+nums 66.9 − j26.0 Ω | R + 855 pF capacitor | 1.70 : 1 | 1.70 : 1 | 0.259 ∠ −44° | 11.7 dB | 0.00 dB (0% lost) | 100%
+tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Custom bent wire (draw the shape) @ 14.2 MHz
+Z 85.8272 4.92204 ok=true len=10.2400
+swr 1.73 : 1 | fix Adjust the shape | pat 52° up
+gain Gain: about 5.7 dBi (3.5 dBd) over average soil ground. About 75% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 52° above the horizon, in the direction shown in the top view. That is a general-purpose angle: fine for medium distances. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 20 m (the band you are on)2 m: 5° upEach outline is scaled to its own strongest direction.
+caps strongest at 52° above the horizon. Camera: the angle the top view shows, 52°. | at 52° up (the strongest angle), strongest in the direction shown in the top view
+ant 33.60 ft of wire, 0.49 wavelengths on this band. At the wire the feed point is 85.8 + j4.9 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 16.80 ft on one side of the feed and 16.80 ft on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.69 : 1 at 14.09 MHz. Under 2 : 1 from 13.82 MHz to 14.40 MHz, which is 585 kHz wide.
+nums 39.2 − j22.0 Ω | R + 510 pF capacitor | 1.73 : 1 | 1.73 : 1 | 0.266 ∠ −102° | 11.5 dB | 0.00 dB (0% lost) | 100%
+tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Custom bent wire (draw the shape) @ 28.4 MHz
+Z 63.5437 -3.91193 ok=true len=5.12000
+swr 1.28 : 1 | fix Adjust the shape | pat 25° up
+gain Gain: about 7.6 dBi (5.5 dBd) over average soil ground. About 71% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 25° above the horizon, in the direction shown in the top view. That is a general-purpose angle: fine for medium distances. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 10 m (the band you are on)20 m: 52° up2 m: 5° upEach outline is scaled to its own strongest direction.
+caps strongest at 25° above the horizon. Camera: the angle the top view shows, 25°. | at 25° up (the strongest angle), strongest in the direction shown in the top view
+ant 16.80 ft of wire, 0.49 wavelengths on this band. At the wire the feed point is 63.5 − j3.9 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 8.40 ft on one side of the feed and 8.40 ft on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.28 : 1 at 28.44 MHz. Under 2 : 1 from 27.72 MHz to 29.23 MHz, which is 1.51 MHz wide.
+nums 41.9 + j8.1 Ω | R + 45.4 nH coil | 1.28 : 1 | 1.28 : 1 | 0.124 ∠ 130° | 18.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Custom bent wire (draw the shape) @ 50.1 MHz
+Z 70.1411 -2.70266 ok=true len=2.90200
+swr 1.41 : 1 | fix Adjust the shape | pat 14° up
+gain Gain: about 7.6 dBi (5.4 dBd) over average soil ground. About 74% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 6 m (the band you are on)20 m: 52° up2 m: 5° upEach outline is scaled to its own strongest direction.
+caps strongest at 14° above the horizon. Camera: the angle the top view shows, 14°. | at 14° up (the strongest angle), strongest in the direction shown in the top view
+ant 9.52 ft of wire, 0.48 wavelengths on this band. At the wire the feed point is 70.1 − j2.7 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 4.76 ft on one side of the feed and 4.76 ft on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.41 : 1 at 50.10 MHz. Under 2 : 1 from 48.69 MHz to 51.62 MHz, which is 2.93 MHz wide.
+nums 66.7 − j10.7 Ω | R + 297 pF capacitor | 1.41 : 1 | 1.41 : 1 | 0.169 ∠ −27° | 15.4 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Custom bent wire (draw the shape) @ 146 MHz
+Z 71.6251 2.54839 ok=true len=0.996000
+swr 1.44 : 1 | fix Adjust the shape | pat 14° up
+gain Gain: about 7.6 dBi (5.4 dBd) over average soil ground. About 74% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 2 m (the band you are on) Not drawn: 20 m (this antenna is not modelled at this length there).
+caps strongest at 14° above the horizon. Camera: the angle the top view shows, 14°. | at 14° up (the strongest angle), strongest in the direction shown in the top view
+ant 3.27 ft of wire, 0.49 wavelengths on this band. At the wire the feed point is 71.6 + j2.5 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 19.61 in on one side of the feed and 19.61 in on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.42 : 1 at 145.27 MHz. Under 2 : 1 from 140.32 MHz to 150.43 MHz, which is 10.11 MHz wide.
+nums 68.4 − j10.7 Ω | R + 102 pF capacitor | 1.44 : 1 | 1.44 : 1 | 0.179 ∠ −25° | 14.9 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Custom bent wire (draw the shape) @ 446 MHz
+Z 74.2645 8.69940 ok=true len=0.326000
+swr 1.52 : 1 | fix Adjust the shape | pat 14° up
+gain Gain: about 7.6 dBi (5.4 dBd) over average soil ground. About 74% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 70 cm (the band you are on)2 m: 45° upEach outline is scaled to its own strongest direction. Not drawn: 20 m (this antenna is not modelled at this length there).
+caps strongest at 14° above the horizon. Camera: the angle the top view shows, 14°. | at 14° up (the strongest angle), strongest in the direction shown in the top view
+ant 12.83 in of wire, 0.48 wavelengths on this band. At the wire the feed point is 74.3 + j8.7 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 6.42 in on one side of the feed and 6.42 in on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.44 : 1 at 439.31 MHz. Under 2 : 1 up to 458.84 MHz; the rest is outside this window.
+nums 35.6 − j10.6 Ω | R + 33.6 pF capacitor | 1.52 : 1 | 1.52 : 1 | 0.207 ∠ −136° | 13.7 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Custom bent wire (draw the shape) @ 1296 MHz
+Z 76.6522 11.0116 ok=true len=0.112000
+swr 1.59 : 1 | fix Adjust the shape | pat 14° up
+gain Gain: about 7.6 dBi (5.4 dBd) over average soil ground. About 74% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+bands 23 cm (the band you are on)2 m: straight upEach outline is scaled to its own strongest direction. Not drawn: 20 m (this antenna is not modelled at this length there).
+caps strongest at 14° above the horizon. Camera: the angle the top view shows, 14°. | at 14° up (the strongest angle), strongest in the direction shown in the top view
+ant 4.41 in of wire, 0.48 wavelengths on this band. At the wire the feed point is 76.7 + j11.0 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph. | All the wire in the shape above: 2.20 in on one side of the feed and 2.20 in on the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.45 : 1 at 1261.98 MHz. Under 2 : 1 up to 1336.36 MHz; the rest is outside this window.
+nums 37.2 − j15.5 Ω | R + 7.92 pF capacitor | 1.59 : 1 | 1.59 : 1 | 0.227 ∠ −119° | 12.9 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
 ## Magnetic loop (small tuned loop) @ 1.9 MHz
 Z 50.0000 0.00000 ok=true len=23.6678
 swr 1.00 : 1 | fix Done | pat toward the horizon
@@ -2976,3 +3080,10 @@ act LMR-400 -> Antenna gain 11.0 dBi, less 1.7 dB lost on the way there (coax lo
 act Make the coax 100 ft -> Antenna gain 11.0 dBi, less 0.6 dB lost on the way there (coax loss plus any mismatch), leaves a net 10.4 dBi. 87% of the power reaches the antenna.
 
 act Make it 25 ft -> Antenna gain 11.0 dBi, less 0.1 dB lost on the way there (coax loss plus any mismatch), leaves a net 10.9 dBi. 97% of the power reaches the antenna.
+
+## custom wire: two-wire end-fed on 80 m
+ant 231.01 ft of wire, 0.88 wavelengths on this band. At the wire the feed point is 1652 − j1837 Ω; through the transformer the coax sees 39.1 − j35.7 Ω. This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph.
+gain Gain: about 6.0 dBi (3.8 dBd) over average soil ground. About 67% of the power is radiated into the sky; the rest is lost in the ground and the wire.
+say This wire sends its strongest signal at 79° above the horizon, in the direction shown in the top view. That is mostly straight up: good for contacts within a few hundred miles, poor for long distance. Level wire less than about a quarter of a wavelength up does this. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
+sweep Lowest SWR at the radio is 2.10 : 1 at 3.71 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+swr 2.13 : 1

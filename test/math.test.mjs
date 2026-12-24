@@ -7,7 +7,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const block = html.match(/\/\/ MATH-BEGIN[\s\S]*?\/\/ MATH-END/);
 assert.ok(block, 'math block not found in index.html');
 const M = new Function(block[0] + `
-  return { wirePattern, groundFactor, lNetworks, antennaZ, dualI, dualField, dualRaw, Si, Ci, dipoleZ, resonantLength, roots, usefulLengths, wavelength, gammaFromZ, zFromGamma, alphaNpPerM, gammaAt, mag, swr, returnLoss, seriesEquiv };`)();
+  return { wirePattern, groundFactor, lNetworks, antennaZ, wireSolve, wireGain, wiresZ, groundImage, groundReflect, dualI, dualField, dualRaw, Si, Ci, dipoleZ, resonantLength, roots, usefulLengths, wavelength, gammaFromZ, zFromGamma, alphaNpPerM, gammaAt, mag, swr, returnLoss, seriesEquiv };`)();
 
 const near = (a, b, tol = 1e-6, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ''} expected ${b}, got ${a}`);
 const zin = (R, X, Z0, lenWl, lossDb = 0, lam = 10) =>
@@ -281,6 +281,42 @@ test('magnetic loop: 1 m across in 1/2 in tube on 20 m is tuned, matched, sharp 
   const eff = z.Rrad / (z.Rrad + z.Rloss); assert.ok(eff > 0.4 && eff < 0.7);
   const off = M.antennaZ({ t: 'magloop', f0: 14.2 }, 14.25, Math.PI, 0.00635);     // 50 kHz away it is far off tune
   assert.ok(M.swr(M.gammaFromZ(off.R, off.X, 50)) > 10);
+});
+
+// ---- wire solver (method of moments) ----
+const WL = 29.9792458, wdip = (lenWl, h, gnd, seg = 40, rPerM = 0) => M.wireSolve([[-lenWl * WL / 2, 0, h], [0, 0, h], [lenWl * WL / 2, 0, h]], 1, 10, 1e-4 * WL, gnd, WL / seg, rPerM);
+const wSky = (sol, gnd, lo) => { let pk = 0, tot = 0; for (let e = lo + 0.5; e < 90; e++) for (let az = 1; az < 360; az += 2) { const g = M.wireGain(sol, az * Math.PI / 180, e * Math.PI / 180, 10, gnd); pk = Math.max(pk, g); tot += g * Math.cos(e * Math.PI / 180) * (Math.PI / 180) * (2 * Math.PI / 180); } return [10 * Math.log10(pk), tot / (4 * Math.PI)]; };
+test('wire solver: a thin half-wave dipole in free space is about 78 + j42 ohms', () => { const z = wdip(0.5, 10, null); near(z.R, 78, 4); near(z.X, 42, 5); });
+test('wire solver: it resonates near 0.485 wavelengths at about 71 ohms', () => {
+  let lo = 0.44, hi = 0.5; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; wdip(m, 10, null).X < 0 ? lo = m : hi = m; }
+  near(lo, 0.485, 0.004); near(wdip(lo, 10, null).R, 71.5, 2.5);
+});
+test('wire solver: the answer settles as the segments get shorter', () => { const a = wdip(0.48, 10, null, 20), b = wdip(0.48, 10, null, 80); near(a.R, b.R, 2.5); near(a.X, b.X, 4); });
+test('wire solver: free-space dipole gain is 2.15 dBi and all the power fed in is radiated', () => { const [g, p] = wSky(wdip(0.485, 10, null), null, -90); near(g, 2.15, 0.08); near(p, 1, 0.01); });
+test('wire solver: over perfect ground the power still balances, and height changes the resistance as the books say', () => {
+  const q = wdip(0.485, 0.25 * WL, [1, 0]), [g, p] = wSky(q, { eps: Infinity, sigma: 0 }, 0);
+  near(p, 1, 0.01); near(q.R, 85, 6);                                     // about 85 ohms a quarter wave up
+  near(wdip(0.485, 0.1 * WL, [1, 0]).R, 22, 4);                           // and far lower close to the ground
+  assert.ok(g > 7 && g < 8, `gain a quarter wave up ${g}`);
+});
+test('wire solver: resistance in the wire adds to the feed resistance', () => near(wdip(0.485, 10, null, 40, 1).R - wdip(0.485, 10, null).R, 7.3, 1));
+test('wire solver: a bent wire gives the same answer listed from either end', () => {
+  const pts = [[0, 0, 8], [6, 0, 12], [6, 5, 12], [14, 5, 9]], a = M.wireSolve(pts, 1, 10, 0.001, [1, 0], 0.6, 0), b = M.wireSolve([...pts].reverse(), 2, 10, 0.001, [1, 0], 0.6, 0);
+  near(a.R, b.R, 1e-6 * Math.abs(a.R) + 1e-6); near(a.X, b.X, 1e-6 * Math.abs(a.X) + 1e-6);
+});
+test('real ground: reflections reduce to a perfect mirror, and soil loses power', () => {
+  assert.deepEqual(M.groundImage(7, Infinity, 0), [1, 0]); assert.deepEqual(M.groundReflect(0.5, 7, Infinity, 0), [-1, 0, 1, 0]);
+  const g = M.groundImage(3.75, 13, 0.005); assert.ok(Math.hypot(...g) > 0.6 && Math.hypot(...g) < 0.9);
+  const r = M.groundReflect(1e-4, 7, 13, 0.005); near(r[0], -1, 0.01); near(r[2], -1, 0.01);      // grazing: both polarisations cancel at the horizon
+  const m = { t: 'wires', pts: [[-0.2425 * WL, 0, 0.15 * WL], [0, 0, 0.15 * WL], [0.2425 * WL, 0, 0.15 * WL]], feed: 1, gnd: { eps: 13, sigma: 0.005 }, seg: WL / 40 };
+  const z = M.antennaZ(m, 10, 0, 1e-4 * WL), [gain, sky] = wSky(z.sol, m.gnd, 0);
+  assert.ok(sky > 0.5 && sky < 0.85, `radiated share ${sky}`); assert.ok(gain > 5 && gain < 7.5, `gain ${gain}`);
+});
+test('transformer: turns ratio, leakage and core loss', () => {
+  const base = { t: 'wires', pts: [[-7, 0, 9], [0, 0, 9], [7, 0, 9]], feed: 1, gnd: null, seg: 0.7 }, z1 = M.antennaZ(base, 10, 0, 0.001), z2 = M.antennaZ({ ...base, np: 2, ns: 14 }, 10, 0, 0.001);
+  near(z2.R, z1.R / 49, 1e-9); near(z2.X, z1.X / 49, 1e-9); near(z1.eff, 1, 1e-12);
+  near(M.antennaZ({ ...base, lk: 10 }, 10, 0, 0.001).X - z1.X, 2 * Math.PI * 10e6 * 10e-6, 1e-6);
+  const z3 = M.antennaZ({ ...base, rp: z1.Rw }, 10, 0, 0.001); assert.ok(z3.eff < 0.75 && z3.eff > 0.3);
 });
 
 console.log(`\n${n} tests passed`);

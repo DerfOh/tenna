@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Custom bent wire: draw a wire point by point and the page solves for its currents (method of moments), giving impedance, SWR, pattern and gain over real ground, with a transformer set by turns, leakage, winding capacitance and core loss. Shows the current along the wire. Includes the two-wire 80 m end-fed from QEX Nov/Dec 2026 as a ready-made shape.
 - Lessons: a Play button presses a step's preset buttons in turn, so you can watch what each value changes.
 - Cleanup with no change to results: each antenna type's special cases now sit on its own table entry, the three longest drawing functions are split into named pieces, and dead code is gone.
 - Dragging the height slider with a sloping end-fed wire or an inverted V is two to four times faster.

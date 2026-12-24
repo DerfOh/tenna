@@ -156,6 +156,16 @@
   #antMeans { border-left: 3px solid var(--load); padding-left: 8px; margin: 4px 0; color: var(--ink); }
   .patRow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
   .patRow input { width: 5.2em; }
+  #antCtl.fixedLen > #antLbl, #antCtl.fixedLen > #antPlay, #antCtl.fixedLen > #antNums, #antCtl.fixedLen > #ant, #antCtl.fixedLen > #antEnds, #antCtl.fixedLen > #antChips { display: none; }
+  #cwTab { width: 100%; border-collapse: collapse; margin: 6px 0 2px; font-size: 13px; }
+  #cwTab th { font-weight: 600; color: var(--muted); text-align: left; padding: 0 2px 2px; font-size: 12px; }
+  #cwTab td { padding: 1px 2px; white-space: nowrap; }
+  #cwTab input[type=number] { width: 100%; min-width: 3.4em; box-sizing: border-box; }
+  #cwTab button { padding: 0 7px; }
+  #cwMore { margin: 2px 0 6px; } #cwMore summary { cursor: pointer; color: var(--muted); margin-bottom: 4px; }
+  #cwView { width: 100%; height: auto; margin-top: 4px; background: var(--bg); border-radius: 6px; }
+  #cwTpl { min-width: 0; flex: 1; }
+  #cwView text { font-size: 9px; fill: var(--muted); } #cwView .w { stroke: var(--load); stroke-width: 1.6; fill: none; } #cwView .gl { stroke: var(--muted); stroke-width: 0.6; stroke-dasharray: 3 2; }
   #patCtl input[type=range] { width: 100%; }
   #patPlots { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
   #patPlots[hidden] { display: none; }
@@ -349,17 +359,47 @@
           </div>
         </div>
         <div class="ctl main" id="antCtl">
-          <label for="ant">Antenna length <span id="antWhat" style="font-weight:400;color:var(--muted)"></span></label>
+          <label for="ant" id="antLbl">Antenna length <span id="antWhat" style="font-weight:400;color:var(--muted)"></span></label>
           <button id="antPlay" aria-pressed="false" title="Runs the length back and forth along the whole slider">▶ Sweep</button>
-          <span class="num" style="grid-column:1/-1">
+          <span class="num" id="antNums" style="grid-column:1/-1">
             <input type="number" id="antFt" min="0" step="any"> ft
             <input type="number" id="antM" min="0" step="any" style="margin-left:8px"> m
           </span>
           <input type="range" id="ant" min="0" max="250" step="0.05" aria-label="Antenna length, 0 to 250 feet">
-          <div class="ends"><span>0</span><span></span><span>250 ft</span></div>
+          <div class="ends" id="antEnds"><span>0</span><span></span><span>250 ft</span></div>
+          <div id="cwBox" style="grid-column:1/-1" hidden>
+            <div class="patRow"><b>Start from</b>
+              <select id="cwTpl" style="width:auto;max-width:100%" title="Loads a ready-made shape sized for the band you are on. You can then change any point.">
+                <option value="">a ready-made shape…</option>
+                <option value="dipole">Level dipole</option>
+                <option value="invv">Inverted V</option>
+                <option value="sloper">Sloping dipole</option>
+                <option value="efhw">End-fed half-wave with a short counterpoise wire</option>
+                <option value="twowire">Two-wire end-fed for all of 80 m (QEX Nov/Dec 2026)</option>
+              </select></div>
+            <table id="cwTab" aria-label="The wire, point by point">
+              <thead><tr><th></th><th title="Distance along your lot, in feet. Any starting point will do.">x ft</th><th title="Distance across your lot, in feet">y ft</th><th title="Height above the ground, in feet">height ft</th><th title="The point where the coax, choke or transformer connects, in series with the wire">feed</th><th title="Length of wire from this point to the next">to next</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="chips" style="margin:4px 0 8px"><button id="cwAdd" title="Adds a point on the end of the wire, for one more straight section">Add a point</button><button id="cwFlip" title="Swaps which side of the feed is which, without changing the antenna">List the points the other way round</button></div>
+            <div class="patRow"><b title="Lengthens or shortens the last straight section on that side, keeping its direction. This is how each side is trimmed.">Wire each side of the feed</b>
+              <span><input type="number" id="cwA" min="1" step="any" aria-label="Wire on the first side, feet"> ft and <input type="number" id="cwB" min="1" step="any" aria-label="Wire on the second side, feet"> ft</span></div>
+            <div class="patRow"><b title="Turns on the coax side and on the wire side. 1 : 1 means no transformer (a choke or 1 : 1 balun). 2 : 14 is the usual 49 : 1 end-fed transformer.">Transformer turns</b>
+              <span><input type="number" id="cwNp" min="1" max="50" step="any" style="width:3.6em" aria-label="Turns on the coax side"> : <input type="number" id="cwNs" min="1" max="50" step="any" style="width:3.6em" aria-label="Turns on the wire side"> <span id="cwRatio" class="muted"></span></span></div>
+            <div class="patRow"><b>Ground under it</b><select id="cwGnd" style="width:auto"></select></div>
+            <details id="cwMore">
+              <summary>Transformer and loss details</summary>
+              <div class="patRow"><b title="Flux that does not link both windings, seen as a small coil in series on the wire side. Measure it across the wire-side winding with the coax side shorted.">Leakage inductance</b><span><input type="number" id="cwLk" min="0" max="500" step="any"> µH</span></div>
+              <div class="patRow"><b title="Capacitance of the wire-side winding and its connections. A few pF matters when the wire is thousands of ohms.">Winding capacitance</b><span><input type="number" id="cwCp" min="0" max="500" step="any"> pF</span></div>
+              <div class="patRow"><b title="Core loss, as a resistance across the wire-side winding. 0 leaves it out. Tens of kilohms is typical for a type 43 core on the low bands.">Core loss</b><span><input type="number" id="cwRp" min="0" max="1000" step="any"> kΩ across the winding</span></div>
+              <div class="patRow"><b title="Inductance of the wire-side winding itself. 0 leaves it out. Too little of it spoils the match on the lowest band.">Winding inductance</b><span><input type="number" id="cwLm" min="0" step="any"> µH</span></div>
+              <div class="patRow"><b title="Loss the model does not know about: trees, a roof, gutters, old wire. Copper loss is already counted. Raise this until the SWR curve is as wide as the one you measure.">Extra loss along the wire</b><span><input type="number" id="cwRl" min="0" max="100" step="any"> Ω per 100 ft</span></div>
+            </details>
+            <svg id="cwView" viewBox="0 0 320 206" role="img" aria-label="The wire seen from above and from the side"></svg>
+          </div>
           <div class="sub" id="antMeans"></div>
           <div class="sub" id="antOut"></div>
-          <div class="chips" style="grid-column:1/-1;margin:6px 0 0">
+          <div class="chips" id="antChips" style="grid-column:1/-1;margin:6px 0 0">
             <button id="antRes">Trim to resonance</button>
             <button id="antCoil" style="display:none">Choose a coil for this length</button>
           </div>
@@ -848,6 +888,7 @@ function resonantLength(fMHz, a) {
 // measures it (tip to tip, height, wire length or circumference). All of these are approximations.
 function antennaZ(m, fMHz, len, a) {
   const l0 = C_M_MHZ / fMHz;
+  if (m.t === 'wires') return wiresZ({ ...m, a }, fMHz);      // a wire shape the user drew: solved for its currents
   if (m.t === 'dipole') {                      // dipole formula, scaled; mul 2 turns a vertical's height into its dipole twin
     const z = dipoleZ(fMHz, len * m.mul, a), rg = m.rg || 0;      // m.rg: ground loss in ohms (verticals)
     return { R: z.R * m.k + rg, X: z.X * m.k, Rrad: z.R * m.k, Rloss: 0, Rgnd: rg };
@@ -971,6 +1012,169 @@ function wirePattern(lenWl, feed, c) {
 // What flat, perfectly conducting ground does to a horizontal wire hWl wavelengths up, at elevation angle el (radians):
 // the reflection adds to or cancels the direct signal.
 function groundFactor(hWl, el) { return 2 * Math.abs(Math.sin(2 * Math.PI * hWl * Math.sin(el))); }
+// ---- wire solver: currents on a bent wire by the method of moments ----------------------------------------
+// The wire is one path through the points pts ([x, y, z] in metres, z up from the ground), fed in series at one of
+// its inner points. It is cut into short segments; the current is taken as constant across each junction between
+// two segments (a "pulse" reaching to the middle of each neighbour) and zero at the two free ends. Each pulse's
+// field is worked out at every other junction (vector potential from the current, scalar potential from the charge
+// that piles up where the current changes), and the currents are solved so the field along the wire cancels
+// everywhere except at the feed, where it equals the applied volt. This is the scheme MININEC uses.
+// ground: null for free space, or [re, im], the strength of the wire's mirror image in the ground: [1, 0] for a
+// perfect ground, a little less and slightly turned for real soil (see groundImage), which is what puts the
+// ground's loss into the feed-point impedance.
+const ETA0 = 376.730313668;
+// psi: the integral of e^(-jkR) / R along the straight piece A to B, seen from the point r. R includes the wire
+// radius a, so it never reaches zero. The 1/R part is done exactly; what is left is smooth and takes four points.
+const GL4 = [[0.0694318442029737, 0.173927422568727], [0.330009478207572, 0.326072577431273], [0.669990521792428, 0.326072577431273], [0.930568155797026, 0.173927422568727]];
+function wirePsi(rx, ry, rz, A, B, k, a) {
+  const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], L = Math.hypot(ux, uy, uz);
+  const dx = rx - A[0], dy = ry - A[1], dz = rz - A[2], t0 = (dx * ux + dy * uy + dz * uz) / L;
+  const h2 = Math.max(0, dx * dx + dy * dy + dz * dz - t0 * t0) + a * a, h = Math.sqrt(h2);
+  let re = Math.asinh((L - t0) / h) + Math.asinh(t0 / h), im = 0;
+  for (const [x, w] of GL4) {
+    const s = x * L - t0, R = Math.sqrt(s * s + h2), kR = k * R, hs = Math.sin(kR / 2);
+    re += w * L * (-2 * hs * hs) / R; im -= w * L * Math.sin(kR) / R;                      // cos(kR) - 1 = -2 sin^2(kR/2), exact for small kR
+  }
+  return [re, im];
+}
+// Cut the path into segments no longer than segMax. Returns the points P along the wire (every corner is one),
+// and which of them is the feed.
+function wireMesh(pts, feed, segMax) {
+  const P = [pts[0]]; let feedNode = 0;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const A = pts[i], B = pts[i + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), n = Math.max(2, Math.ceil(L / segMax));
+    if (i === feed) feedNode = P.length - 1;
+    for (let j = 1; j <= n; j++) P.push([A[0] + (B[0] - A[0]) * j / n, A[1] + (B[1] - A[1]) * j / n, A[2] + (B[2] - A[2]) * j / n]);
+  }
+  return { P, feedNode };
+}
+// Solve a complex linear system in place (Gaussian elimination with row swaps). A: rows of [re, im] pairs flattened.
+function solveComplex(Ar, Ai, br, bi, n) {
+  for (let c = 0; c < n; c++) {
+    let p = c, best = 0;
+    for (let r = c; r < n; r++) { const v = Ar[r * n + c] ** 2 + Ai[r * n + c] ** 2; if (v > best) { best = v; p = r; } }
+    if (p !== c) {
+      for (let j = c; j < n; j++) { let t = Ar[c * n + j]; Ar[c * n + j] = Ar[p * n + j]; Ar[p * n + j] = t; t = Ai[c * n + j]; Ai[c * n + j] = Ai[p * n + j]; Ai[p * n + j] = t; }
+      let t = br[c]; br[c] = br[p]; br[p] = t; t = bi[c]; bi[c] = bi[p]; bi[p] = t;
+    }
+    const pr = Ar[c * n + c], pi = Ai[c * n + c], pd = pr * pr + pi * pi;
+    for (let r = c + 1; r < n; r++) {
+      const ar = Ar[r * n + c], ai = Ai[r * n + c];
+      if (ar === 0 && ai === 0) continue;
+      const fr = (ar * pr + ai * pi) / pd, fi = (ai * pr - ar * pi) / pd;
+      for (let j = c + 1; j < n; j++) { const xr = Ar[c * n + j], xi = Ai[c * n + j]; Ar[r * n + j] -= fr * xr - fi * xi; Ai[r * n + j] -= fr * xi + fi * xr; }
+      br[r] -= fr * br[c] - fi * bi[c]; bi[r] -= fr * bi[c] + fi * br[c];
+    }
+  }
+  for (let r = n - 1; r >= 0; r--) {
+    let sr = br[r], si = bi[r];
+    for (let j = r + 1; j < n; j++) { sr -= Ar[r * n + j] * br[j] - Ai[r * n + j] * bi[j]; si -= Ar[r * n + j] * bi[j] + Ai[r * n + j] * br[j]; }
+    const pr = Ar[r * n + r], pi = Ai[r * n + r], pd = pr * pr + pi * pi;
+    br[r] = (sr * pr + si * pi) / pd; bi[r] = (si * pr - sr * pi) / pd;
+  }
+}
+// rPerM: loss resistance of the wire itself, ohms per metre.
+// The currents and feed-point impedance. Returns { R, X, P, Ir, Ii, feedNode }: Ir/Ii is the current at each
+// point of P (zero at both ends) for one volt at the feed.
+function wireSolve(pts, feed, fMHz, a, ground, segMax, rPerM) {
+  const k = 2 * Math.PI * fMHz / 299.792458, { P, feedNode } = wireMesh(pts, feed, segMax || 299.792458 / fMHz / 20);
+  const M = P.length - 1, n = M - 1;                                     // M segments, n unknown currents (points 1 .. M-1)
+  const C = [], len = [], dir = [];
+  for (let j = 0; j < M; j++) {
+    const A = P[j], B = P[j + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]);
+    C.push([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2]); len.push(L); dir.push([(B[0] - A[0]) / L, (B[1] - A[1]) / L, (B[2] - A[2]) / L]);
+  }
+  // scalar part: psi of every whole segment seen from every segment's middle (minus its image: the image charge is opposite)
+  const Sr = new Float64Array(M * M), Si_ = new Float64Array(M * M);
+  for (let m = 0; m < M; m++) for (let j = 0; j < M; j++) {
+    let [re, im] = wirePsi(C[m][0], C[m][1], C[m][2], P[j], P[j + 1], k, a);
+    if (ground) { const g = wirePsi(C[m][0], C[m][1], -C[m][2], P[j], P[j + 1], k, a); re -= ground[0] * g[0] - ground[1] * g[1]; im -= ground[0] * g[1] + ground[1] * g[0]; }
+    Sr[m * M + j] = re; Si_[m * M + j] = im;
+  }
+  const Zr = new Float64Array(n * n), Zi = new Float64Array(n * n);
+  for (let mi = 0; mi < n; mi++) {
+    const m = mi + 1, r = P[m], dx = C[m][0] - C[m - 1][0], dy = C[m][1] - C[m - 1][1], dz = C[m][2] - C[m - 1][2];
+    for (let ni = 0; ni < n; ni++) {
+      const q = ni + 1; let vr = 0, vi = 0;
+      // vector part: the two half segments either side of point q, each along its own direction
+      for (const [j, A, B] of [[q - 1, C[q - 1], P[q]], [q, P[q], C[q]]]) {
+        const d = dir[j], dot = dx * d[0] + dy * d[1] + dz * d[2], ps = wirePsi(r[0], r[1], r[2], A, B, k, a);
+        vr += dot * ps[0]; vi += dot * ps[1];
+        if (ground) { const di = -dx * d[0] - dy * d[1] + dz * d[2], g = wirePsi(r[0], r[1], -r[2], A, B, k, a); vr += di * (ground[0] * g[0] - ground[1] * g[1]); vi += di * (ground[0] * g[1] + ground[1] * g[0]); }   // image: level part reversed
+      }
+      const sr = (Sr[m * M + q] - Sr[(m - 1) * M + q]) / len[q] - (Sr[m * M + q - 1] - Sr[(m - 1) * M + q - 1]) / len[q - 1];
+      const si = (Si_[m * M + q] - Si_[(m - 1) * M + q]) / len[q] - (Si_[m * M + q - 1] - Si_[(m - 1) * M + q - 1]) / len[q - 1];
+      const tr = k * vr - sr / k, ti = k * vi - si / k;                   // Z = j eta / 4 pi x (k x vector - scalar / k)
+      Zr[mi * n + ni] = -ETA0 / (4 * Math.PI) * ti; Zi[mi * n + ni] = ETA0 / (4 * Math.PI) * tr;
+    }
+    Zr[mi * n + mi] += (rPerM || 0) * (len[m - 1] + len[m]) / 2;          // the wire's own resistance over this pulse
+  }
+  const Ir = new Float64Array(n), Ii = new Float64Array(n);
+  Ir[feedNode - 1] = 1;
+  solveComplex(Zr, Zi, Ir, Ii, n);
+  const fr = Ir[feedNode - 1], fi = Ii[feedNode - 1], fd = fr * fr + fi * fi;
+  const outR = new Float64Array(M + 1), outI = new Float64Array(M + 1);
+  for (let i = 0; i < n; i++) { outR[i + 1] = Ir[i]; outI[i + 1] = Ii[i]; }
+  return { R: fr / fd, X: -fi / fd, P, Ir: outR, Ii: outI, feedNode, k, C, len, dir };
+}
+// Strength of the mirror image in real ground, for the currents on the wire: (n - 1) / (n + 1), where n is the
+// square root of the soil's complex permittivity. That is the reflection of a wave going straight down, which is
+// the path between a wire and its own image, and it is what puts the ground's loss into the feed-point impedance.
+// A stand-in for the full (Sommerfeld) ground calculation: fair for wires a tenth of a wavelength up or more,
+// optimistic for wires lying close to the soil.
+function groundImage(fMHz, eps, sigma) {
+  if (!isFinite(eps)) return [1, 0];
+  const ei = -sigma / (2 * Math.PI * fMHz * 1e6 * 8.8541878128e-12), mag = Math.sqrt(Math.hypot(eps, ei)), ang = Math.atan2(ei, eps) / 2;
+  const nr = mag * Math.cos(ang), ni = mag * Math.sin(ang), d = (nr + 1) ** 2 + ni * ni;
+  return [((nr - 1) * (nr + 1) + ni * ni) / d, (ni * (nr + 1) - (nr - 1) * ni) / d];
+}
+// Reflection from real ground at elevation angle el (radians): [horizontal re, im, vertical re, im].
+// eps: relative permittivity, sigma: conductivity in S/m. eps = Infinity is a perfect ground.
+function groundReflect(el, fMHz, eps, sigma) {
+  if (!isFinite(eps)) return [-1, 0, 1, 0];
+  const er = eps, ei = -sigma / (2 * Math.PI * fMHz * 1e6 * 8.8541878128e-12), s = Math.sin(el), c2 = Math.cos(el) ** 2;
+  const mr0 = er - c2, mag = Math.sqrt(Math.hypot(mr0, ei)), ang = Math.atan2(ei, mr0) / 2, qr = mag * Math.cos(ang), qi = mag * Math.sin(ang);   // sqrt(eps - cos^2)
+  const div = (ar, ai, br, bi) => { const d = br * br + bi * bi; return [(ar * br + ai * bi) / d, (ai * br - ar * bi) / d]; };
+  const h = div(s - qr, -qi, s + qr, qi), v = div(er * s - qr, ei * s - qi, er * s + qr, ei * s + qi);
+  return [h[0], h[1], v[0], v[1]];
+}
+// Gain (as a power ratio over an isotropic radiator, for the power going into the feed point) in the direction
+// az, el (radians; az from the x axis, el above the horizon). gnd: null for free space, or { eps, sigma }.
+function wireGain(sol, az, el, fMHz, gnd) {
+  const { P, Ir, Ii, C, len, dir, k, feedNode } = sol, ce = Math.cos(el), se = Math.sin(el), ca = Math.cos(az), sa = Math.sin(az);
+  const rf = gnd ? groundReflect(el, fMHz, gnd.eps, gnd.sigma) : null;
+  let tr = 0, ti = 0, pr = 0, pi = 0;                                    // theta (upright) and phi (level) parts of the field
+  for (let q = 1; q < P.length - 1; q++) for (const [j, A, B] of [[q - 1, C[q - 1], P[q]], [q, P[q], C[q]]]) {
+    const d = dir[j], l = len[j] / 2, x = (A[0] + B[0]) / 2, y = (A[1] + B[1]) / 2, z = (A[2] + B[2]) / 2;
+    const hz = d[0] * ca + d[1] * sa, th = d[2] * ce - hz * se, ph = -d[0] * sa + d[1] * ca;
+    const p0 = k * (x * ce * ca + y * ce * sa), p1 = p0 + k * z * se, c1 = Math.cos(p1), s1 = Math.sin(p1);
+    const ar = Ir[q] * l, ai = Ii[q] * l, er = ar * c1 - ai * s1, ei = ar * s1 + ai * c1;      // current x length x phase
+    tr += th * er; ti += th * ei; pr += ph * er; pi += ph * ei;
+    if (rf) {
+      const p2 = p0 - k * z * se, c2 = Math.cos(p2), s2 = Math.sin(p2), gr = ar * c2 - ai * s2, gi = ar * s2 + ai * c2;
+      const tv = d[2] * ce + hz * se;                                    // upright part keeps its sign in the reflection, level part flips
+      tr += tv * (rf[2] * gr - rf[3] * gi); ti += tv * (rf[2] * gi + rf[3] * gr);
+      pr += ph * (rf[0] * gr - rf[1] * gi); pi += ph * (rf[0] * gi + rf[1] * gr);
+    }
+  }
+  const fr = Ir[feedNode], fi = Ii[feedNode], pin = 0.5 * fr;            // one volt at the feed: power in = Re(V I*) / 2
+  return 4 * Math.PI * (k * k * ETA0 / (32 * Math.PI * Math.PI)) * (tr * tr + ti * ti + pr * pr + pi * pi) / pin;
+}
+// A whole custom wire antenna as the coax sees it. m: { pts, feed (index of the fed point), a (wire radius, m),
+// vf (insulation makes the wire act longer: 1 for bare), gnd ({ eps, sigma }), seg (longest segment, m),
+// rl (extra loss, ohms per metre), np, ns (transformer turns), lk (leakage inductance, uH, in series on the wire
+// side), cp (winding and stray capacitance, pF), rp (core loss as a resistance across the winding, ohms), lm
+// (winding inductance, uH); cp, rp and lm sit across the wire side and 0 leaves each out }.
+// Returns R and X at the coax, Rw and Xw at the wire, eff (share of the power that gets past the core loss) and sol.
+function wiresZ(m, fMHz) {
+  const w = 2 * Math.PI * fMHz * 1e6, copper = 2.61e-7 * Math.sqrt(fMHz * 1e6) / (2 * Math.PI * m.a);      // skin-effect resistance of copper
+  const sol = wireSolve(m.pts, m.feed, fMHz * (m.vf || 1), m.a, m.gnd ? groundImage(fMHz, m.gnd.eps, m.gnd.sigma) : null, m.seg, copper + (m.rl || 0));
+  // across the winding: Y = 1/Zwire + jwC + 1/Rp + 1/jwLm
+  const d = sol.R * sol.R + sol.X * sol.X, gw = sol.R / d;
+  const yr = gw + (m.rp ? 1 / m.rp : 0), yi = -sol.X / d + w * (m.cp || 0) * 1e-12 - (m.lm ? 1 / (w * m.lm * 1e-6) : 0), yd = yr * yr + yi * yi;
+  const n2 = ((m.ns || 1) / (m.np || 1)) ** 2;
+  return { R: yr / yd / n2, X: (-yi / yd + w * (m.lk || 0) * 1e-6) / n2, Rw: sol.R, Xw: sol.X, eff: gw / yr, sol };
+}
 // MATH-END
 
 const $ = id => document.getElementById(id);
@@ -984,7 +1188,10 @@ const el = (name, attrs, text) => {
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 const H_MIN = 0.3, H_MAX = 152.4;                          // limits for heights above ground, metres (1 to 500 ft)
-const S = { f: 14.2, vf: 0.66, z0: 50, R: 73, X: 0, len: 0, loss: 0, cable: 'ideal', preset: '0', antLen: 10, h: 30 / FT_PER_M, q: 200, span: 0.05, patEl: null, rg: 0, swMatch: null, f0: 14.2, coilLen: 0, wire: 'w14', vAngle: 120, yagiN: 3, yagiD: 0.2, slotEdge: 35, loopFlat: false, dbPos: 50, dbCoil: 0.25, hFeed: null };
+// The custom wire: pts in metres ([x, y, height]), feed = which point is fed, transformer turns np : ns,
+// lk leakage uH, cp pF, rp core loss in kilohms, lm winding uH, rl extra loss in ohms per 100 ft, gnd = key of GROUNDS.
+const CW_START = { pts: [[-5.03, 0, 10.67], [0, 0, 10.67], [5.03, 0, 10.67]], feed: 1, np: 1, ns: 1, lk: 0, cp: 0, rp: 0, lm: 0, rl: 0, gnd: 'avg' };
+const S = { f: 14.2, vf: 0.66, z0: 50, R: 73, X: 0, len: 0, loss: 0, cable: 'ideal', preset: '0', antLen: 10, h: 30 / FT_PER_M, q: 200, span: 0.05, patEl: null, rg: 0, swMatch: null, f0: 14.2, coilLen: 0, wire: 'w14', vAngle: 120, yagiN: 3, yagiD: 0.2, slotEdge: 35, loopFlat: false, dbPos: 50, dbCoil: 0.25, hFeed: null, cw: structuredClone(CW_START) };
 
 // Antenna types. With m: impedance is worked out from the length (d = typical length in free-space
 // wavelengths, r = slider range, res = snap the typical length to the nearest X = 0). Without m: fixed R and X.
@@ -1050,6 +1257,13 @@ const LOADS = {
     { id: 'loop', n: 'Full-wave loop (quad or delta)', m: { t: 'loop' }, d: 1.022, res: 1, r: [0.85, 1.25], what: 'total wire around the loop', pat: { loop: true, feed: 0.5 }, means: 'loop', strict: true,
       bandsNote: ' The loop model only holds near one wavelength of wire, so other bands show a dash.',
       note: 'About 115 Ω at resonance. Usually fed through a quarter wave of 75 Ω coax: pick RG-6 under Coax and set a quarter wavelength to watch it bring the radio to 50 Ω. Rule-of-thumb model, only near one wavelength of wire.' },
+  ],
+  'Design your own': [
+    { id: 'wires', n: 'Custom bent wire (draw the shape)', m: { t: 'wires' }, d: 0.5, r: [0.05, 16], strict: true, fixed: true, what: 'all the wire', pat: { wires: true }, means: 'wires',
+      typical: () => cwSides().reduce((a, b) => a + b), onPick: () => cwTemplate('dipole'),
+      resNote: 'This shape is solved as drawn, so there is no single length to trim: change the points, or the wire each side of the feed, and watch the SWR graph.',
+      bandsNote: ' Every band is worked out from the same wire shape. A dash means the wire is too long in wavelengths for the page to solve there.',
+      note: 'One wire along a path you set, point by point, fed in series at one of its points. The currents on it are solved by the method of moments (as MININEC does), so bends, slopes, unequal sides and height above ground all count.' },
   ],
   'Small loops': [
     { id: 'magloop', n: 'Magnetic loop (small tuned loop)', m: { t: 'magloop' }, d: 0.15, r: [0.03, 0.3], what: 'all the way round the loop', pat: { mag: true }, means: 'magloop', strict: true, zoom: 0.1,
@@ -1121,7 +1335,73 @@ function recoil(p) {
 // The inductance (henries, per coil) that would tune the present length on this frequency.
 function coilFor(p) { const z = antZ(p, S.f, S.antLen); return (z.Xcoil - z.X) / (p.m.dip ? 2 : 1) / (2 * Math.PI * S.f * 1e6); }
 const uH = h => fmtComp({ type: 'L', value: h }).replace(' coil (inductor)', '');
-const antZ = (p, f, L, tuneF) => antennaZ(antM(p, tuneF), f, L * WIRES[S.wire].k, WIRES[S.wire].a);   // tuneF: magnetic loop tuned to another frequency
+const antZ = (p, f, L, tuneF) => p.fixed ? wireZ(f) : antennaZ(antM(p, tuneF), f, L * WIRES[S.wire].k, WIRES[S.wire].a);   // tuneF: magnetic loop tuned to another frequency
+
+// ---- custom wire: state helpers, and a store of solved frequencies ---------------------------------------
+const GROUNDS = {
+  perfect: { n: 'Perfect (ideal mirror)', eps: Infinity, sigma: 0 },
+  sea: { n: 'Salt water', eps: 80, sigma: 5 },
+  good: { n: 'Good (rich, damp soil)', eps: 20, sigma: 0.03 },
+  avg: { n: 'Average soil', eps: 13, sigma: 0.005 },
+  poor: { n: 'Poor (dry, sandy, rocky, city)', eps: 5, sigma: 0.001 },
+};
+const cwDist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+// wire length each side of the feed, metres: [from the first point to the feed, from the feed to the last point]
+const cwSides = () => { const c = S.cw, s = [0, 0]; for (let i = 0; i + 1 < c.pts.length; i++) s[i < c.feed ? 0 : 1] += cwDist(c.pts[i], c.pts[i + 1]); return s; };
+const cwKey = () => JSON.stringify(S.cw) + S.wire;
+// Tidy a wire description from anywhere (a share link, a template): null if it cannot be used.
+function cwClean(o) {
+  if (!o || typeof o !== 'object' || !Array.isArray(o.pts) || o.pts.length < 3 || o.pts.length > 12) return null;
+  const num = (v, lo, hi, d) => typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : d;
+  const pts = [];
+  for (const p of o.pts) { if (!Array.isArray(p) || p.length !== 3 || !p.every(v => typeof v === 'number' && isFinite(v))) return null; pts.push([clamp(p[0], -1500, 1500), clamp(p[1], -1500, 1500), clamp(p[2], 0.15, H_MAX)].map(n => +n.toFixed(3))); }      // to the millimetre, which is also what a share link carries
+  for (let i = 0; i + 1 < pts.length; i++) if (cwDist(pts[i], pts[i + 1]) < 0.05) return null;
+  return { pts, feed: Math.round(num(o.feed, 1, pts.length - 2, 1)), np: num(o.np, 1, 50, 1), ns: num(o.ns, 1, 50, 1), lk: num(o.lk, 0, 500, 0), cp: num(o.cp, 0, 500, 0),
+    rp: num(o.rp, 0, 1000, 0), lm: num(o.lm, 0, 1e5, 0), rl: num(o.rl, 0, 100, 0), gnd: Object.hasOwn(GROUNDS, o.gnd) ? o.gnd : 'avg' };
+}
+// The model handed to antennaZ for frequency f. Segments are sized for the next octave mark above f, so the
+// cut of the wire does not change inside one SWR graph, and never more than 240 of them.
+function cwModel(f) {
+  const c = S.cw, total = cwSides().reduce((a, b) => a + b), fq = 2 ** Math.ceil(Math.log2(1.2 * f * WIRES[S.wire].k));
+  return { t: 'wires', pts: c.pts, feed: c.feed, vf: WIRES[S.wire].k, gnd: GROUNDS[c.gnd], seg: Math.max(C_M_MHZ / fq / 14, total / 240),
+    rl: c.rl / 30.48, np: c.np, ns: c.ns, lk: c.lk, cp: c.cp, rp: c.rp * 1000, lm: c.lm };
+}
+// Solving takes a few thousandths of a second per frequency, and a graph needs a hundred of them. So the working
+// frequency is solved at once, and the rest are queued and solved in short bursts between redraws; until then they
+// read as "not known yet" and the graph and tables show gaps that fill in.
+const WIRE_NONE = { R: NaN, X: NaN };
+let wireKey = '', wireVer = 0, wireTimer = 0, wirePaint = 0, wireSync = false;
+const wireCache = new Map(), wireQ = new Map();
+const wireNow = f => { const z = antennaZ(cwModel(f), f, 0, WIRES[S.wire].a); wireCache.set(f.toPrecision(7), z); wireVer++; return z; };
+function wireZ(f) {
+  if (cwKey() !== wireKey) { wireKey = cwKey(); wireCache.clear(); wireQ.clear(); wireVer++; }
+  const k = f.toPrecision(7), hit = wireCache.get(k);
+  if (hit) return hit;
+  if (wireSync || Math.abs(f - S.f) < 1e-9) return wireNow(f);
+  wireQ.set(k, f);
+  if (!wireTimer) wireTimer = setTimeout(wirePump, 0);
+  return WIRE_NONE;
+}
+function wirePump() {
+  wireTimer = 0;
+  const t = performance.now();
+  for (const [k, f] of wireQ) { wireQ.delete(k); wireNow(f); if (performance.now() - t > 14) break; }
+  if (wireQ.size) wireTimer = setTimeout(wirePump, 0);
+  if (!wireQ.size || performance.now() - wirePaint > 160) { wirePaint = performance.now(); render(); }
+}
+// Solve everything the page is waiting for, at once (used by the tests, and before making a share link).
+function wireFlush() { wireSync = true; wireQ.clear(); render(); wireSync = false; }
+// Gain in every direction on frequency f, as a table: every 4 degrees round the compass, every degree of elevation.
+// Returns the lookup (az, e) => field strength, whose square is the gain as a power ratio.
+function cwPattern(f) {
+  const z = wireCache.get(f.toPrecision(7)) || wireNow(f);
+  if (!z.tab) {
+    const t = z.tab = new Float64Array(91 * 90), gnd = GROUNDS[S.cw.gnd];
+    for (let e = 0; e <= 90; e++) for (let i = 0; i < 90; i++) t[e * 90 + i] = Math.sqrt(Math.max(0, z.eff * wireGain(z.sol, i * 4 * RAD, e * RAD, f, gnd)));
+  }
+  const t = z.tab;
+  return (az, e) => { const a = (((az % 360) + 360) % 360) / 4, i = Math.floor(a) % 90, r = Math.round(clamp(e, 0, 90)) * 90; return t[r + i] + (t[r + (i + 1) % 90] - t[r + i]) * (a - Math.floor(a)); };
+}
 const antMode = () => !!(cur() && cur().m);
 // Lengths (metres) this type's model can answer for at frequency f. The length the user set is never changed to
 // fit: outside this range the page says so and shows an open circuit.
@@ -1177,6 +1457,7 @@ function applyPreset() {
   modelOk = true;
   if (!p) return;
   if (!p.m) { if (p.R === null) S.R = S.z0; return; }   // "perfect match" follows the coax
+  if (p.fixed) S.antLen = p.typical();                  // a drawn wire: its length is whatever the shape adds up to
   S.antLen = clamp(S.antLen, 0.02, 3000);               // sanity only: the band never changes the length
   const [lo, hi] = validRange(p, S.f), z = S.antLen >= lo && S.antLen <= hi ? antZ(p, S.f, S.antLen) : null;
   modelOk = !!z && isFinite(z.R) && isFinite(z.X);
@@ -1364,6 +1645,55 @@ function renderControls(v) {
   });
   for (const b of $('lenChips').children) b.setAttribute('aria-pressed', Math.abs(+b.dataset.l - el8) < 0.0006);
 }
+// The custom wire's editor: the table of points, the lengths, the transformer, the little drawing and the feed-point figures.
+let cwRows = -1;
+function renderWires() {
+  const p = cur(), on = !!(p && p.fixed), c = S.cw;
+  $('antCtl').classList.toggle('fixedLen', on); $('cwBox').hidden = !on;
+  if (!on) return;
+  const body = $('cwTab').tBodies[0];
+  if (cwRows !== c.pts.length) {                         // rebuilt only when a point is added or removed, so typing is not interrupted
+    cwRows = c.pts.length;
+    body.replaceChildren(...c.pts.map((_, i) => {
+      const tr = document.createElement('tr'), td = h => { const d = document.createElement('td'); d.innerHTML = h; return d; }, mid = i > 0 && i < c.pts.length - 1;
+      tr.append(td(String(i + 1)), ...[0, 1, 2].map(k => td(`<input type="number" step="any" data-i="${i}" data-k="${k}" id="cw${i}_${k}" aria-label="${['x', 'y', 'height'][k]} of point ${i + 1}, feet">`)),
+        td(mid ? `<input type="radio" name="cwFeed" data-feed="${i}" aria-label="Feed at point ${i + 1}">` : ''), td(`<span id="cwL${i}" class="muted"></span>`),
+        td(c.pts.length > 3 ? `<button data-del="${i}" title="Remove this point" aria-label="Remove point ${i + 1}">×</button>` : ''));
+      return tr;
+    }));
+  }
+  c.pts.forEach((pt, i) => {
+    for (let k = 0; k < 3; k++) setNum(`cw${i}_${k}`, +(pt[k] * FT_PER_M).toFixed(2));
+    $('cwL' + i).textContent = i + 1 < c.pts.length ? `${(cwDist(pt, c.pts[i + 1]) * FT_PER_M).toFixed(1)} ft` : '';
+    const r = body.querySelector(`[data-feed="${i}"]`); if (r) r.checked = i === c.feed;
+  });
+  const [a, b] = cwSides(), n2 = (c.ns / c.np) ** 2;
+  setNum('cwA', +(a * FT_PER_M).toFixed(2)); setNum('cwB', +(b * FT_PER_M).toFixed(2));
+  setNum('cwNp', c.np); setNum('cwNs', c.ns); setNum('cwLk', c.lk); setNum('cwCp', c.cp); setNum('cwRp', c.rp); setNum('cwLm', c.lm); setNum('cwRl', c.rl);
+  $('cwRatio').textContent = n2 === 1 ? 'no transformer' : `${+n2.toPrecision(3)} : 1, so 50 Ω looks like ${ohms(50 * n2)} Ω`;
+  $('cwGnd').value = c.gnd; $('cwTpl').value = '';
+  // drawing: from above (x across, y up the page) and from the side (x across, height up), to one scale
+  const xs = c.pts.map(q => q[0]), ys = c.pts.map(q => q[1]), zs = c.pts.map(q => q[2]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), z1 = Math.max(...zs);
+  const sc = Math.min(296 / Math.max(1, x1 - x0), 52 / Math.max(1, y1 - y0), 52 / Math.max(1, z1)), ox = 160 - (x0 + x1) / 2 * sc, V = $('cwView');
+  const top = q => [ox + q[0] * sc, 40 + ((y0 + y1) / 2 - q[1]) * sc], side = q => [ox + q[0] * sc, 140 - q[2] * sc], path = fn => c.pts.map((q, i) => (i ? 'L' : 'M') + fn(q).map(v => v.toFixed(1)).join(' ')).join('');
+  V.replaceChildren(el('text', { x: 4, y: 10 }, 'from above'), el('path', { class: 'w', d: path(top) }), el('circle', { cx: top(c.pts[c.feed])[0], cy: top(c.pts[c.feed])[1], r: 3, fill: 'var(--ink)' }),
+    el('text', { x: 4, y: 84 }, 'from the side'), el('line', { class: 'gl', x1: 4, x2: 316, y1: 140, y2: 140 }), el('path', { class: 'w', d: path(side) }), el('circle', { cx: side(c.pts[c.feed])[0], cy: side(c.pts[c.feed])[1], r: 3, fill: 'var(--ink)' }),
+    ...c.pts.map((q, i) => el('text', { x: top(q)[0] + 3, y: top(q)[1] - 3 }, String(i + 1))));
+  if (!modelOk) return;
+  const z = wireZ(S.f), l0 = C_M_MHZ / S.f;
+  {                                                    // current along the wire, laid out straight: where on the wire the work is being done on this band
+    const { P, Ir, Ii, feedNode } = z.sol, d = [0], I = [...Ir].map((r, i) => Math.hypot(r, Ii[i])), pk = Math.max(...I) || 1;
+    for (let i = 1; i < P.length; i++) d.push(d[i - 1] + cwDist(P[i - 1], P[i]));
+    const X = i => 8 + 304 * d[i] / d[d.length - 1], Y = i => 200 - 34 * I[i] / pk;
+    V.append(el('text', { x: 4, y: 160 }, `current along the wire on ${+S.f.toPrecision(4)} MHz (point 1 at the left, dot: feed)`),
+      el('path', { d: `M8 200${P.map((_, i) => `L${X(i).toFixed(1)} ${Y(i).toFixed(1)}`).join('')}L312 200Z`, fill: 'color-mix(in srgb, var(--load) 30%, transparent)', stroke: 'var(--load)', 'stroke-width': 1 }),
+      el('circle', { cx: X(feedNode), cy: 200, r: 3, fill: 'var(--ink)' }));
+  }
+  $('antOut').textContent = `${lenName(a + b).split(' (')[0]} of wire, ${((a + b) / l0).toFixed(2)} wavelengths on this band. At the wire the feed point is ${fmtZ({ R: z.Rw, X: z.Xw })}` +
+    (n2 === 1 && !c.lk && !c.cp && !c.rp && !c.lm ? '.' : `; through the transformer the coax sees ${fmtZ(z)}.` + (z.eff < 0.995 ? ` The core takes ${Math.round((1 - z.eff) * 100)}% of the power.` : '')) +
+    ' ' + p.resNote;
+}
+
 // The "2. Antenna" tab: type, length, what the length means, and the antenna's own trace on the chart.
 function renderAntenna(v) {
   const { gL } = v;
@@ -1375,7 +1705,7 @@ function renderAntenna(v) {
   $('wireCtl').style.display = antMode() ? 'flex' : 'none';
   $('wire').value = S.wire;
   let ad = '';
-  if (antMode() && modelOk) {
+  if (antMode() && modelOk && !cur().fixed) {
     const p = cur(), [lo, hi] = antWindow(p), n = 160;
     for (let i = 0; i <= n; i++) {
       const z = antZ(p, S.f, lo + (hi - lo) * i / n);
@@ -1408,6 +1738,7 @@ function renderAntenna(v) {
         (best ? ` Best single length for the ${best.n} selected bands: ${lenName(best.len)}, where the SWR at the antenna runs from ${fmtSwr(Math.min(...best.swrs))} to ${fmtSwr(Math.max(...best.swrs))}` + (Math.max(...best.swrs) > 3 ? ', so no one length suits them all.' : '.')
           : bandSel.size > 1 && !many ? ' This is a single-band antenna type: the other selected bands are there for comparison.' : '');
   }
+  renderWires();
   $('z0Echo').textContent = ohms(S.z0);
   $('loadSay').textContent = describeLoad(gL);
 }
@@ -1497,6 +1828,7 @@ function render() {
   $('tabCoax').textContent = `${+(S.len * FT_PER_M).toFixed(1)} ft`;
   renderBands();
   renderSweep();
+  if (wireQ.size && antMode() && cur().fixed) $('swSay').textContent = 'Still working out the curve: it fills in over a second or two. ' + $('swSay').textContent;
   renderPattern();
   renderGuide(gL, gR, lam);
 }
@@ -1512,7 +1844,7 @@ function xNeedle(id, R, X) {
 let fixActs = [], fixKey = '', fixTop = '';
 function renderFixes(gL, gIn, zIn, lam, alpha) {
   const antOk = xNeedle('x1', S.R, S.X), radioOk = xNeedle('x2', zIn.R, zIn.X);
-  const key = [S.f, S.vf, S.z0, S.R, S.X, S.loss, S.len.toFixed(4), S.preset, S.antLen, S.wire, S.q, S.rg, S.f0, S.coilLen, modelOk].join();
+  const key = [wireVer, S.f, S.vf, S.z0, S.R, S.X, S.loss, S.len.toFixed(4), S.preset, S.antLen, S.wire, S.q, S.rg, S.f0, S.coilLen, modelOk].join();
   if (key === fixKey) return;
   fixKey = key; fixActs = [];
   const items = [], m = mag(gL), dead = S.R < 0.05 || S.R > 1e5;    // short, open or pure reactance
@@ -1530,6 +1862,8 @@ function renderFixes(gL, gIn, zIn, lam, alpha) {
     `It is a plain ${fx(S.R, 1)} Ω, close enough to the ${ohms(S.z0)} Ω ${line}.` + (odd ? ' A 50 Ω radio still needs the right line length, a balun or a tuner at its end: see below.' : ''));
   else if (antOk) add('compromise', 'Resonant: ' + swrTag(gL), 'The antenna is resonant, but not matched to the coax',
     `${p && p.m ? 'It is the right length, a' : 'It is a'} plain ${fx(S.R, 1)} Ω with no reactance, but that is not ${ohms(S.z0)} Ω. ${atAntenna}`);
+  else if (p && p.fixed) add('info', 'Adjust the shape', 'Change the wire, not the coax',
+    'This antenna is solved from the shape you drew. Under "2. Antenna", lengthen or shorten the wire each side of the feed and watch the SWR graph: the dip moves down in frequency as a side gets longer. If the dip is in the right place but not deep enough, try another transformer ratio.');
   else if (p && p.m) {
     const res = p.res && resLen(p);
     if (res) {
@@ -1829,7 +2163,7 @@ let bandKey = '';
 const bandSel = new Set([14.2]);                                    // selected bands: the working one, plus any added to compare (faint dots on the chart)
 const bandColor = i => `hsl(${Math.round(i * 137.5 + 200) % 360} 80% 55%)`;      // golden-angle steps keep neighbours apart
 function renderBands() {
-  const key = [S.f, S.vf, S.z0, S.R, S.X, S.loss, S.len, S.preset, S.antLen, S.cable, S.wire, S.q, S.rg, S.f0, S.coilLen, ...bandSel].join();
+  const key = [wireVer, S.f, S.vf, S.z0, S.R, S.X, S.loss, S.len, S.preset, S.antLen, S.cable, S.wire, S.q, S.rg, S.f0, S.coilLen, ...bandSel].join();
   if (key === bandKey) return;
   bandKey = key;
   const p = cur(), td = (tr, t) => { const c = document.createElement('td'); c.textContent = t; tr.append(c); return c; };
@@ -2118,6 +2452,7 @@ const MEANS = {
   whip: () => 'The whip from its base to its tip. The vehicle body or ground it works against is not counted.',
   radiator: () => `The upright radiator only. Radials are not counted: make each about a quarter wave, ${lenFt(C_M_MHZ / S.f / 4)}.`,
   loop: (p, L) => `All the wire around the loop. As a square, each side is ${lenFt(L / 4)}; as a triangle, each side is ${lenFt(L / 3)}.`,
+  wires: () => { const [a, b] = cwSides(); return `All the wire in the shape above: ${lenFt(a)} on one side of the feed and ${lenFt(b)} on the other.`; },
   slot: () => 'The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.',
 };
 const lengthMeans = (p, L) => MEANS[p.means || 'dipole'](p, L);
@@ -2146,7 +2481,8 @@ function renderLossControls(p, loaded, vert) {
 function sweepCalc(p, ant, loaded) {
   const c = CABLES[S.cable];
   const magL = ant && !!p.zoom, span = S.span * (p && p.zoom || 1);                // a magnetic loop's dip is so narrow the window is zoomed in ten times
-  const N = 200, f1 = S.f * (1 - span), f2 = S.f * (1 + span), NONE = { R: NaN, X: NaN };
+  const slow = ant && !!p.fixed, N = slow ? 80 : 200, NR = slow ? 160 : 400;       // a solved wire costs far more per point, so it gets fewer
+  const f1 = S.f * (1 - span), f2 = S.f * (1 + span), NONE = { R: NaN, X: NaN };
   const zAt = f => {
     if (!ant) return { R: S.R, X: S.X };
     const [lo, hi] = validRange(p, f);
@@ -2157,8 +2493,8 @@ function sweepCalc(p, ant, loaded) {
   let rDip = 0, reson = false;
   if (ant) {
     let pz = null, bd = Infinity;
-    for (let i = 0; i <= 400; i++) {
-      const f = f1 + (f2 - f1) * i / 400, z = zAt(f);
+    for (let i = 0; i <= NR; i++) {
+      const f = f1 + (f2 - f1) * i / NR, z = zAt(f);
       if (!isFinite(z.X) || !isFinite(z.R)) { pz = null; continue; }
       if (pz && pz.X * z.X <= 0 && pz.X !== z.X && Math.abs(f - S.f) < bd) {                  // reactance changes sign: a resonance
         bd = Math.abs(f - S.f); rDip = pz.R + (z.R - pz.R) * pz.X / (pz.X - z.X); reson = true;
@@ -2298,7 +2634,7 @@ function patCalc(p, kind, f) {
   const noH = !!((kind.vert && !kind.mast) || kind.slot);
   // strength in a direction: lookup table over the cosine of the angle to the wire, then the ground reflection.
   // Many wavelengths above ground the reflection slices the pattern into layers too thin to draw, so only the overall shape is shown.
-  const fine = !noH && hWl > 6;
+  const fine = !noH && !kind.wires && hWl > 6;
   const tabLen = kind.vert ? 2 * L : kind.loop ? L / 2 : L;           // a loop radiates from its two level halves, each half the wire
   const T = Array.from({ length: 401 }, (_, i) => wirePattern(tabLen, kind.vert ? 0.5 : kind.feed == null ? 0.5 : kind.feed, (i - 200) / 200));
   const tab = c => { const x = (c + 1) * 200, i = Math.min(399, Math.floor(x)); return T[i] + (T[i + 1] - T[i]) * (x - i); };
@@ -2360,7 +2696,8 @@ function patCalc(p, kind, f) {
   }
   const dc = kind.dual && dualI(antM(p), f, S.antLen * WIRES[S.wire].k, WIRES[S.wire].a);
   const dT = dc && Array.from({ length: 91 }, (_, e) => dualField(dc, Math.sin(e * RAD)));
-  const free = kind.dual ? (az, e) => dT[Math.round(clamp(e, 0, 90))]
+  const free = kind.wires ? cwPattern(f)                            // a drawn wire: from its solved currents, ground reflection included
+    : kind.dual ? (az, e) => dT[Math.round(clamp(e, 0, 90))]
     : kind.mag ? (az, e) => Math.sqrt(Math.max(0, 1 - (Math.cos(e * RAD) * Math.sin(az * RAD)) ** 2))      // small upright loop: nothing through its opening, full strength in its own plane
     : sl ? sl[0]
     : kind.vert ? (az, e) => tab(Math.sin(e * RAD))
@@ -2373,11 +2710,11 @@ function patCalc(p, kind, f) {
   // Ground plane up a mast: the radiator and its sloping radials act like an upright dipole centred on the feed point.
   // The ground's reflection of an upright antenna adds at the horizon, then splits the signal into layers higher up.
   const hMast = Math.max(hWl, 0.71 * L + 0.02);                       // the radial tips (sloping 45°) must clear the ground
-  const g = noH || fine ? free : kind.mast ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * hMast * Math.sin(e * RAD))) : kind.invV ? vGnd : sl ? sl[1]
+  const g = noH || fine || kind.wires ? free : kind.mast ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * hMast * Math.sin(e * RAD))) : kind.invV ? vGnd : sl ? sl[1]
     : kind.mag ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * Math.max(hWl, L / 6.28 + 0.01) * Math.sin(e * RAD)))   // its reflection adds at the horizon, like a vertical's
     : (az, e) => free(az, e) * groundFactor(kind.loop && !kind.flat ? hLoop : hWl, e * RAD);
   let best = 0, azB = 90, elB = 0;
-  const azMax = kind.vert ? 0 : kind.yagi || kind.flat ? 358 : 180, e0 = noH || kind.vert || kind.mag ? 0 : 1;
+  const azMax = kind.vert ? 0 : kind.yagi || kind.flat || kind.wires ? 358 : 180, e0 = noH || kind.vert || kind.mag ? 0 : 1;
   for (let e = e0; e <= 89; e++) for (let az = 0; az <= azMax; az += 2) {
     const v = g(az, e); if (v > best * 1.0005) { best = v; azB = az; elB = e; }
   }
@@ -2396,9 +2733,31 @@ function patCalc(p, kind, f) {
 // Shared by both plots: points along a curve as an SVG list, and the three guide rings (full, half and a tenth of the peak power).
 const patPts = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i)).map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(' ');
 const PAT_RINGS = [1, Math.SQRT1_2, Math.sqrt(0.1)];
+// Gain of a drawn wire. Its pattern table already holds true gain (field worked out from the solved currents, for
+// the power going into the coax end of the transformer), so nothing is compared or estimated here.
+function wireGainText(v) {
+  const { g, best } = v, c = S.cw, z = wireZ(S.f), gn = GROUNDS[c.gnd], dBi = 10 * Math.log10(best * best);
+  const sg = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
+  let sky = 0;                                         // share of the power that leaves as radiation into the sky
+  for (let e = 0; e <= 90; e++) for (let az = 0; az < 360; az += 4) sky += g(az, e) ** 2 * Math.cos(e * RAD) * (e === 0 || e === 90 ? 0.5 : 1);
+  sky = Math.min(1, sky * RAD * 4 * RAD / (4 * Math.PI));
+  lastGain = dBi;
+  $('patGain').textContent = $('patGainMid').textContent = `Gain: about ${sg(dBi)} dBi (${sg(dBi - 2.15)} dBd) over ${gn.n.split(' (')[0].toLowerCase()}${isFinite(gn.eps) ? ' ground' : ' ground (an ideal mirror)'}. ` +
+    `About ${Math.round(sky * 100)}% of the power is radiated into the sky; the rest is lost in the ground${z.eff < 0.995 ? ', the transformer core' : ''} and the wire.`;
+  const html =
+    '<p>For a wire you draw, the page first solves for the current at each point along the wire, then adds up the signal those currents send in each direction:</p>' +
+    '<p class="eq">gain (dBi) = 10 × log<sub>10</sub>( 4π × power sent per unit of solid angle in that direction ÷ power fed in )</p>' +
+    '<p class="eq">signal in a direction = Σ over the wire of current × length × e<sup>j × phase</sup>, plus the same from the ground\'s reflection</p>' +
+    '<p>The reflection uses the ground you chose: its strength and phase change with the angle and with the wave\'s polarisation (Fresnel reflection), which is why real ground gives less at low angles than a perfect mirror. ' +
+    'Power fed in is what goes into the feed point, so loss in the copper, in the ground\'s reflection and in the transformer core all lower the figure. Loss in the coax is not included.</p>' +
+    `<p class="eq">this antenna: strongest direction ${sg(dBi)} dBi, ${Math.round(sky * 100)}% radiated${z.eff < 0.995 ? `, ${Math.round((1 - z.eff) * 100)}% lost in the core` : ''}</p>` +
+    '<p>dBd = dBi − 2.15. The ground loss here is the far-field kind (energy that hits the soil and is not reflected). Loss from wires lying very close to the soil is under-estimated.</p>';
+  for (const b of document.querySelectorAll('.gainBox')) { b.hidden = false; const d = b.querySelector('.gainHow'); if (d.innerHTML !== html) d.innerHTML = html; }
+}
 // The gain line, and the working behind it for the "How this gain is worked out" popup.
 function patGainText(v) {
   const { p, kind, hWl, noH, fine, free, g, sloped, up } = v;
+  if (kind.wires) return wireGainText(v);
   // Gain: the strongest direction compared with the same power spread evenly over the whole sky (dBi).
   // Every model here is the same above and below the level plane, so the free-space figure uses the upper half twice.
   const sums = f => { let pk = 0, tot = 0;
@@ -2498,6 +2857,12 @@ function patTopView(v) {
     for (let i = 0; i < N; i++) { const w = i === 0 ? 0.17 : i === 1 ? 0.16 : 0.145, y = 0.09 - 0.09 * i; azS.append(el('line', { class: 'wire', x1: -w, x2: w, y1: y, y2: y })); }
     azS.append(el('circle', { r: 0.03, fill: 'var(--ink)' }));
     cap('orange lines: the elements, fed at the dot, reflector at the back');
+  } else if (kind.wires) {                             // the drawn wire itself, seen from above, to the same compass as the pattern
+    const c = S.cw, xs = c.pts.map(q => q[0]), ys = c.pts.map(q => q[1]), mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const sc = 0.5 / Math.max(1, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)), at = q => [(q[0] - mx) * sc, -(q[1] - my) * sc];
+    azS.append(el('polyline', { class: 'wire', fill: 'none', points: c.pts.map(q => at(q).map(n => n.toFixed(4)).join(',')).join(' ') }));
+    azS.append(el('circle', { cx: at(c.pts[c.feed])[0], cy: at(c.pts[c.feed])[1], r: 0.03, fill: 'var(--ink)' }));
+    cap('orange line: your wire from above, fed at the dot');
   } else if (kind.flat) {
     azS.append(el('rect', { class: 'wire', x: -0.16, y: -0.16, width: 0.32, height: 0.32, fill: 'none' }));
     azS.append(el('circle', { cy: 0.16, r: 0.03, fill: 'var(--ink)' }));
@@ -2533,6 +2898,7 @@ function patWords(v) {
   const offOf = a => a > 90 ? 180 - a : a, off = offOf(azB);
   // which way the strongest signal goes, in words. off: degrees between that direction and the line of the wire
   const dirOf = off => up && S.patEl == null ? 'much the same in every direction'
+    : kind.wires ? 'in the direction shown in the top view'
     : kind.yagi ? 'along the boom, toward the directors'
     : kind.flat ? (elB >= 75 ? 'close to straight up' : 'in the direction shown in the top view')
     : kind.mag ? 'in line with the loop, both ways'
@@ -2563,7 +2929,13 @@ function patWords(v) {
     : kind.flat ? ' Drawn for a square loop lying flat (a skywire), one wavelength of wire around. On its lowest band it sends most of its signal upward, which suits nearby contacts. On higher bands a real skywire breaks into lower lobes, which this page does not work out.'
     : kind.loop ? ' Drawn for an upright loop fed at the bottom or top, with the height taken to the middle of the loop. A loop laid flat behaves differently.' : '';
   const tips = (hMast - 0.71 * L) * lam0, layers = Math.max(1, Math.round(2 * hMast));
-  $('patMidSay').textContent = kind.mast
+  $('patMidSay').textContent = kind.wires
+    ? `This wire sends its strongest signal ${elB >= 80 ? 'close to straight up, much the same in every direction' : `at ${elB}° above the horizon, in the direction shown in the top view`}.` +
+      (S.f > 30 ? '' : elB >= 60 ? ' That is mostly straight up: good for contacts within a few hundred miles, poor for long distance. Level wire less than about a quarter of a wavelength up does this.'
+        : elB >= 25 ? ' That is a general-purpose angle: fine for medium distances.' : ' That is a low angle: good for long distance.') +
+      ` Worked out from the currents solved along the wire as you drew it, over ${GROUNDS[S.cw.gnd].n.split(' (')[0].toLowerCase()} ground. ` +
+      'The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.'
+    : kind.mast
     ? `A ground plane antenna with its feed point ${+(hMast * lam0 * FT_PER_M).toFixed(1)} ft up (${hMast.toFixed(2)} wavelengths on this band) sends the same signal in every compass direction, strongest ${L > 0.64 && elB > 3 ? `at about ${elB}° above the horizon, because the radiator is ${L.toFixed(2)} wavelengths tall on this band: past about 5/8 of a wavelength it sends its signal upward and loses the low angles` : 'toward the horizon'}. ` +
       (fine ? 'This high up, reflections from the ground slice the signal into layers too thin to draw, so the plots show the overall shape.' : hMast > 0.6 ? `Being this high splits the signal into about ${layers + 1} layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon.` : 'This low it behaves much like a vertical standing on the ground.') +
       ` Height is the feed point, where the radials meet the radiator; the radial tips are then ${lenName(tips).split(' (')[0]} above the ground.` + (hMast > hWl + 1e-6 ? ' It has been raised to keep the radial tips off the ground.' : '') + ' Real ground weakens the lowest angles, so the true peak sits a little above the horizon.'
@@ -2592,7 +2964,7 @@ function patControls(kind, hWl, noH) {
   setNum('hFt', +(S.h * FT_PER_M).toFixed(1)); setNum('hM', +S.h.toFixed(2));
   $('hgt').value = S.h * FT_PER_M;
   $('hWl').textContent = `${hWl.toFixed(2)} wavelengths up`;
-  for (const id of ['hFt', 'hM', 'hgt']) $(id).disabled = !kind || noH;
+  for (const id of ['hFt', 'hM', 'hgt']) $(id).disabled = !kind || noH || !!kind.wires;      // a drawn wire carries its own heights
   $('yagiRow').hidden = $('yagiDRow').hidden = !(kind && kind.yagi); $('yagiN').value = S.yagiN; setNum('yagiD', S.yagiD);
   $('slotRow').hidden = !(kind && kind.slot); setNum('slotEdge', S.slotEdge);
   $('feedHRow').hidden = !(kind && kind.ef); setNum('hfFt', +((S.hFeed == null ? S.h : S.hFeed) * FT_PER_M).toFixed(1));
@@ -2649,6 +3021,57 @@ $('loopFlat').addEventListener('change', e => { S.loopFlat = e.target.value === 
 for (const [k, lo, hi] of [['yagiD', 0.08, 0.4], ['slotEdge', 0, 100], ['dbCoil', 0, 2], ['dbPos', 20, 80]]) onNum(k, v => { S[k] = clamp(v, lo, hi); });
 onNum(['hFt', 'hgt'], v => { S.h = clamp(v / FT_PER_M, H_MIN, H_MAX); });
 onNum('hM', v => { S.h = clamp(v, H_MIN, H_MAX); });
+
+// ---- custom wire editor ---------------------------------------------------------------------------------
+// Ready-made shapes, sized for the band in use. Lengths in metres.
+function cwTemplate(name) {
+  const l0 = C_M_MHZ / S.f, half = 0.485 * l0 / WIRES[S.wire].k, h = S.f > 30 ? l0 : clamp(l0 / 4, 6, 15), c = Math.cos(30 * RAD), s = Math.sin(30 * RAD), ft = FT_PER_M;
+  const plain = { np: 1, ns: 1, lk: 0, cp: 0, rp: 0, lm: 0, rl: 0, gnd: S.cw.gnd };
+  const T = {
+    dipole: () => ({ ...plain, feed: 1, pts: [[-half / 2, 0, h], [0, 0, h], [half / 2, 0, h]] }),
+    invv: () => { const top = Math.max(h, half / 2 * s + 2); return { ...plain, feed: 1, pts: [[-half / 2 * c, 0, top - half / 2 * s], [0, 0, top], [half / 2 * c, 0, top - half / 2 * s]] }; },
+    sloper: () => { const mid = Math.max(h, half / 2 * s + 2); return { ...plain, feed: 1, pts: [[-half / 2 * c, 0, mid - half / 2 * s], [0, 0, mid], [half / 2 * c, 0, mid + half / 2 * s]] }; },
+    efhw: () => { const rise = Math.min(half * 0.5, Math.max(3, h - 2.5)), run = Math.sqrt(half * half - rise * rise);      // feed low, far end up a tree
+      return { ...plain, np: 2, ns: 14, feed: 1, pts: [[-0.05 * l0, 0, 2.5], [0, 0, 2.5], [run, 0, 2.5 + rise]] }; },
+    // QEX Nov/Dec 2026, W6MSD: a 100 ft level L and a 131 ft wire (up, across to a tree at 50 ft, down as an inverted V) either
+    // side of a floating 2 : 13 transformer with 14 uH of leakage. The article gives lengths and heights, not a survey, so this layout is a reading of its drawings.
+    twowire: () => ({ ...plain, np: 2, ns: 13, lk: 14, feed: 2, pts: [[60, -40, 22], [0, -40, 22], [0, 0, 18], [0, 0, 32], [57, 0, 50], [106.4, 0, 21.5]].map(q => q.map(n => n / ft)) }),
+  };
+  if (!T[name]) return;
+  if (name === 'twowire') { S.f = 3.75; bandSel.clear(); for (const b of [3.75, 7.15, 14.2]) bandSel.add(b); }
+  S.cw = cwClean(T[name]()) || S.cw; cwRows = -1; S.patEl = null;
+}
+const cwSet = fn => { const before = JSON.stringify(S.cw); fn(S.cw); const ok = cwClean(S.cw); S.cw = ok || JSON.parse(before); render(); };      // an edit that breaks the wire is undone
+$('cwTpl').addEventListener('change', e => { cwTemplate(e.target.value); render(); });
+$('cwTab').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.feed) return cwSet(c => { c.feed = +t.dataset.feed; });
+  if (t.dataset.k == null || t.value === '' || !isFinite(+t.value)) return;
+  cwSet(c => { c.pts[+t.dataset.i][+t.dataset.k] = +t.value / FT_PER_M; });
+});
+$('cwTab').addEventListener('focusout', () => render());
+$('cwTab').addEventListener('click', e => {
+  const d = e.target.dataset.del;
+  if (d != null && S.cw.pts.length > 3) cwSet(c => { c.pts.splice(+d, 1); c.feed = clamp(c.feed > +d ? c.feed - 1 : c.feed, 1, c.pts.length - 2); cwRows = -1; });
+});
+$('cwAdd').addEventListener('click', () => { if (S.cw.pts.length < 12) cwSet(c => {      // carry on 10 ft past the last point, in the same direction
+  const a = c.pts[c.pts.length - 2], b = c.pts[c.pts.length - 1], l = cwDist(a, b); c.pts.push(b.map((n, k) => n + (b[k] - a[k]) / l * 3.048)); cwRows = -1; }); });
+$('cwFlip').addEventListener('click', () => cwSet(c => { c.pts.reverse(); c.feed = c.pts.length - 1 - c.feed; }));
+// Trim one side: move the far end of its last straight section in or out along that section.
+const cwTrim = (side, want) => cwSet(c => {
+  const end = side ? c.pts.length - 1 : 0, nb = side ? end - 1 : 1, seg = cwDist(c.pts[nb], c.pts[end]), l = Math.max(0.3, want - (cwSides()[side] - seg));
+  c.pts[end] = c.pts[end].map((n, k) => c.pts[nb][k] + (n - c.pts[nb][k]) * l / seg);
+});
+for (const [id, side] of [['cwA', 0], ['cwB', 1]]) {
+  $(id).addEventListener('input', e => { if (e.target.value !== '' && +e.target.value > 0) cwTrim(side, +e.target.value / FT_PER_M); });
+  $(id).addEventListener('blur', render);
+}
+for (const [id, k] of [['cwNp', 'np'], ['cwNs', 'ns'], ['cwLk', 'lk'], ['cwCp', 'cp'], ['cwRp', 'rp'], ['cwLm', 'lm'], ['cwRl', 'rl']]) {
+  $(id).addEventListener('input', e => { if (e.target.value !== '' && isFinite(+e.target.value)) cwSet(c => { c[k] = +e.target.value; }); });
+  $(id).addEventListener('blur', render);
+}
+$('cwGnd').append(...Object.entries(GROUNDS).map(([k, g]) => { const o = document.createElement('option'); o.value = k; o.textContent = g.n; return o; }));
+$('cwGnd').addEventListener('change', e => cwSet(c => { c.gnd = e.target.value; }));
 
 // The three result sections on the right are tabs too.
 let resTab = 'meters';
@@ -2761,6 +3184,7 @@ const unb64u = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(
 function shareState() {
   const o = { v: SHARE_V, a: cur() ? cur().n : '', b: [...bandSel], m: midView };
   for (const k in S) if (k !== 'preset') o[k] = typeof S[k] === 'number' ? +S[k].toPrecision(7) : S[k];
+  if (cur() && cur().fixed) o.cw = { ...S.cw, pts: S.cw.pts.map(q => q.map(n => +n.toFixed(3))) }; else delete o.cw;      // the drawn wire travels only when it is in use
   return o;
 }
 const shareLink = () => location.href.split('#')[0] + '#d=' + b64u(JSON.stringify(shareState()));
@@ -2772,6 +3196,7 @@ function loadShared(hash) {
   for (const k in S) {
     if (k === 'preset' || !(k in o)) continue;
     const v = o[k], lim = SHARE_LIM[k];
+    if (k === 'cw') { const c = cwClean(v); if (c) S.cw = c; continue; }
     if (v === null) { if (SHARE_NULL.includes(k)) S[k] = null; }
     else if (k === 'cable') { if (Object.hasOwn(CABLES, v)) S.cable = v; }
     else if (k === 'wire') { if (Object.hasOwn(WIRES, v)) S.wire = v; }
