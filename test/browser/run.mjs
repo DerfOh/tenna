@@ -63,7 +63,21 @@ function probe() {
         out.snap.push(`act ${label} -> ${txt('gLive')}`);
         if (badText()) out.fail.push(`lesson ${L} step ${i + 1} "${label}": bad text`);
       }
+      const play = $('gPlay');                             // the Play button presses the step's buttons in turn
+      if (!!play !== (guideActs.length > 1 && !GUIDES[L][i].noPlay)) out.fail.push(`lesson ${L} step ${i + 1}: Play button ${play ? 'shown' : 'missing'}`);
+      if (play) {
+        play.click();
+        const lit = () => [...$('gActs').children].findIndex(b => b.getAttribute('aria-pressed') === 'true');
+        if ($('gPlay').textContent !== '■ Stop' || lit() !== 1) out.fail.push(`lesson ${L} step ${i + 1}: Play did not start on the first button`);
+        playNext();
+        if (lit() !== 2) out.fail.push(`lesson ${L} step ${i + 1}: Play did not move to the second button`);
+        if (badText()) out.fail.push(`lesson ${L} step ${i + 1}: bad text while playing`);
+        $('gPlay').click();
+        if ($('gPlay').textContent !== '▶ Play' || lit() !== -1 || playTimer) out.fail.push(`lesson ${L} step ${i + 1}: Play did not stop`);
+        $('gPlay').click();                                // leave it running, to check that moving on stops it
+      }
       $('gNext').click();
+      if (playTimer) out.fail.push(`lesson ${L} step ${i + 1}: Play kept running after Next`);
     }
     if (mode !== 'all') out.fail.push(`lesson ${L}: did not finish in expert mode`);
   });

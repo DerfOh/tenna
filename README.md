@@ -15,7 +15,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **How it is worked out.** Click a marked figure or an ⓘ line for the formula behind it.
 - **Share.** The "Share" button gives a link that opens the page with your band, antenna, heights and coax already set.
 - **Step by step or Expert.** A switch in the header chooses between a guided walk through the controls and everything at once.
-- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, and getting the most gain.
+- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, and getting the most gain. Where a step offers preset values to compare, a Play button cycles through them.
 
 ## Antenna types
 

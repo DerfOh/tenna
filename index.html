@@ -102,6 +102,7 @@
   #gLive { padding: 7px 10px; border-left: 3px solid var(--in); background: var(--bg); border-radius: 0 6px 6px 0; font-weight: 600; }
   body.lesson #fix, body.lesson #fixDot, body.lesson #ghosts, body.lesson #meters .meter + .meter { display: none !important; }
   #gActs { margin: 0 0 10px; } #gActs button { padding: 4px 12px; }
+  #gPlay { border-color: var(--in); font-weight: 600; }
   #guide .row { display: flex; justify-content: space-between; gap: 8px; }
   #guide .row button { padding: 6px 16px; font-weight: 600; }
   button.primary { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
@@ -1897,6 +1898,8 @@ const STEPS = [
 // ---- lessons ---------------------------------------------------------------
 // Each lesson is a list of steps like the step-by-step guide's: t title, x text, live a line worked out from the
 // present state, acts buttons that set something up, spot the part of the page to point at, pat show the pattern.
+// A step with two or more buttons also gets a Play button that presses them in turn; noPlay leaves it out where
+// the buttons are one-off actions (trim a bit more, tick some bands) and not a set of values to compare.
 // Helpers the lessons share: things their buttons do, and lines they quote from the page.
 const WHIP_I = presetIndex('whip'), EFHW_I = presetIndex('efhw'), OPEN_I = presetIndex('open'), YAGI_I = presetIndex('yagi');
 const pickPreset = i => { $('presets').value = i; $('presets').dispatchEvent(new Event('change')); };
@@ -1950,7 +1953,7 @@ const LESSON = [
       return `This wire's lowest SWR is at ${mhz(d.f)}. ` + (Math.abs(off) < 0.25 ? 'That is right on your target.' : `That is ${Math.abs(off).toFixed(1)}% ${off < 0 ? 'below' : 'above'} your ${mhz(S.f)} target, so it is too ${off < 0 ? 'long' : 'short'}.`); } },
   { t: 'Trim a little at a time', spot: 'chartPanel', grp: [],
     x: 'Shorten both ends by the same amount, then measure again. Fold the ends back and twist them instead of cutting until you are sure. Shortcut: new length = current length × dip frequency ÷ wanted frequency. Use the buttons and watch the orange dot drop onto the centre line.',
-    acts: () => { const big = trimStep(0.005), small = trimStep(0.001); return [
+    noPlay: true, acts: () => { const big = trimStep(0.005), small = trimStep(0.001); return [
       [`Trim ${trimName(big)} off each end`, () => { S.antLen -= 2 * big; }],
       [`Trim ${trimName(small)} off each end`, () => { S.antLen -= 2 * small; }],
       [`Add ${trimName(small)} back on each end`, () => { S.antLen += 2 * small; }],
@@ -2002,7 +2005,7 @@ const EFHW = [
     live: () => `On ${mhz(S.f)} the wire is about ${ft1(typicalLen(LOAD_LIST[EFHW_I]))} long.` },
   { t: 'Cut one length for all your bands', spot: 'chartPanel', grp: ['ant'],
     x: 'Tick the higher bands you also want, then let the page find the one wire length that suits them best. The harmonics of a real wire never line up exactly, so this is a compromise, and the transformer box usually has a small part inside to help.',
-    acts: () => [
+    noPlay: true, acts: () => [
       ['Tick the bands this wire also covers', () => { for (let k = 2; k <= 8; k++) { const b = ALL_BANDS.find(b => Math.abs(b[1] / (k * S.f) - 1) < 0.065 && b[1] <= 30); if (b) bandSel.add(b[1]); } }],
       ['Use the best length', () => { const b = bestLength(cur()); if (b) S.antLen = b.len; }]],
     live: () => { const b = bestLength(cur()); return b ? `${b.n} bands ticked. Best single length: ${ft2(b.len)}, with the SWR at the antenna between ${fmtSwr(Math.min(...b.swrs))} and ${fmtSwr(Math.max(...b.swrs))}. ` +
@@ -2662,11 +2665,24 @@ let mode = 'all', step = 0, shownStep = '';
 function setMode(m, s = 0) {
   const steps = GUIDES[m], fwd = m !== mode || s > step;
   mode = m; step = steps ? clamp(s, 0, steps.length - 1) : 0; shownStep = '';
+  stopPlay();
   if (steps && fwd && steps[step].enter) { stop(); steps[step].enter(); }
   try { localStorage.setItem('tennaMode', m === 'guide' ? m : 'all'); } catch (e) {}
   render();
 }
 let guideActs = [];
+// Play: press the step's buttons one after another, so the page shows what each value changes.
+const PLAY_MS = 1800;
+let playTimer = 0, playIdx = -1;
+function playNext() {
+  if (!guideActs.length) return stopPlay();
+  playIdx = (playIdx + 1) % guideActs.length;
+  guideActs[playIdx][1](); shownStep = ''; render();
+}
+function stopPlay() {
+  if (!playTimer) return;
+  clearInterval(playTimer); playTimer = 0; playIdx = -1; shownStep = '';
+}
 function renderGuide(gL, gIn, lam) {
   const steps = GUIDES[mode], on = !!steps, st = on && steps[step];
   $('modeSw').setAttribute('aria-checked', mode === 'all');
@@ -2697,11 +2713,24 @@ function renderGuide(gL, gIn, lam) {
   guideActs = st.acts ? st.acts() : [];
   $('gActs').hidden = !guideActs.length;
   $('gActs').replaceChildren(...guideActs.map(([label], i) => chip(label, 'i', i)));
+  if (guideActs.length > 1 && !st.noPlay) {
+    const b = chip(playTimer ? '■ Stop' : '▶ Play', 'play', 1);
+    b.id = 'gPlay'; b.title = 'Press each of these buttons in turn, to compare what they do';
+    $('gActs').prepend(b);
+    if (playTimer) $('gActs').children[playIdx + 1].setAttribute('aria-pressed', 'true');      // lit only while playing
+  }
   $('gBack').style.visibility = step ? '' : 'hidden';
   $('gNext').textContent = step === steps.length - 1 ? 'Done: switch to expert' : 'Next →';
-  $('colCtl').scrollTop = 0;
+  if (!playTimer) $('colCtl').scrollTop = 0;
 }
-$('gActs').addEventListener('click', e => { const a = guideActs[e.target.dataset.i]; if (a) { a[1](); shownStep = ''; render(); } });
+$('gActs').addEventListener('click', e => {
+  if (e.target.dataset.play) {
+    if (playTimer) { stopPlay(); render(); } else { playTimer = setInterval(playNext, PLAY_MS); playNext(); }
+    return;
+  }
+  const a = guideActs[e.target.dataset.i];
+  if (a) { stopPlay(); a[1](); shownStep = ''; render(); }
+});
 $('modeAll').addEventListener('click', () => setMode('all'));
 $('modeGuide').addEventListener('click', () => setMode('guide'));
 $('modeDipole').addEventListener('click', e => { e.stopPropagation(); const m = $('lessonMenu'); m.hidden = !m.hidden; $('modeDipole').setAttribute('aria-expanded', !m.hidden); });

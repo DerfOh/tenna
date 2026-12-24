@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Lessons: a Play button presses a step's preset buttons in turn, so you can watch what each value changes.
 - Cleanup with no change to results: each antenna type's special cases now sit on its own table entry, the three longest drawing functions are split into named pieces, and dead code is gone.
 - Dragging the height slider with a sloping end-fed wire or an inverted V is two to four times faster.
 - Tests for the whole page (`test/browser/run.mjs`), run on every push together with the maths tests.

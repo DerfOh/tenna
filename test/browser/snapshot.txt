@@ -2842,13 +2842,13 @@ act Try a 4 ft whip -> A 4.00 ft whip on 14.2 MHz needs a coil of about 7.5 µH.
 act Try an 8 ft whip -> A 8.00 ft whip on 14.2 MHz needs a coil of about 3.68 µH. With that coil in place it is tuned: the reactance is close to zero.
 
 ## lesson coil step 3: See what the coil costs you
-live Coil: about 3.68 µH, chosen to tune 8.00 ft on 14.2 MHz. The coil adds 1.64 Ω of loss and the ground 10 Ω, against 5.66 Ω of useful (radiation) resistance. About 33% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the graph under "SWR at radio".
+live Coil: about 7.5 µH, chosen to tune 4.00 ft on 14.2 MHz. The coil adds 3.35 Ω of loss and the ground 10 Ω, against 1.34 Ω of useful (radiation) resistance. About 9.1% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the graph under "SWR at radio".
 
 ## lesson coil step 4: Check how narrow it is
-live Shown as if a transformer or matching section at the feed point matched the antenna's 17.3 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 13.99 MHz to 14.41 MHz, which is 421 kHz wide.
+live Shown as if a transformer or matching section at the feed point matched the antenna's 14.7 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.10 MHz to 14.31 MHz, which is 210 kHz wide.
 
 ## lesson coil step 5: Wind the coil
-live For 3.68 µH: about 8 turns on a 2 in form at 10 turns per inch (0.8 in long), or 11 turns on a 1.5 in form (1.1 in long).
+live For 7.5 µH: about 13 turns on a 2 in form at 10 turns per inch (1.3 in long), or 19 turns on a 1.5 in form (1.8 in long).
 
 ## lesson efhw step 1: Pick the lowest band you want
 live On 14.2 MHz the wire is about 33.6 ft long.
@@ -2870,7 +2870,7 @@ act Quarter wave up: 17.3 ft -> Strongest: 79° up. Gain: about 7.5 dBi (5.3 dBd
 act Half wave up: 34.6 ft -> Strongest: 30° up. Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space.
 
 ## lesson efhw step 4: Feed point high or low
-live Strongest: 30° up. Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space.
+live Strongest: straight up. Gain: about 8.7 dBi (6.6 dBd) over perfect ground, 2.1 dBi in free space.
 
 act Low feed 6 ft, far end 18 ft -> Strongest: straight up. Gain: about 7.0 dBi (4.8 dBd) over perfect ground, 2.1 dBi in free space.
 
@@ -2879,7 +2879,7 @@ act High feed 18 ft, far end 8 ft -> Strongest: straight up. Gain: about 7.4 dBi
 act Level at 18 ft -> Strongest: 73° up. Gain: about 7.3 dBi (5.2 dBd) over perfect ground, 2.1 dBi in free space.
 
 ## lesson efhw step 5: Check the other bands
-live 20 m (the band you are on). 10 m: 29° up. Each outline is scaled to its own strongest direction.
+live 20 m (the band you are on). 10 m: 38° up. Each outline is scaled to its own strongest direction.
 
 ## lesson efhw step 6: Connect the coax
 live With this coax the radio would show SWR 1.14 : 1 on 14.2 MHz, which is matched.
@@ -2901,36 +2901,36 @@ act LMR-400 -> Coax loss: 0.03 dB (1% lost). 99% of the radio's power reaches th
 act Make it 100 ft -> Coax loss: 0.46 dB (10% lost). 90% of the radio's power reaches the antenna.
 
 ## lesson coax step 3: A poor match makes it worse
-live SWR at the antenna: 1.31 : 1. Coax loss: 0.46 dB (10% lost). 90% of the radio's power reaches the antenna.
+live SWR at the antenna: 1.31 : 1. Coax loss: 1.60 dB (31% lost). 69% of the radio's power reaches the antenna.
 
-act Make the antenna 20% too long -> SWR at the antenna: 12.64 : 1. Coax loss: 0.46 dB (10% lost). 60% of the radio's power reaches the antenna.
+act Make the antenna 20% too long -> SWR at the antenna: 12.64 : 1. Coax loss: 1.60 dB (31% lost). 29% of the radio's power reaches the antenna.
 
-act Make it 50% too long -> SWR at the antenna: 44.95 : 1. Coax loss: 0.46 dB (10% lost). 29% of the radio's power reaches the antenna.
+act Make it 50% too long -> SWR at the antenna: 44.95 : 1. Coax loss: 1.60 dB (31% lost). 10% of the radio's power reaches the antenna.
 
-act Back to resonant -> SWR at the antenna: 1.31 : 1. Coax loss: 0.46 dB (10% lost). 90% of the radio's power reaches the antenna.
+act Back to resonant -> SWR at the antenna: 1.31 : 1. Coax loss: 1.60 dB (31% lost). 69% of the radio's power reaches the antenna.
 
 ## lesson coax step 4: Loss hides a bad antenna
-live SWR at the antenna: 12.64 : 1. SWR the radio shows: 7.61 : 1. 60% of the power reaches the antenna.
+live SWR at the antenna: 12.64 : 1. SWR the radio shows: 3.88 : 1. 29% of the power reaches the antenna.
 
-act Make the coax 300 ft -> SWR at the antenna: 12.64 : 1. SWR the radio shows: 4.28 : 1. 32% of the power reaches the antenna.
+act Make the coax 300 ft -> SWR at the antenna: 12.64 : 1. SWR the radio shows: 1.79 : 1. 10% of the power reaches the antenna.
 
-act Make it 50 ft -> SWR at the antenna: 12.64 : 1. SWR the radio shows: 9.49 : 1. 75% of the power reaches the antenna.
+act Make it 50 ft -> SWR at the antenna: 12.64 : 1. SWR the radio shows: 5.89 : 1. 46% of the power reaches the antenna.
 
 ## lesson coax step 5: Higher bands lose more
-live On 14.2 MHz: 0.46 dB per 100 ft. Coax loss: 0.23 dB (5% lost). 95% of the radio's power reaches the antenna.
+live On 14.2 MHz: 1.60 dB per 100 ft. Coax loss: 4.80 dB (67% lost). 33% of the radio's power reaches the antenna.
 
-act Try 40 m -> On 7.15 MHz: 0.33 dB per 100 ft. Coax loss: 0.17 dB (4% lost). 96% of the radio's power reaches the antenna.
+act Try 40 m -> On 7.15 MHz: 1.13 dB per 100 ft. Coax loss: 3.39 dB (54% lost). 45% of the radio's power reaches the antenna.
 
-act Try 10 m -> On 28.4 MHz: 0.66 dB per 100 ft. Coax loss: 0.33 dB (7% lost). 92% of the radio's power reaches the antenna.
+act Try 10 m -> On 28.4 MHz: 2.27 dB per 100 ft. Coax loss: 6.81 dB (79% lost). 21% of the radio's power reaches the antenna.
 
-act Try 2 m -> On 146 MHz: 1.51 dB per 100 ft. Coax loss: 0.76 dB (16% lost). 84% of the radio's power reaches the antenna.
+act Try 2 m -> On 146 MHz: 5.22 dB per 100 ft. Coax loss: 15.66 dB (97% lost). 3% of the radio's power reaches the antenna.
 
-act Try 70 cm -> On 446 MHz: 2.69 dB per 100 ft. Coax loss: 1.34 dB (27% lost). 73% of the radio's power reaches the antenna.
+act Try 70 cm -> On 446 MHz: 9.32 dB per 100 ft. Coax loss: 27.96 dB (100% lost). 0% of the radio's power reaches the antenna.
 
 ## lesson coax step 6: Measure your own coax
 live Press "Disconnect the antenna" to see what an analyzer would read with the far end open.
 
-act Disconnect the antenna (open end) -> With the far end open, the return loss at the radio end is 2.7 dB. Half of that, 1.35 dB, is the loss of this coax.
+act Disconnect the antenna (open end) -> With the far end open, the return loss at the radio end is 6.8 dB. Half of that, 3.40 dB, is the loss of this coax.
 
 act Reconnect the dipole -> Press "Disconnect the antenna" to see what an analyzer would read with the far end open.
 
@@ -2947,32 +2947,32 @@ act Half wave up: 34.6 ft -> Strongest: 30° up. Gain: about 8.4 dBi (6.2 dBd) o
 act One wave up: 69.3 ft -> Strongest: 14° up. Gain: about 8.2 dBi (6.1 dBd) over perfect ground, 2.1 dBi in free space.
 
 ## lesson gain step 3: Gain only helps where it points
-live Top view at 14° up (the strongest angle), strongest at right angles to the wire.
+live Top view at 89° up (the strongest angle), strongest much the same in every direction.
 
-act Look at 10° up -> Top view at 10° up, strongest at right angles to the wire, 79% of the peak power.
+act Look at 10° up -> Top view at 10° up, strongest at right angles to the wire, 4% of the peak power.
 
-act Look at 30° up -> Top view at 30° up, strongest at right angles to the wire, 0% of the peak power.
+act Look at 30° up -> Top view at 30° up, strongest at right angles to the wire, 29% of the peak power.
 
-act Follow the strongest angle -> Top view at 14° up (the strongest angle), strongest at right angles to the wire.
+act Follow the strongest angle -> Top view at 89° up (the strongest angle), strongest much the same in every direction.
 
 ## lesson gain step 4: Add elements for real gain
-live Strongest: 14° up. Gain: about 14.0 dBi (11.9 dBd) over perfect ground, 8.3 dBi in free space.
+live Strongest: 46° up. Gain: about 11.9 dBi (9.7 dBd) over perfect ground, 8.3 dBi in free space.
 
-act 2 elements -> Strongest: 14° up. Gain: about 13.3 dBi (11.2 dBd) over perfect ground, 7.5 dBi in free space.
+act 2 elements -> Strongest: 51° up. Gain: about 11.0 dBi (8.8 dBd) over perfect ground, 7.5 dBi in free space.
 
-act 3 elements -> Strongest: 14° up. Gain: about 14.0 dBi (11.9 dBd) over perfect ground, 8.3 dBi in free space.
+act 3 elements -> Strongest: 46° up. Gain: about 11.9 dBi (9.7 dBd) over perfect ground, 8.3 dBi in free space.
 
-act 5 elements -> Strongest: 14° up. Gain: about 15.3 dBi (13.1 dBd) over perfect ground, 9.5 dBi in free space.
+act 5 elements -> Strongest: 39° up. Gain: about 13.1 dBi (11.0 dBd) over perfect ground, 9.5 dBi in free space.
 
-act 8 elements -> Strongest: 14° up. Gain: about 16.6 dBi (14.4 dBd) over perfect ground, 10.9 dBi in free space.
+act 8 elements -> Strongest: 32° up. Gain: about 14.2 dBi (12.0 dBd) over perfect ground, 10.9 dBi in free space.
 
 ## lesson gain step 5: Do not give it back in the coax
-live Antenna gain 16.6 dBi, less 0.3 dB lost on the way there (coax loss plus any mismatch), leaves a net 16.3 dBi. 93% of the power reaches the antenna.
+live Antenna gain 11.0 dBi, less 5.4 dB lost on the way there (coax loss plus any mismatch), leaves a net 5.6 dBi. 29% of the power reaches the antenna.
 
-act RG-58 -> Antenna gain 16.6 dBi, less 1.0 dB lost on the way there (coax loss plus any mismatch), leaves a net 15.6 dBi. 80% of the power reaches the antenna.
+act RG-58 -> Antenna gain 11.0 dBi, less 5.4 dB lost on the way there (coax loss plus any mismatch), leaves a net 5.6 dBi. 29% of the power reaches the antenna.
 
-act LMR-400 -> Antenna gain 16.6 dBi, less 0.3 dB lost on the way there (coax loss plus any mismatch), leaves a net 16.3 dBi. 93% of the power reaches the antenna.
+act LMR-400 -> Antenna gain 11.0 dBi, less 1.7 dB lost on the way there (coax loss plus any mismatch), leaves a net 9.3 dBi. 68% of the power reaches the antenna.
 
-act Make the coax 100 ft -> Antenna gain 16.6 dBi, less 0.6 dB lost on the way there (coax loss plus any mismatch), leaves a net 16.0 dBi. 87% of the power reaches the antenna.
+act Make the coax 100 ft -> Antenna gain 11.0 dBi, less 0.6 dB lost on the way there (coax loss plus any mismatch), leaves a net 10.4 dBi. 87% of the power reaches the antenna.
 
-act Make it 25 ft -> Antenna gain 16.6 dBi, less 0.1 dB lost on the way there (coax loss plus any mismatch), leaves a net 16.5 dBi. 97% of the power reaches the antenna.
+act Make it 25 ft -> Antenna gain 11.0 dBi, less 0.1 dB lost on the way there (coax loss plus any mismatch), leaves a net 10.9 dBi. 97% of the power reaches the antenna.
