@@ -285,6 +285,8 @@
     #chart { max-height: calc(100vh - 130px); }
   }
   @media (max-width: 699px) {
+    header { gap: 6px 8px; padding: 8px 10px; }
+    header h1 { margin-right: 0; }
     main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "chart" "ctl" "res"; padding: 0 8px 12px; }
     #colChart { position: sticky; top: 0; z-index: 5; }
     #colChart .panel { padding: 6px; border-radius: 0 0 10px 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, .18); }
@@ -1407,7 +1409,7 @@ function wirePump() {
   if (!wireQ.size || performance.now() - wirePaint > 160) { wirePaint = performance.now(); render(); }
 }
 // Solve everything the page is waiting for, at once (used by the tests, and before making a share link).
-function wireFlush() { wireSync = true; wireQ.clear(); render(); wireSync = false; }
+function wireFlush() { wireSync = true; wireQ.clear(); let v; do { v = wireVer; render(); } while (v !== wireVer); wireSync = false; }      // again until a redraw asks for nothing new
 // Gain in every direction on frequency f, as a table: every 4 degrees round the compass, every degree of elevation.
 // Returns the lookup (az, e) => field strength, whose square is the gain as a power ratio.
 function cwPattern(f) {
@@ -1879,7 +1881,7 @@ function renderFixes(gL, gIn, zIn, lam, alpha) {
     `It is a plain ${fx(S.R, 1)} Ω, close enough to the ${ohms(S.z0)} Ω ${line}.` + (odd ? ' A 50 Ω radio still needs the right line length, a balun or a tuner at its end: see below.' : ''));
   else if (antOk) add('compromise', 'Resonant: ' + swrTag(gL), 'The antenna is resonant, but not matched to the coax',
     `${p && p.m ? 'It is the right length, a' : 'It is a'} plain ${fx(S.R, 1)} Ω with no reactance, but that is not ${ohms(S.z0)} Ω. ${atAntenna}`);
-  else if (p && p.fixed) add('info', 'Adjust the shape', 'Change the wire, not the coax',
+  else if (p && p.fixed) add('info', 'Reshape', 'Change the wire, not the coax',
     'This antenna is solved from the shape you drew. Under "2. Antenna", lengthen or shorten the wire each side of the feed and watch the SWR graph: the dip moves down in frequency as a side gets longer. If the dip is in the right place but not deep enough, try another transformer ratio.');
   else if (p && p.m) {
     const res = p.res && resLen(p);

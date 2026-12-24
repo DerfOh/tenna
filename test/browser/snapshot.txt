@@ -2080,7 +2080,7 @@ tuner not on this band | On this band the match has to be made at the antenna: i
 
 ## Custom bent wire (draw the shape) @ 1.9 MHz
 Z 34.8741 5.81270 ok=true len=76.5260
-swr 1.47 : 1 | fix Adjust the shape | pat straight up
+swr 1.47 : 1 | fix Reshape | pat straight up
 gain Gain: about 6.4 dBi (4.3 dBd) over average soil ground. About 64% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal close to straight up, much the same in every direction. That is mostly straight up: good for contacts within a few hundred miles, poor for long distance. Level wire less than about a quarter of a wavelength up does this. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 160 m (the band you are on)20 m: 17° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
@@ -2093,7 +2093,7 @@ tuner not needed | The SWR is already low enough for any radio. Almost nothing i
 
 ## Custom bent wire (draw the shape) @ 7.15 MHz
 Z 84.0672 8.29686 ok=true len=20.3360
-swr 1.71 : 1 | fix Adjust the shape | pat 62° up
+swr 1.71 : 1 | fix Reshape | pat 62° up
 gain Gain: about 5.9 dBi (3.7 dBd) over average soil ground. About 76% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal at 62° above the horizon, in the direction shown in the top view. That is mostly straight up: good for contacts within a few hundred miles, poor for long distance. Level wire less than about a quarter of a wavelength up does this. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 40 m (the band you are on)20 m: 28° up2 m: 3° upEach outline is scaled to its own strongest direction.
@@ -2106,7 +2106,7 @@ tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes acro
 
 ## Custom bent wire (draw the shape) @ 14.2 MHz
 Z 86.1953 5.65422 ok=true len=10.2400
-swr 1.74 : 1 | fix Adjust the shape | pat 52° up
+swr 1.74 : 1 | fix Reshape | pat 52° up
 gain Gain: about 5.7 dBi (3.5 dBd) over average soil ground. About 75% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal at 52° above the horizon, in the direction shown in the top view. That is a general-purpose angle: fine for medium distances. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 20 m (the band you are on)2 m: 5° upEach outline is scaled to its own strongest direction.
@@ -2119,7 +2119,7 @@ tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes acro
 
 ## Custom bent wire (draw the shape) @ 28.4 MHz
 Z 63.8427 -2.67007 ok=true len=5.12000
-swr 1.28 : 1 | fix Adjust the shape | pat 25° up
+swr 1.28 : 1 | fix Reshape | pat 25° up
 gain Gain: about 7.7 dBi (5.5 dBd) over average soil ground. About 71% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal at 25° above the horizon, in the direction shown in the top view. That is a general-purpose angle: fine for medium distances. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 10 m (the band you are on)20 m: 52° up2 m: 5° upEach outline is scaled to its own strongest direction.
@@ -2132,7 +2132,7 @@ tuner not needed | The SWR is already low enough for any radio. Almost nothing i
 
 ## Custom bent wire (draw the shape) @ 50.1 MHz
 Z 70.3031 -3.97419 ok=true len=2.90200
-swr 1.42 : 1 | fix Adjust the shape | pat 14° up
+swr 1.42 : 1 | fix Reshape | pat 14° up
 gain Gain: about 7.6 dBi (5.4 dBd) over average soil ground. About 74% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 6 m (the band you are on)20 m: 52° up2 m: 5° upEach outline is scaled to its own strongest direction.
@@ -2145,7 +2145,7 @@ tuner not needed | The SWR is already low enough for any radio. Almost nothing i
 
 ## Custom bent wire (draw the shape) @ 146 MHz
 Z 72.2758 4.23241 ok=true len=0.996000
-swr 1.45 : 1 | fix Adjust the shape | pat 14° up
+swr 1.45 : 1 | fix Reshape | pat 14° up
 gain Gain: about 7.6 dBi (5.4 dBd) over average soil ground. About 74% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 2 m (the band you are on) Not drawn: 20 m (this antenna is not modelled at this length there).
@@ -2158,7 +2158,7 @@ tuner not needed | The SWR is already low enough for any radio. Almost nothing i
 
 ## Custom bent wire (draw the shape) @ 446 MHz
 Z 75.5743 12.0012 ok=true len=0.326000
-swr 1.58 : 1 | fix Adjust the shape | pat 14° up
+swr 1.58 : 1 | fix Reshape | pat 14° up
 gain Gain: about 7.6 dBi (5.4 dBd) over average soil ground. About 74% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 70 cm (the band you are on)2 m: 45° upEach outline is scaled to its own strongest direction. Not drawn: 20 m (this antenna is not modelled at this length there).
@@ -2171,7 +2171,7 @@ tuner not on this band | On this band the match has to be made at the antenna: i
 
 ## Custom bent wire (draw the shape) @ 1296 MHz
 Z 78.9985 14.3137 ok=true len=0.112000
-swr 1.66 : 1 | fix Adjust the shape | pat 14° up
+swr 1.66 : 1 | fix Reshape | pat 14° up
 gain Gain: about 7.6 dBi (5.5 dBd) over average soil ground. About 75% of the power is radiated into the sky; the rest is lost in the ground and the wire.
 say This wire sends its strongest signal at 14° above the horizon, in the direction shown in the top view. Worked out from the currents solved along the wire as you drew it, over average soil ground. The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.
 bands 23 cm (the band you are on)2 m: straight upEach outline is scaled to its own strongest direction. Not drawn: 20 m (this antenna is not modelled at this length there).
