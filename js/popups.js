@@ -82,7 +82,7 @@ for (const [i, text] of [
   [3, EQ_SWR + '\nWorked out for each band with the same antenna and the same coax.'],
   [
     4,
-    "none: SWR 1.5 or less. built-in: up to 3 : 1, which a radio's own tuner handles. external: up to 10 : 1. too far: beyond that, or outside 1.8 to 54 MHz.",
+    "none: SWR 1.5 or less. built-in: up to 3 : 1, which a radio's own tuner handles. external: up to 10 : 1. too far: beyond that, or outside 1.8 to 54 MHz. coax loss: the SWR looks fine only because the coax soaks up most of the power; under 35% reaches the antenna.",
   ],
   [
     5,

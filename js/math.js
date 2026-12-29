@@ -232,8 +232,11 @@ function antennaZ(m, fMHz, len, a) {
     const x = rr / 450,
       y = Math.PI * n,
       dn = Math.cosh(2 * x) - Math.cos(2 * y);
-    const k = m.ratio || 1; // ideal transformer at the feedpoint, e.g. 49 for a 49:1 unun
-    return { R: (450 * Math.sinh(2 * x)) / dn / k, X: (-450 * Math.sin(2 * y)) / dn / k };
+    const k = m.ratio || 1; // transformer at the feedpoint, e.g. 49 for a 49:1 unun
+    // m.lk: stray (leakage) inductance of the transformer's windings in uH, as the coax sees it. The small capacitor
+    // in the box holds it off up to about 30 MHz; from 45 MHz it is all there, and the transformer stops matching.
+    const xl = m.lk ? 2 * Math.PI * fMHz * m.lk * Math.min(1, (fMHz / 45) ** 4) : 0;
+    return { R: (450 * Math.sinh(2 * x)) / dn / k, X: (-450 * Math.sin(2 * y)) / dn / k + xl };
   }
   if (m.t === 'loaded') {
     // short whip plus a coil that tunes it at height m.h0 wavelengths, with coil loss

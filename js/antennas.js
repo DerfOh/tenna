@@ -174,7 +174,7 @@ const LOADS = {
     {
       id: 'efhw',
       n: 'End-fed half-wave with its 49 : 1 transformer',
-      m: { t: 'endfed', ratio: 49, comp: 1 },
+      m: { t: 'endfed', ratio: 49, comp: 1, lk: 0.2 },
       d: 0.485,
       res: 1,
       r: [0.35, 8],
@@ -182,7 +182,7 @@ const LOADS = {
       multi: true,
       pat: { ef: true, feed: 0 },
       means: 'endfed',
-      note: 'A commercial multiband end-fed as the coax sees it, after the transformer box. Enter the full wire length (about 130 ft for an 80 to 6 m model). Commercial units add a small coil or capacitor so the harmonics line up, which is assumed here. Rough model.',
+      note: 'A commercial multiband end-fed as the coax sees it, after the transformer box. Enter the full wire length (about 130 ft for an 80 to 10 m model). Commercial units add a small coil or capacitor so the harmonics line up, which is assumed here. The transformer is made for 1.8 to 30 MHz: it fades on 6 m and does not work on VHF or UHF. Rough model.',
     },
     {
       id: 'efbare',

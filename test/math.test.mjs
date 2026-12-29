@@ -245,6 +245,19 @@ test('dipole on its 3rd harmonic: finite, resonant near 1.45 wavelengths', () =>
   const r = M.dipoleZ(21.2, 1.45 * l0, 0.001).R;
   assert.ok(r > 80 && r < 140, 'R = ' + r);
 });
+test('antenna models: the 49:1 transformer stops matching above HF', () => {
+  const m = { t: 'endfed', ratio: 49, comp: 1, lk: 0.2 },
+    ideal = { t: 'endfed', ratio: 49, comp: 1 },
+    wire = 0.485 * (299.792458 / 3.75),
+    s = f => {
+      const z = M.antennaZ(m, f, wire, 0.001),
+        g = Math.sqrt(((z.R - 50) ** 2 + z.X ** 2) / ((z.R + 50) ** 2 + z.X ** 2));
+      return (1 + g) / (1 - g);
+    };
+  for (const f of [3.75, 7.5, 15]) near(M.antennaZ(m, f, wire, 0.001).X, M.antennaZ(ideal, f, wire, 0.001).X, 1.5); // HF barely moves
+  assert.ok(s(3.75) < 1.6 && s(7.5) < 2.5, 'HF still matched: ' + s(3.75) + ', ' + s(7.5));
+  for (const f of [146, 223.5, 433]) assert.ok(s(f) > 10, f + ' MHz SWR ' + s(f));
+});
 test('antenna models: EFHW with 49:1 is near 50 ohms on the fundamental and on harmonics', () => {
   const m = { t: 'endfed', ratio: 49, comp: 1 },
     wire = (0.485 * 299.792458) / 3.6; // cut for 3.6 MHz, compensated unit

@@ -323,15 +323,17 @@ function renderBands() {
       td(tr, fmtSwr(r.s).replace(' : 1', ''));
       const b = document.createElement('span'),
         v =
-          r.s <= 1.5
-            ? ['matched', 'none']
-            : !tunerBand(f)
-              ? [r.s <= 3 ? 'compromise' : 'poor', 'no tuner']
-              : r.s <= 3
-                ? ['matched', 'built-in']
-                : r.s <= 10
-                  ? ['compromise', 'external']
-                  : ['poor', 'too far'];
+          r.s <= 3 && r.reach < 35
+            ? ['poor', 'coax loss'] // a low SWR at the radio only because the coax soaks up the power both ways
+            : r.s <= 1.5
+              ? ['matched', 'none']
+              : !tunerBand(f)
+                ? [r.s <= 3 ? 'compromise' : 'poor', 'no tuner']
+                : r.s <= 3
+                  ? ['matched', 'built-in']
+                  : r.s <= 10
+                    ? ['compromise', 'external']
+                    : ['poor', 'too far'];
       b.className = 'badge ' + v[0];
       b.textContent = v[1];
       td(tr, '').append(b);

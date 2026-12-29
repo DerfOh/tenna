@@ -727,108 +727,108 @@ nums 72.0 + j40.5 Ω | R + 4.98 nH coil | 2.12 : 1 | 2.12 : 1 | 0.359 ∠ 43° |
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 1.9 MHz
-Z 57.1074 4.23643e-14 ok=true len=76.5260
+Z 57.1074 1.81258e-13 ok=true len=76.5260
 swr 1.14 : 1 | fix Done | pat straight up
 gain Gain: about 9.0 dBi (6.9 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
 say At 1 ft up (0.00 wavelengths on this band), the strongest signal leaves almost straight up. That is because it is only 0.00 wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points, which is good for contacts within a few hundred miles and poor for long distance. For a lower angle it needs to be about 259 ft up (half a wavelength) or more.
 bands 160 m (the band you are on)20 m: 31° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
-ant 0.485 wavelengths. Nearest resonant length: 251.07 ft (0.48 wavelengths). You are right on it. Best single length for the 3 selected bands: 235.25 ft, where the SWR at the antenna runs from 1.55 : 1 to 3.03 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.485 wavelengths. Nearest resonant length: 251.07 ft (0.49 wavelengths). You are right on it. Best single length for the 3 selected bands: 235.30 ft, where the SWR at the antenna runs from 1.55 : 1 to 33.13 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
 sweep Lowest SWR at the radio is 1.14 : 1 at 1.900 MHz. Under 2 : 1 from 1.828 MHz to 1.976 MHz, which is 148 kHz wide.
 nums 56.8 − j1.9 Ω | R + 44.3 nF capacitor | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ −14° | 23.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 7.15 MHz
-Z 57.1074 4.23643e-14 ok=true len=20.3356
+Z 57.1073 -1.00233e-13 ok=true len=20.3357
 swr 1.14 : 1 | fix Done | pat straight up
 gain Gain: about 9.0 dBi (6.9 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
 say At 1 ft up (0.01 wavelengths on this band), the strongest signal leaves almost straight up. That is because it is only 0.01 wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points, which is good for contacts within a few hundred miles and poor for long distance. For a lower angle it needs to be about 69 ft up (half a wavelength) or more.
 bands 40 m (the band you are on)20 m: 60° up2 m: 18° upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
-ant 0.485 wavelengths. Nearest resonant length: 66.72 ft (0.48 wavelengths). You are right on it. Best single length for the 3 selected bands: 68.57 ft, where the SWR at the antenna runs from 1.65 : 1 to 1.93 : 1. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.485 wavelengths. Nearest resonant length: 66.72 ft (0.49 wavelengths). You are right on it. Best single length for the 3 selected bands: 67.11 ft, where the SWR at the antenna runs from 1.13 : 1 to 225.41 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
 sweep Lowest SWR at the radio is 1.14 : 1 at 7.15 MHz. Under 2 : 1 from 6.88 MHz to 7.43 MHz, which is 556 kHz wide.
 nums 53.7 − j5.8 Ω | R + 3.83 nF capacitor | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ −54° | 23.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 14.2 MHz
-Z 57.1074 -2.64884e-13 ok=true len=10.2394
+Z 57.1031 -2.27318e-13 ok=true len=10.2411
 swr 1.14 : 1 | fix Done | pat straight up
 gain Gain: about 9.0 dBi (6.9 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
 say At 1 ft up (0.01 wavelengths on this band), the strongest signal leaves almost straight up. That is because it is only 0.01 wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points, which is good for contacts within a few hundred miles and poor for long distance. For a lower angle it needs to be about 35 ft up (half a wavelength) or more.
 bands 20 m (the band you are on)2 m: 26° upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
-ant 0.485 wavelengths. Nearest resonant length: 33.59 ft (0.49 wavelengths). You are right on it. Best single length for the 2 selected bands: 32.69 ft, where the SWR at the antenna runs from 1.65 : 1 to 1.67 : 1. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.485 wavelengths. Nearest resonant length: 33.60 ft (0.49 wavelengths). You are right on it. Best single length for the 2 selected bands: 33.59 ft, where the SWR at the antenna runs from 1.14 : 1 to 152.88 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
-sweep Lowest SWR at the radio is 1.14 : 1 at 14.20 MHz. Under 2 : 1 from 13.66 MHz to 14.76 MHz, which is 1.10 MHz wide.
+sweep Lowest SWR at the radio is 1.14 : 1 at 14.20 MHz. Under 2 : 1 from 13.66 MHz to 14.77 MHz, which is 1.11 MHz wide.
 nums 47.6 − j6.0 Ω | R + 1.86 nF capacitor | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ −108° | 23.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 28.4 MHz
-Z 57.1074 -2.64884e-13 ok=true len=5.11970
-swr 1.14 : 1 | fix Done | pat straight up
+Z 56.4024 2.04281e-14 ok=true len=5.14677
+swr 1.13 : 1 | fix Done | pat straight up
 gain Gain: about 9.0 dBi (6.9 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
 say At 1 ft up (0.03 wavelengths on this band), the strongest signal leaves almost straight up. That is because it is only 0.03 wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points, which is good for contacts within a few hundred miles and poor for long distance. For a lower angle it needs to be about 17 ft up (half a wavelength) or more.
 bands 10 m (the band you are on)20 m: straight up2 m: 37° upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
-ant 0.485 wavelengths. Nearest resonant length: 16.80 ft (0.49 wavelengths). You are right on it. Best single length for the 3 selected bands: 32.72 ft, where the SWR at the antenna runs from 1.63 : 1 to 2.21 : 1. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.488 wavelengths. Nearest resonant length: 16.89 ft (0.49 wavelengths). You are right on it. Best single length for the 3 selected bands: 33.68 ft, where the SWR at the antenna runs from 1.14 : 1 to 171.62 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
-sweep Lowest SWR at the radio is 1.14 : 1 at 28.40 MHz. Under 2 : 1 from 27.32 MHz to 29.53 MHz, which is 2.21 MHz wide.
-nums 44.8 + j3.5 Ω | R + 19.7 nH coil | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ 144° | 23.6 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.12 : 1 at 28.44 MHz. Under 2 : 1 from 27.33 MHz to 29.60 MHz, which is 2.27 MHz wide.
+nums 45.2 + j3.2 Ω | R + 18 nH coil | 1.13 : 1 | 1.13 : 1 | 0.060 ∠ 144° | 24.4 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 50.1 MHz
-Z 57.1074 -2.64884e-13 ok=true len=2.90218
-swr 1.14 : 1 | fix Done | pat straight up
+Z 57.1074 62.9575 ok=true len=2.90218
+swr 3.08 : 1 | fix Cannot trim | pat straight up
 gain Gain: about 9.0 dBi (6.8 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
 say At 1 ft up (0.05 wavelengths on this band), the strongest signal leaves almost straight up. That is because it is only 0.05 wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points. For a lower angle it needs to be about 10 ft up (half a wavelength) or more.
 bands 6 m (the band you are on)20 m: straight up2 m: 47° upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
-ant 0.485 wavelengths. Nearest resonant length: 9.52 ft (0.49 wavelengths). You are right on it. Best single length for the 3 selected bands: 9.78 ft, where the SWR at the antenna runs from 1.28 : 1 to 73.96 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.485 wavelengths. This type is not resonant anywhere near this length. Best single length for the 3 selected bands: 33.59 ft, where the SWR at the antenna runs from 1.14 : 1 to 152.88 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
-sweep Lowest SWR at the radio is 1.14 : 1 at 50.10 MHz. Under 2 : 1 from 48.20 MHz to 52.09 MHz, which is 3.90 MHz wide.
-nums 56.5 − j2.7 Ω | R + 1.17 nF capacitor | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ −21° | 23.6 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+sweep Lowest SWR at the radio is 2.39 : 1 at 51.43 MHz. It never gets under 2 : 1 in this window.
+nums 93.5 + j68.4 Ω | R + 217 nH coil | 3.08 : 1 | 3.08 : 1 | 0.510 ∠ 32° | 5.8 dB | 0.00 dB (0% lost) | 100%
+tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 146 MHz
-Z 57.1074 4.23643e-14 ok=true len=0.995886
-swr 1.14 : 1 | fix Done | pat straight up
+Z 57.1074 183.469 ok=true len=0.995886
+swr 13.73 : 1 | fix Cannot trim | pat straight up
 gain Gain: about 8.6 dBi (6.4 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less.
 say At 1 ft up (0.15 wavelengths on this band), the strongest signal leaves almost straight up. That is because it is only 0.15 wavelengths above the ground: a level antenna this low sends its signal upward whichever way it points. For a lower angle it needs to be about 3 ft up (half a wavelength) or more.
 bands 2 m (the band you are on)20 m: straight upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
-ant 0.485 wavelengths. Nearest resonant length: 3.27 ft (0.48 wavelengths). You are right on it. Best single length for the 2 selected bands: 32.69 ft, where the SWR at the antenna runs from 1.65 : 1 to 1.67 : 1. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.485 wavelengths. This type is not resonant anywhere near this length. Best single length for the 2 selected bands: 33.59 ft, where the SWR at the antenna runs from 1.14 : 1 to 152.88 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
-sweep Lowest SWR at the radio is 1.14 : 1 at 146.00 MHz. Under 2 : 1 from 140.45 MHz to 151.80 MHz, which is 11.35 MHz wide.
-nums 55.9 − j3.8 Ω | R + 289 pF capacitor | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ −30° | 23.6 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+sweep Lowest SWR at the radio is 13.07 : 1 at 147.68 MHz. It never gets under 2 : 1 in this window.
+nums 635.9 − j179.2 Ω | R + 6.08 pF capacitor | 13.73 : 1 | 13.73 : 1 | 0.864 ∠ −2° | 1.3 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 446 MHz
-Z 57.1074 3.49613e-13 ok=true len=0.326007
-swr 1.14 : 1 | fix Done | pat 34° up
+Z 57.1074 560.460 ok=true len=0.326007
+swr 112.02 : 1 | fix Cannot trim | pat 34° up
 gain Gain: about 7.7 dBi (5.5 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less.
 say At 1 ft up (0.45 wavelengths on this band), the strongest signal leaves at 34° above the horizon, at right angles to the wire.
 bands 70 cm (the band you are on)20 m: straight up2 m: straight upEach outline is scaled to its own strongest direction.
 caps strongest at 34° above the horizon. Camera: the angle the top view shows, 34°. | at 34° up (the strongest angle), strongest at right angles to the wire
-ant 0.485 wavelengths. Nearest resonant length: 12.83 in (32.6 cm) (0.48 wavelengths). You are right on it. Best single length for the 3 selected bands: 33.15 ft, where the SWR at the antenna runs from 1.32 : 1 to 5.11 : 1, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.485 wavelengths. This type is not resonant anywhere near this length. Best single length for the 3 selected bands: 33.59 ft, where the SWR at the antenna runs from 1.14 : 1 to ∞, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
-sweep Lowest SWR at the radio is 1.14 : 1 at 446.00 MHz. Under 2 : 1 from 429.05 MHz to 463.73 MHz, which is 34.68 MHz wide.
-nums 44.4 − j2.8 Ω | R + 129 pF capacitor | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ −152° | 23.6 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+sweep Lowest SWR at the radio is 111.86 : 1 at 446.89 MHz. It never gets under 2 : 1 in this window.
+nums 0.5 − j17.2 Ω | R + 20.7 pF capacitor | 112.02 : 1 | 112.02 : 1 | 0.982 ∠ −142° | 0.2 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave with its 49 : 1 transformer @ 1296 MHz
-Z 57.1074 1.95989e-13 ok=true len=0.112191
-swr 1.14 : 1 | fix Done | pat 11° up
+Z 57.1074 1628.60 ok=true len=0.112191
+swr 930.91 : 1 | fix Cannot trim | pat 11° up
 gain Gain: about 7.9 dBi (5.8 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a little less.
 say At 1 ft up (1.30 wavelengths on this band), the strongest signal leaves at 11° above the horizon, at right angles to the wire.
 bands 23 cm (the band you are on)20 m: straight up2 m: straight upEach outline is scaled to its own strongest direction.
 caps strongest at 11° above the horizon. Camera: the angle the top view shows, 11°. | at 11° up (the strongest angle), strongest at right angles to the wire
-ant 0.485 wavelengths. Nearest resonant length: 4.42 in (11.2 cm) (0.48 wavelengths). You are right on it. Best single length for the 3 selected bands: 32.76 ft, where the SWR at the antenna runs from 1.60 : 1 to 2.35 : 1. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
+ant 0.485 wavelengths. This type is not resonant anywhere near this length. Best single length for the 3 selected bands: 33.59 ft, where the SWR at the antenna runs from 1.14 : 1 to ∞, so no one length suits them all. | The radiating wire, from the transformer or feed point to the far end. The coax and any counterpoise wire are not counted.
 q 
-sweep Lowest SWR at the radio is 1.14 : 1 at 1296.00 MHz. Under 2 : 1 from 1246.74 MHz to 1347.51 MHz, which is 100.77 MHz wide.
-nums 45.2 − j4.1 Ω | R + 29.8 pF capacitor | 1.14 : 1 | 1.14 : 1 | 0.066 ∠ −137° | 23.6 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+sweep Lowest SWR at the radio is 929.24 : 1 at 1293.41 MHz. It never gets under 2 : 1 in this window.
+nums 0.1 − j21.5 Ω | R + 5.7 pF capacitor | 930.91 : 1 | 930.91 : 1 | 0.998 ∠ −133° | 0.0 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## End-fed half-wave, bare wire (no transformer) @ 1.9 MHz
 Z 2798.26 2.07585e-12 ok=true len=76.5260
@@ -3166,11 +3166,11 @@ live For 10.8 µH: about 17 turns on a 2 in form at 10 turns per inch (1.7 in lo
 live On 14.2 MHz the wire is about 33.6 ft long.
 
 ## lesson efhw step 2: Cut one length for all your bands
-live Only one band is ticked. The wire is 33.59 ft.
+live Only one band is ticked. The wire is 33.60 ft.
 
-act Tick the bands this wire also covers -> 2 bands ticked. Best single length: 33.59 ft, with the SWR at the antenna between 1.12 : 1 and 1.14 : 1. The wire is now 33.59 ft.
+act Tick the bands this wire also covers -> 2 bands ticked. Best single length: 33.68 ft, with the SWR at the antenna between 1.14 : 1 and 1.15 : 1. The wire is now 33.60 ft.
 
-act Use the best length -> 2 bands ticked. Best single length: 33.59 ft, with the SWR at the antenna between 1.12 : 1 and 1.14 : 1. The wire is now 33.59 ft.
+act Use the best length -> 2 bands ticked. Best single length: 33.68 ft, with the SWR at the antenna between 1.14 : 1 and 1.15 : 1. The wire is now 33.68 ft.
 
 ## lesson efhw step 3: Height decides where the signal goes
 live Strongest: straight up. Gain: about 9.0 dBi (6.9 dBd) over perfect ground, 2.1 dBi in free space.
@@ -3184,9 +3184,9 @@ act Half wave up: 34.6 ft -> Strongest: 30° up. Gain: about 8.4 dBi (6.3 dBd) o
 ## lesson efhw step 4: Feed point high or low
 live Strongest: straight up. Gain: about 8.7 dBi (6.6 dBd) over perfect ground, 2.1 dBi in free space.
 
-act Low feed 6 ft, far end 18 ft -> Strongest: straight up. Gain: about 7.0 dBi (4.8 dBd) over perfect ground, 2.1 dBi in free space.
+act Low feed 6 ft, far end 18 ft -> Strongest: straight up. Gain: about 7.0 dBi (4.9 dBd) over perfect ground, 2.1 dBi in free space.
 
-act High feed 18 ft, far end 8 ft -> Strongest: straight up. Gain: about 7.4 dBi (5.2 dBd) over perfect ground, 2.1 dBi in free space.
+act High feed 18 ft, far end 8 ft -> Strongest: straight up. Gain: about 7.4 dBi (5.3 dBd) over perfect ground, 2.2 dBi in free space.
 
 act Level at 18 ft -> Strongest: 73° up. Gain: about 7.3 dBi (5.2 dBd) over perfect ground, 2.1 dBi in free space.
 
@@ -3194,7 +3194,7 @@ act Level at 18 ft -> Strongest: 73° up. Gain: about 7.3 dBi (5.2 dBd) over per
 live 20 m (the band you are on). 10 m: 38° up. Each outline is scaled to its own strongest direction.
 
 ## lesson efhw step 6: Connect the coax
-live With this coax the radio would show SWR 1.14 : 1 on 14.2 MHz, which is matched.
+live With this coax the radio would show SWR 1.15 : 1 on 14.2 MHz, which is matched.
 
 ## lesson coax step 1: Start with a good antenna
 live On 14.2 MHz, RG-58 loses about 1.60 dB in every 100 ft when the antenna is matched.
