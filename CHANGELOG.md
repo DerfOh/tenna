@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- "Along the coax" picture: the line is now the real voltage, so it drops toward the antenna by the coax loss. A dashed line shows the level a matched antenna would give, the highest and lowest spots are marked, a line under it says how many of 100 W reach the antenna, and a short note says how to read it.
 - The header has a link to the code on GitHub and a "Report an issue" link. The issue opens with a short form and the share link for the setup on screen already filled in.
 - End-fed half-wave with its 49 : 1 transformer: the transformer now stops matching above HF. It is unchanged up to 10 m, fades on 6 m and does not work on VHF or UHF, where it used to look matched.
 - Band table: a new "coax loss" verdict. A low SWR at the radio no longer counts as matched when under 35% of the power reaches the antenna, as on a long run of thin coax at VHF or UHF.

@@ -853,17 +853,52 @@ function renderStrip(gL, lam, alpha) {
   const span = Math.max(lam, S.len),
     waves = span / lam;
   const N = Math.round(clamp(waves * 24, 260, 5000)),
-    pt = d => {
+    // Voltage at d metres back from the antenna, with the wave leaving the radio as 1. The forward wave is biggest at
+    // the radio and fades toward the antenna (the coax loss); the reflection adds the humps. 1 = twice the forward wave.
+    fwd = d => Math.min(1.1, Math.exp(alpha * (d - S.len))) / 2,
+    volt = d => {
       const g = gammaAt(gL, d, lam, alpha);
-      return sx(d, span).toFixed(1) + ' ' + (Y_BASE - (Math.hypot(1 + g.re, g.im) / 2) * H).toFixed(1);
-    };
+      return fwd(d) * Math.hypot(1 + g.re, g.im);
+    },
+    at = (d, v) => sx(d, span).toFixed(1) + ' ' + (Y_BASE - v * H).toFixed(1);
   let all = '',
-    live = '';
-  for (let i = 0; i <= N; i++) all += (i ? 'L' : 'M') + pt((span * i) / N);
+    live = '',
+    flat = '';
+  for (let i = 0; i <= N; i++) all += (i ? 'L' : 'M') + at((span * i) / N, volt((span * i) / N));
   const m = Math.max(1, Math.round((N * S.len) / span));
-  for (let i = 0; i <= m; i++) live += (i ? 'L' : 'M') + pt((S.len * i) / m);
+  let hi = [0, -1],
+    lo = [0, 9];
+  for (let i = 0; i <= m; i++) {
+    const d = (S.len * i) / m,
+      v = volt(d);
+    live += (i ? 'L' : 'M') + at(d, v);
+    flat += (i ? 'L' : 'M') + at(d, fwd(d));
+    if (v > hi[1]) hi = [d, v];
+    if (v < lo[1]) lo = [d, v];
+  }
   $('env').setAttribute('d', all);
   $('envLive').setAttribute('d', live);
+  $('envFwd').setAttribute('d', flat);
+  // the highest and lowest spots on the coax in use, named, when there is a hump worth pointing at
+  const dot = ([d, v], name, up) => {
+    const x = sx(d, span),
+      y = Y_BASE - v * H;
+    return [
+      el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.5, fill: 'var(--in)' }),
+      el('text', { x: clamp(x, 70, 530).toFixed(1), y: (up ? Math.max(30, y - 7) : y + 17).toFixed(1), 'text-anchor': 'middle' }, name),
+    ];
+  };
+  $('envMarks').replaceChildren(
+    ...(hi[1] / Math.max(lo[1], 1e-9) > 1.15 && S.len > 0 ? [...dot(hi, 'highest', true), ...dot(lo, 'lowest', false)] : []),
+  );
+  // where 100 W from the radio ends up (with the radio end matched, as in the band table)
+  const a = Math.exp(2 * alpha * S.len),
+    g2 = Math.min(mag(gL), 0.9999) ** 2,
+    reach = (100 * a * (1 - g2)) / (a * a - g2);
+  $('stripPower').textContent =
+    alpha > 0
+      ? `100 W in: ${reach.toFixed(0)} W reaches the antenna, ${(100 - reach).toFixed(0)} W heats the coax`
+      : 'This cable is set to no loss: all 100 W reaches the antenna';
   const xr = sx(S.len, span);
   $('lineRest').setAttribute('x1', X_FAR);
   $('lineRest').setAttribute('x2', xr);

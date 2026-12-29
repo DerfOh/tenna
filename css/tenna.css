@@ -541,6 +541,19 @@ button.primary {
   stroke: var(--swr);
   stroke-width: 1.5;
 }
+#envFwd {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+#envMarks text {
+  font-size: 14px;
+  fill: var(--ink);
+}
+#stripPower {
+  fill: var(--ink);
+}
 #envLive {
   fill: none;
   stroke: var(--in);

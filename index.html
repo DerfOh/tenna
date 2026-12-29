@@ -421,20 +421,31 @@
       <aside id="coaxBox">
         <h2>Along the coax</h2>
         <p id="note"></p>
-        <svg id="strip" viewBox="0 0 600 150" role="img" aria-label="Voltage standing wave along the coax">
-          <text x="40" y="14">voltage along the coax (standing wave)</text>
-          <line id="lineRest" y1="112" y2="112" stroke="var(--grid-faint)" stroke-width="4" stroke-dasharray="3 5"/>
-          <line id="lineLive" y1="112" y2="112" stroke="var(--in)" stroke-width="5" stroke-linecap="round"/>
+        <svg id="strip" viewBox="0 0 600 212" role="img" aria-label="Voltage along the coax, and how much power reaches the antenna">
+          <text x="40" y="14">voltage along the coax</text>
+          <text x="560" y="14" text-anchor="end">dashed: level if matched</text>
+          <line x1="40" x2="560" y1="84" y2="84" stroke="var(--grid-faint)" stroke-width="1"/>
+          <text x="36" y="89" text-anchor="end">0</text>
           <path id="env"/>
+          <path id="envFwd"/>
           <path id="envLive"/>
-          <g id="ticks"></g>
-          <rect x="560" y="100" width="24" height="24" rx="4" fill="var(--load)"/>
-          <text x="572" y="94" text-anchor="middle">antenna</text>
-          <g id="radio">
-            <circle cy="112" r="8" fill="var(--in)"/>
-            <text y="94" text-anchor="middle">radio</text>
+          <g id="envMarks"></g>
+          <g transform="translate(0 38)">
+            <line id="lineRest" y1="112" y2="112" stroke="var(--grid-faint)" stroke-width="4" stroke-dasharray="3 5"/>
+            <line id="lineLive" y1="112" y2="112" stroke="var(--in)" stroke-width="5" stroke-linecap="round"/>
+            <g id="ticks"></g>
+            <rect x="560" y="100" width="24" height="24" rx="4" fill="var(--load)"/>
+            <text x="572" y="94" text-anchor="middle">antenna</text>
+            <g id="radio">
+              <circle cy="112" r="8" fill="var(--in)"/>
+              <text y="94" text-anchor="middle">radio</text>
+            </g>
           </g>
+          <text id="stripPower" x="584" y="206" text-anchor="end"></text>
         </svg>
+        <p class="hint" id="stripHint">
+          Higher on the picture is more volts at that spot on the coax. A level line means the antenna matches the coax. Humps mean it does not: the highest point divided by the lowest is the SWR. The dashed line drops toward the antenna, and that drop is the power the coax turns into heat. Nothing is set here: fix the antenna and the humps flatten.
+        </p>
       </aside>
       <details class="info">
         <summary>How this page works things out</summary>
