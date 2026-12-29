@@ -2287,212 +2287,212 @@ nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | �
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 1.9 MHz
-Z 50.1107 -0.00467900 ok=true len=113.290
-swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 248.4 ft up (0.48 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
-bands 160 m (the band you are on)20 m: 57° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
+Z 50.2121 0.294269 ok=true len=101.367
+swr 1.01 : 1 | fix Done | pat all round
+gain Gain: about 8.3 dBi (6.1 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 228.9 ft up (0.44 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 160 m (the band you are on)20 m: 49° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 371.22 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 123.21 ft is one side of the matching stub, and the 248.48 ft above that is the half wave that radiates. The short element is 123.21 ft long, and the coax connects 18.58 ft up from the bottom: centre wire to one element, braid to the other.
+ant 0.642 wavelengths. Resonant at about 332.57 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 123.22 ft is one side of the matching stub, and the 209.35 ft above that is the half wave that radiates. The short element is 123.22 ft long, and the coax connects 5.69 ft up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.848 MHz to 1.955 MHz, which is 106 kHz wide.
-nums 50.1 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −17° | 59.1 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.01 : 1 at 1.900 MHz. Under 2 : 1 from 1.888 MHz to 1.912 MHz, which is 24 kHz wide.
+nums 50.3 + j0.2 Ω | R + 19.4 nH coil | 1.01 : 1 | 1.01 : 1 | 0.004 ∠ 40° | 48.8 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 7.15 MHz
-Z 50.1107 -0.00467900 ok=true len=30.1050
+Z 50.0858 0.101267 ok=true len=27.0710
 swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 66.7 ft up (0.49 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 61.8 ft up (0.45 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 40 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 98.65 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 32.74 ft is one side of the matching stub, and the 66.03 ft above that is the half wave that radiates. The short element is 32.74 ft long, and the coax connects 4.94 ft up from the bottom: centre wire to one element, braid to the other.
+ant 0.646 wavelengths. Resonant at about 88.82 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 32.75 ft is one side of the matching stub, and the 56.07 ft above that is the half wave that radiates. The short element is 32.75 ft long, and the coax connects 18.16 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 6.96 MHz to 7.36 MHz, which is 401 kHz wide.
-nums 50.1 − j0.1 Ω | R + 240 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −57° | 59.1 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 7.10 MHz to 7.20 MHz, which is 91 kHz wide.
+nums 50.1 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −5° | 57.5 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 14.2 MHz
-Z 50.1107 -0.00467900 ok=true len=15.1585
+Z 49.8388 -0.181450 ok=true len=13.8841
 swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 34.1 ft up (0.49 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 32 ft up (0.46 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 20 m (the band you are on) Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 49.67 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 16.49 ft is one side of the matching stub, and the 33.25 ft above that is the half wave that radiates. The short element is 16.49 ft long, and the coax connects 29.84 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.658 wavelengths. Resonant at about 45.55 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 16.49 ft is one side of the matching stub, and the 29.06 ft above that is the half wave that radiates. The short element is 16.49 ft long, and the coax connects 10.14 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 13.81 MHz to 14.61 MHz, which is 795 kHz wide.
-nums 50.0 − j0.1 Ω | R + 108 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −110° | 59.1 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.09 MHz to 14.31 MHz, which is 212 kHz wide.
+nums 49.9 + j0.2 Ω | R + 2.34 nH coil | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ 120° | 52.3 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 28.4 MHz
-Z 50.1107 -0.00467900 ok=true len=7.57926
-swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 17.5 ft up (0.51 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
-bands 10 m (the band you are on)20 m: toward the horizon2 m: 51° upEach outline is scaled to its own strongest direction.
+Z 50.1942 0.202388 ok=true len=7.06875
+swr 1.01 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 16.7 ft up (0.48 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 10 m (the band you are on)20 m: toward the horizon2 m: 24° upEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 24.84 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 8.24 ft is one side of the matching stub, and the 16.62 ft above that is the half wave that radiates. The short element is 8.24 ft long, and the coax connects 14.92 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.670 wavelengths. Resonant at about 23.19 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 8.24 ft is one side of the matching stub, and the 14.95 ft above that is the half wave that radiates. The short element is 8.24 ft long, and the coax connects 6.19 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 28.40 MHz. Under 2 : 1 from 27.63 MHz to 29.22 MHz, which is 1.59 MHz wide.
-nums 49.9 + j0.1 Ω | R + 0.385 nH coil | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ 142° | 59.1 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.01 : 1 at 28.40 MHz. Under 2 : 1 from 28.12 MHz to 28.69 MHz, which is 570 kHz wide.
+nums 49.7 − j0.0 Ω | pure resistance | 1.01 : 1 | 1.01 : 1 | 0.003 ∠ −170° | 51.1 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 50.1 MHz
-Z 50.1107 -0.00467900 ok=true len=4.29643
+Z 49.9434 0.186371 ok=true len=4.07525
 swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 10.4 ft up (0.53 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 10 ft up (0.51 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 6 m (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 14.08 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 4.67 ft is one side of the matching stub, and the 9.42 ft above that is the half wave that radiates. The short element is 4.67 ft long, and the coax connects 8.46 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.681 wavelengths. Resonant at about 13.37 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 4.67 ft is one side of the matching stub, and the 8.70 ft above that is the half wave that radiates. The short element is 4.67 ft long, and the coax connects 4.31 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 50.10 MHz. Under 2 : 1 from 48.74 MHz to 51.55 MHz, which is 2.81 MHz wide.
-nums 50.1 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −23° | 59.1 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 50.10 MHz. Under 2 : 1 from 49.44 MHz to 50.78 MHz, which is 1.34 MHz wide.
+nums 50.0 + j0.2 Ω | R + 0.618 nH coil | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ 86° | 54.2 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 146 MHz
-Z 50.1107 -0.00467900 ok=true len=1.47432
+Z 50.0066 -0.0132073 ok=true len=1.47440
 swr 1.00 : 1 | fix Done | pat all round
 gain Gain: about 8.2 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
 say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 4.2 ft up (0.62 wavelengths on this band). Being this high splits the signal into about 2 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 2 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 4.83 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 19.24 in is one side of the matching stub, and the 3.23 ft above that is the half wave that radiates. The short element is 19.24 in long, and the coax connects 2.90 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.718 wavelengths. Resonant at about 4.84 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 19.24 in is one side of the matching stub, and the 3.23 ft above that is the half wave that radiates. The short element is 19.24 in long, and the coax connects 2.90 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 142.04 MHz to 150.22 MHz, which is 8.18 MHz wide.
-nums 50.1 − j0.1 Ω | R + 18.1 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −33° | 59.1 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 142.06 MHz to 150.23 MHz, which is 8.16 MHz wide.
+nums 50.0 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ −94° | 76.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 446 MHz
-Z 50.1107 -0.00467900 ok=true len=0.482626
-swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.2 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 2 ft up (0.92 wavelengths on this band). Being this high splits the signal into about 3 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+Z 52.2151 21.6520 ok=true len=0.499859
+swr 1.53 : 1 | fix First choice | pat all round
+gain Gain: about 8.2 dBi (6.1 dBd) over perfect ground, 2.2 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 2.1 ft up (0.94 wavelengths on this band). Being this high splits the signal into about 3 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 70 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 18.98 in (48.2 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 6.30 in is one side of the matching stub, and the 12.70 in above that is the half wave that radiates. The short element is 6.30 in long, and the coax connects 0.95 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.744 wavelengths. Resonant at about 19.68 in (50.0 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 6.30 in is one side of the matching stub, and the 13.38 in above that is the half wave that radiates. The short element is 6.30 in long, and the coax connects 1.32 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 446.00 MHz. Under 2 : 1 from 433.91 MHz to 458.89 MHz, which is 24.98 MHz wide.
-nums 49.9 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −155° | 59.1 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+sweep Lowest SWR at the radio is 1.52 : 1 at 446.67 MHz. Under 2 : 1 from 433.15 MHz to 460.84 MHz, which is 27.69 MHz wide.
+nums 49.3 − j21.1 Ω | R + 16.9 pF capacitor | 1.53 : 1 | 1.53 : 1 | 0.208 ∠ −80° | 13.6 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole, copper pipe @ 1296 MHz
-Z 50.1107 -0.00467900 ok=true len=0.166089
-swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.3 ft up (1.77 wavelengths on this band). Being this high splits the signal into about 5 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+Z 52.7874 21.0498 ok=true len=0.172343
+swr 1.51 : 1 | fix First choice | pat all round
+gain Gain: about 8.2 dBi (6.0 dBd) over perfect ground, 2.2 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.4 ft up (1.79 wavelengths on this band). Being this high splits the signal into about 5 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 23 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.718 wavelengths. Resonant at about 6.53 in (16.6 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 2.17 in is one side of the matching stub, and the 4.37 in above that is the half wave that radiates. The short element is 2.17 in long, and the coax connects 0.33 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.745 wavelengths. Resonant at about 6.79 in (17.2 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 2.17 in is one side of the matching stub, and the 4.62 in above that is the half wave that radiates. The short element is 2.17 in long, and the coax connects 0.46 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 1296.00 MHz. Under 2 : 1 from 1260.86 MHz to 1333.46 MHz, which is 72.60 MHz wide.
-nums 49.9 − j0.1 Ω | R + 1.71 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −139° | 59.1 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+sweep Lowest SWR at the radio is 1.51 : 1 at 1297.94 MHz. Under 2 : 1 from 1257.65 MHz to 1340.19 MHz, which is 82.54 MHz wide.
+nums 54.7 − j21.1 Ω | R + 5.82 pF capacitor | 1.51 : 1 | 1.51 : 1 | 0.202 ∠ −66° | 13.9 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 1.9 MHz
-Z 50.1731 0.0196009 ok=true len=104.927
+Z 50.1198 0.202204 ok=true len=101.109
 swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 226.7 ft up (0.44 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
-bands 160 m (the band you are on)20 m: 66° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
+gain Gain: about 8.3 dBi (6.1 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 220.4 ft up (0.43 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 160 m (the band you are on)20 m: 39° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 343.50 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 107.16 ft is one side of the matching stub, and the 237.09 ft above that is the half wave that radiates. The short element is 107.16 ft long, and the coax connects 9.21 ft up from the bottom: centre wire to one element, braid to the other.
+ant 0.641 wavelengths. Resonant at about 331.72 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 107.16 ft is one side of the matching stub, and the 224.56 ft above that is the half wave that radiates. The short element is 107.16 ft long, and the coax connects 6.47 ft up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.873 MHz to 1.928 MHz, which is 56 kHz wide.
-nums 50.2 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −8° | 55.2 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.880 MHz to 1.921 MHz, which is 41 kHz wide.
+nums 50.2 + j0.2 Ω | R + 13.9 nH coil | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ 45° | 52.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 7.15 MHz
-Z 50.1731 0.0196009 ok=true len=27.8828
+Z 50.1198 0.202204 ok=true len=26.8681
 swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 61 ft up (0.44 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+gain Gain: about 8.3 dBi (6.1 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 59.3 ft up (0.43 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 40 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 91.28 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 28.48 ft is one side of the matching stub, and the 63.00 ft above that is the half wave that radiates. The short element is 28.48 ft long, and the coax connects 29.38 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.641 wavelengths. Resonant at about 88.15 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 28.48 ft is one side of the matching stub, and the 59.67 ft above that is the half wave that radiates. The short element is 28.48 ft long, and the coax connects 20.63 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 7.05 MHz to 7.26 MHz, which is 209 kHz wide.
-nums 50.1 − j0.1 Ω | R + 172 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −48° | 55.2 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 7.07 MHz to 7.23 MHz, which is 154 kHz wide.
+nums 50.2 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ 5° | 52.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 14.2 MHz
-Z 50.1731 0.0196009 ok=true len=14.0396
+Z 50.1198 0.202204 ok=true len=13.5287
 swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 31.2 ft up (0.45 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 30.3 ft up (0.44 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 20 m (the band you are on) Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 45.96 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 14.34 ft is one side of the matching stub, and the 31.72 ft above that is the half wave that radiates. The short element is 14.34 ft long, and the coax connects 14.80 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.641 wavelengths. Resonant at about 44.39 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 14.34 ft is one side of the matching stub, and the 30.05 ft above that is the half wave that radiates. The short element is 14.34 ft long, and the coax connects 10.39 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.00 MHz to 14.41 MHz, which is 416 kHz wide.
-nums 50.0 − j0.2 Ω | R + 65.8 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −102° | 55.2 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.05 MHz to 14.36 MHz, which is 306 kHz wide.
+nums 50.2 − j0.2 Ω | R + 63.3 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −49° | 52.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 28.4 MHz
-Z 50.1731 0.0196009 ok=true len=7.01979
+Z 50.1198 0.202204 ok=true len=6.76433
 swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 16.1 ft up (0.46 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
-bands 10 m (the band you are on)20 m: toward the horizon2 m: 25° upEach outline is scaled to its own strongest direction.
+gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.0 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 15.7 ft up (0.45 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 10 m (the band you are on)20 m: toward the horizon2 m: 26° upEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 22.98 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 7.17 ft is one side of the matching stub, and the 15.86 ft above that is the half wave that radiates. The short element is 7.17 ft long, and the coax connects 7.40 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.641 wavelengths. Resonant at about 22.19 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 7.17 ft is one side of the matching stub, and the 15.02 ft above that is the half wave that radiates. The short element is 7.17 ft long, and the coax connects 5.19 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 28.40 MHz. Under 2 : 1 from 27.99 MHz to 28.82 MHz, which is 831 kHz wide.
-nums 49.8 + j0.1 Ω | R + 0.479 nH coil | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ 150° | 55.2 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 28.40 MHz. Under 2 : 1 from 28.10 MHz to 28.71 MHz, which is 612 kHz wide.
+nums 49.8 − j0.1 Ω | R + 60.8 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −157° | 52.6 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 50.1 MHz
-Z 50.1731 0.0196009 ok=true len=3.97928
-swr 1.00 : 1 | fix Done | pat all round
+Z 50.2869 0.255402 ok=true len=3.86319
+swr 1.01 : 1 | fix Done | pat all round
 gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 9.5 ft up (0.49 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 9.4 ft up (0.48 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 6 m (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 13.03 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 4.06 ft is one side of the matching stub, and the 8.99 ft above that is the half wave that radiates. The short element is 4.06 ft long, and the coax connects 4.19 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.646 wavelengths. Resonant at about 12.67 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 4.06 ft is one side of the matching stub, and the 8.61 ft above that is the half wave that radiates. The short element is 4.06 ft long, and the coax connects 2.94 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 50.10 MHz. Under 2 : 1 from 49.38 MHz to 50.85 MHz, which is 1.47 MHz wide.
-nums 50.2 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −15° | 55.2 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.01 : 1 at 50.10 MHz. Under 2 : 1 from 49.56 MHz to 50.66 MHz, which is 1.10 MHz wide.
+nums 50.4 + j0.1 Ω | R + 0.429 nH coil | 1.01 : 1 | 1.01 : 1 | 0.004 ∠ 20° | 48.3 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 146 MHz
-Z 50.1731 0.0196009 ok=true len=1.36549
+Z 50.1865 0.0268106 ok=true len=1.36549
 swr 1.00 : 1 | fix Done | pat all round
 gain Gain: about 8.2 dBi (6.1 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
 say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 3.9 ft up (0.58 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 2 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 4.47 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 16.73 in is one side of the matching stub, and the 3.09 ft above that is the half wave that radiates. The short element is 16.73 in long, and the coax connects 1.44 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.665 wavelengths. Resonant at about 4.48 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 16.73 in is one side of the matching stub, and the 3.09 ft above that is the half wave that radiates. The short element is 16.73 in long, and the coax connects 1.44 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 143.90 MHz to 148.18 MHz, which is 4.27 MHz wide.
-nums 50.2 − j0.1 Ω | R + 15.4 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −24° | 55.2 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 143.89 MHz to 148.20 MHz, which is 4.30 MHz wide.
+nums 50.2 − j0.1 Ω | R + 15.3 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −22° | 54.5 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 446 MHz
-Z 50.1731 0.0196009 ok=true len=0.447000
-swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.9 ft up (0.88 wavelengths on this band). Being this high splits the signal into about 3 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+Z 57.1899 5.71925 ok=true len=0.483029
+swr 1.19 : 1 | fix First choice | pat all round
+gain Gain: about 8.2 dBi (6.1 dBd) over perfect ground, 2.2 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 2 ft up (0.91 wavelengths on this band). Being this high splits the signal into about 3 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 70 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 17.56 in (44.6 cm). You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 5.48 in is one side of the matching stub, and the 12.12 in above that is the half wave that radiates. The short element is 5.48 in long, and the coax connects 0.47 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.719 wavelengths. Resonant at about 19.02 in (48.3 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 5.48 in is one side of the matching stub, and the 13.54 in above that is the half wave that radiates. The short element is 5.48 in long, and the coax connects 1.32 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 446.00 MHz. Under 2 : 1 from 439.60 MHz to 452.65 MHz, which is 13.05 MHz wide.
-nums 49.9 − j0.1 Ω | R + 3.65 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −146° | 55.2 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.19 : 1 at 446.00 MHz. Under 2 : 1 from 436.43 MHz to 455.82 MHz, which is 19.39 MHz wide.
+nums 45.8 − j7.1 Ω | R + 50.6 pF capacitor | 1.19 : 1 | 1.19 : 1 | 0.086 ∠ −117° | 21.4 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## J-pole from 450 Ω ladder line (roll-up) @ 1296 MHz
-Z 50.1731 0.0196009 ok=true len=0.153829
-swr 1.00 : 1 | fix Done | pat all round
-gain Gain: about 8.1 dBi (5.9 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
-say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.3 ft up (1.73 wavelengths on this band). Being this high splits the signal into about 4 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+Z 78.5175 57.9572 ok=true len=0.163590
+swr 2.69 : 1 | fix First choice | pat all round
+gain Gain: about 8.2 dBi (6.0 dBd) over perfect ground, 2.2 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.3 ft up (1.75 wavelengths on this band). Being this high splits the signal into about 5 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
 bands 23 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
-ant 0.665 wavelengths. Resonant at about 6.04 in (15.3 cm). You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 1.89 in is one side of the matching stub, and the 4.17 in above that is the half wave that radiates. The short element is 1.89 in long, and the coax connects 0.16 in up from the bottom: centre wire to one element, braid to the other.
+ant 0.707 wavelengths. Resonant at about 6.44 in (16.4 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 1.89 in is one side of the matching stub, and the 4.56 in above that is the half wave that radiates. The short element is 1.89 in long, and the coax connects 0.46 in up from the bottom: centre wire to one element, braid to the other.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 1296.00 MHz. Under 2 : 1 from 1277.40 MHz to 1315.33 MHz, which is 37.93 MHz wide.
-nums 49.9 − j0.1 Ω | R + 930 pF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −130° | 55.2 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+sweep Lowest SWR at the radio is 2.69 : 1 at 1293.41 MHz. It never gets under 2 : 1 in this window.
+nums 29.8 − j34.2 Ω | R + 3.59 pF capacitor | 2.69 : 1 | 2.69 : 1 | 0.458 ∠ −97° | 6.8 dB | 0.00 dB (0% lost) | 100%
+tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 1.9 MHz
 Z 517.345 -2.01259e-12 ok=true len=77.1720
@@ -3293,31 +3293,31 @@ act Make it 25 ft -> Antenna gain 11.0 dBi, less 0.1 dB lost on the way there (c
 live Long element 4.84 ft, short element 19.24 in, coax 2.90 in up from the bottom. SWR at the radio: 1.00 : 1.
 
 ## lesson jpole step 2: Slide the tap to set the match
-live Coax 2.90 in up from the bottom. At the feed point: 50.1 − j0.0 Ω. SWR at the radio: 1.00 : 1.
+live Coax 2.90 in up from the bottom. At the feed point: 50.0 − j0.0 Ω. SWR at the radio: 1.00 : 1.
 
 act Half as high -> Coax 1.45 in up from the bottom. At the feed point: 12.7 + j11.7 Ω. SWR at the radio: 2.66 : 1.
 
-act About right -> Coax 2.90 in up from the bottom. At the feed point: 50.1 − j0.0 Ω. SWR at the radio: 1.00 : 1.
+act About right -> Coax 2.90 in up from the bottom. At the feed point: 50.0 − j0.0 Ω. SWR at the radio: 1.00 : 1.
 
-act Twice as high -> Coax 5.80 in up from the bottom. At the feed point: 189.8 − j89.7 Ω. SWR at the radio: 2.85 : 1.
+act Twice as high -> Coax 5.80 in up from the bottom. At the feed point: 189.4 − j89.7 Ω. SWR at the radio: 2.85 : 1.
 
 ## lesson jpole step 3: The long element sets the frequency
 live Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Radiating part: 3.23 ft.
 
-act 3% too long -> Lowest SWR at the radio is 1.03 : 1 at 143.59 MHz. Radiating part: 3.33 ft.
+act 3% too long -> Lowest SWR at the radio is 1.02 : 1 at 143.59 MHz. Radiating part: 3.33 ft.
 
 act Trimmed -> Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Radiating part: 3.23 ft.
 
-act 3% too short -> Lowest SWR at the radio is 1.03 : 1 at 148.48 MHz. Radiating part: 3.14 ft.
+act 3% too short -> Lowest SWR at the radio is 1.01 : 1 at 148.48 MHz. Radiating part: 3.14 ft.
 
 ## lesson jpole step 4: The stub is part of the tuning
 live Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Stub: 19.24 in.
 
-act Stub 5% too short -> Lowest SWR at the radio is 1.01 : 1 at 149.87 MHz. Stub: 18.28 in.
+act Stub 5% too short -> Lowest SWR at the radio is 1.03 : 1 at 149.80 MHz. Stub: 18.28 in.
 
 act The usual length -> Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Stub: 19.24 in.
 
-act Stub 5% too long -> Lowest SWR at the radio is 1.00 : 1 at 142.35 MHz. Stub: 20.20 in.
+act Stub 5% too long -> Lowest SWR at the radio is 1.02 : 1 at 142.28 MHz. Stub: 20.21 in.
 
 ## lesson jpole step 5: Copper pipe or ladder line
 live Long element 4.84 ft, short element 19.24 in, coax 2.90 in up from the bottom. SWR at the radio: 1.00 : 1.
@@ -3334,6 +3334,50 @@ act Bottom 10 ft up -> Strongest: all round. Gain: about 8.2 dBi (6.0 dBd) over 
 act 20 ft up -> Strongest: all round. Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space.
 
 act 40 ft up -> Strongest: all round. Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space.
+
+## lesson jmat step 1: Three things describe the material
+live Made from tubing, 1/2 in (13 mm). Stub: 200 Ω, velocity factor 0.97.
+
+## lesson jmat step 2: Bare conductors: a ruler is enough
+live About 203 Ω. Long element 4.84 ft, short element 19.24 in, coax 2.90 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+act 1/2 in pipe, 1.75 in apart -> About 203 Ω. Long element 4.84 ft, short element 19.24 in, coax 2.94 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+act 1/4 in tube, 1 in apart -> About 248 Ω. Long element 4.67 ft, short element 19.24 in, coax 1.95 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+act Bare 14 AWG wire, 1 in apart -> About 413 Ω. Long element 4.50 ft, short element 19.24 in, coax 1.47 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+## lesson jmat step 3: Insulated line: cut a test piece
+live With a velocity factor of 0.97, a 36 in test piece would dip near 79.5 MHz, and you would read its reactance near 39.8 MHz.
+
+## lesson jmat step 4: Find the dip: that is the velocity factor
+live Type the length and the dip. Made from tubing, 1/2 in (13 mm). Stub: 203 Ω, velocity factor 0.97.
+
+act Ladder line: 36 in dips at 73.8 MHz -> Velocity factor 0.90. Made from bare antenna wire (12 to 14 awg). Stub: 203 Ω, velocity factor 0.9.
+
+act TV twin lead: 36 in dips at 67.2 MHz -> Velocity factor 0.82. Made from thin bare wire (18 to 22 awg). Stub: 203 Ω, velocity factor 0.82.
+
+act Bare wires in air: 36 in dips at 79.5 MHz -> Velocity factor 0.97. Made from bare antenna wire (12 to 14 awg). Stub: 203 Ω, velocity factor 0.97.
+
+## lesson jmat step 5: Open, then shorted: that is the impedance
+live Type both readings. Made from bare antenna wire (12 to 14 awg). Stub: 203 Ω, velocity factor 0.9.
+
+act Ladder line: −390 Ω open, +410 Ω shorted -> About 400 Ω. Made from bare antenna wire (12 to 14 awg). Stub: 400 Ω, velocity factor 0.9.
+
+act TV twin lead: −310 Ω open, +290 Ω shorted -> About 300 Ω. Made from thin bare wire (18 to 22 awg). Stub: 300 Ω, velocity factor 0.9.
+
+act Too high a frequency: both negative -> One should be negative and the other positive: use a lower frequency. Made from thin bare wire (18 to 22 awg). Stub: 300 Ω, velocity factor 0.9.
+
+## lesson jmat step 6: Work out the sizes, cut long, trim
+live Long element 4.48 ft, short element 16.73 in, coax 1.44 in up from the bottom. SWR at the radio: 1.00 : 1. Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz.
+
+act Ladder line: 400 Ω, 0.90 -> Long element 4.48 ft, short element 16.73 in, coax 1.44 in up from the bottom. SWR at the radio: 1.00 : 1. Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz.
+
+act TV twin lead: 300 Ω, 0.82 -> Long element 4.52 ft, short element 14.08 in, coax 1.08 in up from the bottom. SWR at the radio: 1.00 : 1. Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz.
+
+act First cut: 3% long -> Long element 4.62 ft, short element 14.08 in, coax 1.08 in up from the bottom. SWR at the radio: 2.06 : 1. Lowest SWR at the radio is 1.06 : 1 at 143.52 MHz.
+
+act Trimmed -> Long element 4.52 ft, short element 14.08 in, coax 1.08 in up from the bottom. SWR at the radio: 1.00 : 1. Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz.
 
 ## lesson slot step 1: A slot is a dipole turned inside out
 live Slot 3.24 ft long, fed across the middle. At the feed point: 542.3 − j0.0 Ω. SWR at the radio: 4.20 : 1.

@@ -15,7 +15,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **How it is worked out.** Click a marked figure or an ⓘ line for the formula behind it.
 - **Share.** The "Share" button gives a link that opens the page with your band, antenna, heights and coax already set.
 - **Step by step or Expert.** A switch in the header chooses between a guided walk through the controls and everything at once.
-- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, getting the most gain, building a J-pole, cutting a slot antenna (including one hidden in a satellite dish), and designing a bent wire that fits your lot. Where a step offers preset values to compare, a Play button cycles through them.
+- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, getting the most gain, building a J-pole, measuring your own material for one with a ruler or a NanoVNA, cutting a slot antenna (including one hidden in a satellite dish), and designing a bent wire that fits your lot. Where a step offers preset values to compare, a Play button cycles through them.
 
 ## Antenna types
 
@@ -23,7 +23,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **Verticals:** quarter-wave with flat radials, ground plane with sloped radials (on a mast), 5/8-wave, dual-band 2 m and 70 cm whip with a phasing coil, loaded mobile whip, short whip with no coil.
 - **Beams and loops:** Yagi (2 to 8 elements, adjustable spacing), full-wave loop (upright, or flat as a skywire).
 - **Small loops:** magnetic loop, with its tuning capacitor, the voltage across it and its efficiency.
-- **J-poles:** copper pipe or 450 Ω ladder line, with the stub length and the feed point adjustable.
+- **J-poles:** copper pipe or 450 Ω ladder line as starting points, or any material: set the conductor, the stub's impedance and velocity factor, and have the sizes worked out. The stub length and the feed point are adjustable.
 - **Slots:** fed anywhere along the slot, with the slot width and which way it lies (upright or level) adjustable.
 - **Design your own:** a custom bent wire. You set the wire's path point by point (x, y and height in feet), pick the fed point, and set a transformer by its turns. The page solves for the currents on the wire by the method of moments (the family of methods NEC and MININEC belong to), so bends, slopes, unequal sides, a counterpoise wire and height above real ground all count. Ready-made shapes include a dipole, inverted V, sloper, end-fed half-wave with a counterpoise, and the two-wire 80 m end-fed from QEX Nov/Dec 2026.
 - **Fixed test loads:** perfect match, 50 Ω dummy load, short, open. Or type in R and X from an analyzer.
@@ -49,13 +49,31 @@ The custom bent wire is the exception to most of the above: its impedance, patte
 
 ## Running it
 
-Everything is in `index.html`: no build step and no dependencies. Open the file in a browser, or serve the folder with GitHub Pages.
+No build step and nothing to install: open `index.html` in a browser, or serve the folder with GitHub Pages.
+
+| File | What is in it |
+|---|---|
+| `index.html` | The page's markup, and the list of scripts in loading order |
+| `css/tenna.css` | Styles |
+| `js/math.js` | The maths: pure functions, tested on their own |
+| `js/antennas.js` | The table of antenna types and the page's state |
+| `js/lengths.js` | Resonant and typical lengths, the coax table, the band list |
+| `js/lesson-text.js` | The words of every lesson step |
+| `js/lessons.js` | Lesson steps: their buttons and live lines |
+| `js/render.js`, `js/inputs.js`, `js/sweep.js`, `js/pattern.js` | Drawing the page, the controls, the SWR graph, the radiation pattern |
+| `js/wire-store.js`, `js/wire-editor.js` | The custom bent wire |
+| `js/share.js`, `js/popups.js`, `js/start.js` | Share link, explanation popups, start-up |
+
+The scripts are plain files that share one scope, so the page also works opened straight from disk. See `CONTRIBUTING.md` for how to add an antenna type or a lesson.
 
 ## Tests
 
 ```
 node test/math.test.mjs       # the antenna and transmission-line maths against textbook cases
 node test/browser/run.mjs     # the whole page in headless Chrome
+node test/check.mjs           # the files: every script parses and is loaded, no name declared twice
 ```
+
+With Node installed, `npm install` once adds the formatter. Then `npm test` runs the first two, `npm run check` runs the file check and the formatting check, and `npm run format` tidies the code.
 
 The browser run needs Chrome (set `CHROME` to its path if it is not found). It loads every antenna type on eight bands, walks every step of every lesson, and round-trips a share link. It compares what the page shows with `test/browser/snapshot.txt`, so a change that is meant to leave results alone can prove it did. After a change that is meant to alter results, run it with `--update` and review the diff of the snapshot.

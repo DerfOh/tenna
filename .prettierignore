@@ -1,0 +1,7 @@
+# The page markup and the lesson words are laid out by hand.
+index.html
+js/lesson-text.js
+test/browser/snapshot.txt
+package-lock.json
+*.md
+.github/

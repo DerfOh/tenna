@@ -2,9 +2,12 @@
 
 ## 2026-12-29
 
-- New antenna types: J-pole in copper pipe and J-pole from 450 Ω ladder line, with the short element (stub) and the feed point as settings. A rule-of-thumb model fitted to the usual published 2 m sizes.
+- The page is split into files: markup in `index.html`, styles in `css/tenna.css`, and the code in `js/` (maths, antenna table, lessons, pattern and so on). No build step; it still opens straight from disk. What the page shows is unchanged.
+- The words of every lesson step are in `js/lesson-text.js`, apart from the code.
+- Code is formatted with Prettier, and every push also runs a file check and a formatting check. `CONTRIBUTING.md` explains how to add an antenna type or a lesson.
+- New antenna types: J-pole in copper pipe and J-pole from 450 Ω ladder line, with the short element (stub) and the feed point as settings. The material is adjustable too: the conductor, the stub's impedance and its velocity factor, with a button that works out the sizes for it, and a small calculator for those two figures: from a ruler, or from NanoVNA readings on a test piece, with the steps written out. A rule-of-thumb model fitted to the usual published 2 m sizes.
 - Slot antennas: the feed point can go anywhere along the slot, the slot width sets the bandwidth, and the slot can lie level (vertical signal, for FM) or upright. Checked against the satellite dish slot in QST, March 2016.
-- Lessons: build a J-pole, and cut a slot antenna.
+- Lessons: build a J-pole, a J-pole from your own material (measuring the line with a ruler or a NanoVNA), and cut a slot antenna.
 - The SWR graph shows under the meters on the right again whenever the middle panel is on the Smith chart or the radiation pattern, so both can be watched together. The "SWR graph" tab still shows it large in the middle.
 
 ## 2026-12-24
