@@ -49,6 +49,31 @@ function shareState() {
   return o;
 }
 const shareLink = () => location.href.split('#')[0] + '#d=' + b64u(JSON.stringify(shareState()));
+// "Report an issue": a new GitHub issue with a short form and the link to the setup on screen already in it.
+// A drawn wire can make the link too long for GitHub's address limit; then the form asks for it to be pasted.
+function issueLink() {
+  const link = shareLink(),
+    p = cur();
+  const body = [
+    '**What looks wrong**',
+    '(for example: "6 m shows SWR 1.5 with no tuner, which cannot be right")',
+    '',
+    '**What you expected instead**',
+    '',
+    '',
+    '**How you know** (optional: a measurement, a book or article, your own antenna)',
+    '',
+    '',
+    '**Your setup**',
+    link.length < 5000 ? link : '(press Share on the page and paste the link here)',
+    '',
+    `Antenna: ${p ? p.n : 'a fixed R and X'}. Band: ${S.f} MHz.`,
+    `Browser: ${navigator.userAgent}`,
+  ].join('\n');
+  return 'https://github.com/DerfOh/tenna/issues/new?body=' + encodeURIComponent(body);
+}
+// Set as the link is reached, by pointer or keyboard, so opening it in a new tab or copying it gets the same thing.
+for (const ev of ['pointerdown', 'focus', 'click']) $('reportLink').addEventListener(ev, e => (e.currentTarget.href = issueLink()));
 // Returns true when a design was loaded. Anything missing or out of range keeps its present value.
 function loadShared(hash) {
   let o;

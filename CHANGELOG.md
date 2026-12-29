@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The header has a link to the code on GitHub and a "Report an issue" link. The issue opens with a short form and the share link for the setup on screen already filled in.
 - End-fed half-wave with its 49 : 1 transformer: the transformer now stops matching above HF. It is unchanged up to 10 m, fades on 6 m and does not work on VHF or UHF, where it used to look matched.
 - Band table: a new "coax loss" verdict. A low SWR at the radio no longer counts as matched when under 35% of the power reaches the antenna, as on a long run of thin coax at VHF or UHF.
 - The page is split into files: markup in `index.html`, styles in `css/tenna.css`, and the code in `js/` (maths, antenna table, lessons, pattern and so on). No build step; it still opens straight from disk. What the page shows is unchanged.

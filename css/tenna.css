@@ -77,6 +77,18 @@ h1 {
 #modeDipole {
   margin-left: auto;
 }
+.hdrLinks {
+  display: flex;
+  gap: 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.hdrLinks a {
+  color: var(--muted);
+}
+.hdrLinks a:hover {
+  color: var(--ink);
+}
 #eqPop .shareRow {
   display: flex;
   gap: 8px;
@@ -1361,6 +1373,10 @@ dd {
   }
   header h1 {
     margin-right: 0;
+  }
+  .hdrLinks {
+    order: 9; /* after Share, on the second row, so the top row still fits a phone */
+    margin-left: auto;
   }
   main {
     grid-template-columns: minmax(0, 1fr);

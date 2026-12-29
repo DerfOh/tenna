@@ -155,6 +155,16 @@ function probe() {
     bandSel.add(146);
     setMid('chart');
     render();
+    {
+      const a = $('reportLink');
+      a.dispatchEvent(new Event('focus'));
+      const b = decodeURIComponent(a.href.split('?body=')[1] || '');
+      if (!a.href.startsWith('https://github.com/DerfOh/tenna/issues/new?body='))
+        out.fail.push('issue link: wrong address ' + a.href.slice(0, 80));
+      if (!b.includes(shareLink())) out.fail.push('issue link: the share link for this setup is not in it');
+      if (!b.includes('What looks wrong') || !b.includes('What you expected')) out.fail.push('issue link: the form is missing');
+      if (a.href.length > 8000) out.fail.push('issue link: too long for GitHub, ' + a.href.length);
+    }
     if (!loadShared(hash)) out.fail.push('share: a good link was refused');
     setMid(midView);
     render();
