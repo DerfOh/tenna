@@ -15,7 +15,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **How it is worked out.** Click a marked figure or an ⓘ line for the formula behind it.
 - **Share.** The "Share" button gives a link that opens the page with your band, antenna, heights and coax already set.
 - **Step by step or Expert.** A switch in the header chooses between a guided walk through the controls and everything at once.
-- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, getting the most gain, and designing a bent wire that fits your lot. Where a step offers preset values to compare, a Play button cycles through them.
+- **Lessons** under the "?" button: cutting a half-wave dipole, sizing a loading coil, placing an end-fed half-wave, working out coax loss, getting the most gain, building a J-pole, cutting a slot antenna (including one hidden in a satellite dish), and designing a bent wire that fits your lot. Where a step offers preset values to compare, a Play button cycles through them.
 
 ## Antenna types
 
@@ -23,7 +23,8 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 - **Verticals:** quarter-wave with flat radials, ground plane with sloped radials (on a mast), 5/8-wave, dual-band 2 m and 70 cm whip with a phasing coil, loaded mobile whip, short whip with no coil.
 - **Beams and loops:** Yagi (2 to 8 elements, adjustable spacing), full-wave loop (upright, or flat as a skywire).
 - **Small loops:** magnetic loop, with its tuning capacitor, the voltage across it and its efficiency.
-- **Slots:** fed at the centre or near one end.
+- **J-poles:** copper pipe or 450 Ω ladder line, with the stub length and the feed point adjustable.
+- **Slots:** fed anywhere along the slot, with the slot width and which way it lies (upright or level) adjustable.
 - **Design your own:** a custom bent wire. You set the wire's path point by point (x, y and height in feet), pick the fed point, and set a transformer by its turns. The page solves for the currents on the wire by the method of moments (the family of methods NEC and MININEC belong to), so bends, slopes, unequal sides, a counterpoise wire and height above real ground all count. Ready-made shapes include a dipole, inverted V, sloper, end-fed half-wave with a counterpoise, and the two-wire 80 m end-fed from QEX Nov/Dec 2026.
 - **Fixed test loads:** perfect match, 50 Ω dummy load, short, open. Or type in R and X from an analyzer.
 
@@ -32,7 +33,7 @@ The page is built around one idea: fix the antenna first, fall back on a tuner i
 ## What the models leave out
 
 - Impedance is worked out in free space. Height above ground, sag and nearby objects shift a real antenna by a few percent, and height does not change the impedance or SWR here.
-- End-fed and off-centre-fed wires, the double bazooka, loops, slots, Yagi elements and the dual-band whip (whose base match is assumed ideal at the standard size) are rule-of-thumb models: good for which bands work and roughly how well, not for exact cut lengths.
+- End-fed and off-centre-fed wires, the double bazooka, loops, slots, J-poles (fitted to the usual published 2 m sizes), Yagi elements and the dual-band whip (whose base match is assumed ideal at the standard size) are rule-of-thumb models: good for which bands work and roughly how well, not for exact cut lengths.
 - Near a full wavelength the figures are the right size (thousands of ohms) but not exact.
 - Transformers, baluns and tuners are treated as loss-free. The magnetic loop counts copper loss only.
 - Patterns assume flat, perfectly reflecting ground. Bent wires such as an inverted L are not modelled.

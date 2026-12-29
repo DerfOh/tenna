@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29
+
+- New antenna types: J-pole in copper pipe and J-pole from 450 Ω ladder line, with the short element (stub) and the feed point as settings. A rule-of-thumb model fitted to the usual published 2 m sizes.
+- Slot antennas: the feed point can go anywhere along the slot, the slot width sets the bandwidth, and the slot can lie level (vertical signal, for FM) or upright. Checked against the satellite dish slot in QST, March 2016.
+- Lessons: build a J-pole, and cut a slot antenna.
+- The SWR graph shows under the meters on the right again whenever the middle panel is on the Smith chart or the radiation pattern, so both can be watched together. The "SWR graph" tab still shows it large in the middle.
+
 ## 2026-12-24
 
 - The SWR-across-frequency graph moved from the "SWR at radio" tab to the middle panel, as its own "SWR graph" tab between the Smith chart and the radiation pattern. Lesson steps about the dip open it.

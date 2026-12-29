@@ -326,4 +326,21 @@ test('transformer: turns ratio, leakage and core loss', () => {
   const z3 = M.antennaZ({ ...base, rp: z1.Rw }, 10, 0, 0.001); assert.ok(z3.eff < 0.75 && z3.eff > 0.3);
 });
 
+test('J-pole: the usual published 2 m sizes come out matched', () => {
+  const IN = 0.0254, swr = z => { const g = Math.sqrt(((z.R - 50) ** 2 + z.X ** 2) / ((z.R + 50) ** 2 + z.X ** 2)); return (1 + g) / (1 - g); };
+  const copper = { t: 'jpole', z0: 200, vf: 0.97, zc: 365, end: 0.12 }, ladder = { t: 'jpole', z0: 400, vf: 0.9, zc: 725, end: 0.19 };
+  assert.ok(swr(M.antennaZ({ ...copper, stub: 19.25 * IN, tap: 2.9 * IN }, 146, 58.2 * IN, 0.001)) < 1.15, 'copper pipe: 58 in, 19.25 in, tap 2.9 in');
+  assert.ok(swr(M.antennaZ({ ...ladder, stub: 16.75 * IN, tap: 1.45 * IN }, 146, 53.8 * IN, 0.001)) < 1.15, 'ladder line: 54 in, 16.75 in, tap 1.45 in');
+  const at = tap => M.antennaZ({ ...copper, stub: 19.25 * IN, tap: tap * IN }, 146, 58.2 * IN, 0.001).R;
+  assert.ok(at(1.5) < at(2.9) && at(2.9) < at(5.8), 'a higher tap gives more resistance');
+  const dip = len => { let b = [9, 0]; for (let f = 130; f < 165; f += 0.05) { const s = swr(M.antennaZ({ ...copper, stub: 19.25 * IN, tap: 2.9 * IN }, f, len * IN, 0.001)); if (s < b[0]) b = [s, f]; } return b[1]; };
+  assert.ok(dip(59.5) < dip(58.2) && dip(58.2) < dip(57), 'a longer element tunes lower');
+});
+test('slot: the satellite dish slot of QST March 2016 (39 in saw cut, fed 4.5 in from the end)', () => {
+  const IN = 0.0254, m = { t: 'slot', feed: 4.5 / 39, aw: 0.0625 * IN / 4 }, swr = z => { const g = Math.sqrt(((z.R - 50) ** 2 + z.X ** 2) / ((z.R + 50) ** 2 + z.X ** 2)); return (1 + g) / (1 - g); };
+  for (const f of [144.5, 146, 148]) assert.ok(swr(M.antennaZ(m, f, 39 * IN, 0.001)) < 1.5, `under 1.5 : 1 at ${f} MHz`);      // measured: under 1.5 : 1 from 144 to 148
+  const mid = M.antennaZ({ t: 'slot', feed: 0.5, aw: 0.0625 * IN / 4 }, 146.7, 39 * IN, 0.001);
+  assert.ok(mid.R > 440 && mid.R < 600, `about 500 ohms across the middle: ${mid.R}`);
+  near(M.antennaZ({ t: 'slot', feed: 0.5 }, 146, 39 * IN, 0.001).R, M.antennaZ({ t: 'slot', feed: 0.5, aw: 0.001 }, 146, 39 * IN, 0.005).R, 1e-9);   // the width, when given, replaces the wire
+});
 console.log(`\n${n} tests passed`);

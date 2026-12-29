@@ -1150,7 +1150,7 @@ say At 1 ft up (0.00 wavelengths on this band), the strongest signal leaves almo
 bands 160 m (the band you are on)20 m: 64° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
 ant 0.300 wavelengths. Resonant at about 155.30 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 77.65 ft; the wire wound into the coils is not counted.
-q Coils: about 32.5 µH each, chosen to tune 155.30 ft on 1.9 MHz. The coils add 3.87 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 84% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 32.5 µH each, chosen to tune 155.30 ft on 1.9 MHz. The coils add 3.87 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 84% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 24 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.887 MHz to 1.914 MHz, which is 27 kHz wide.
 nums 24.3 + j4.9 Ω | R + 407 nH coil | 2.08 : 1 | 2.08 : 1 | 0.351 ∠ 166° | 9.1 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1163,7 +1163,7 @@ say At 1 ft up (0.01 wavelengths on this band), the strongest signal leaves almo
 bands 40 m (the band you are on)20 m: straight up2 m: 35° upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
 ant 0.300 wavelengths. Resonant at about 41.27 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 20.63 ft; the wire wound into the coils is not counted.
-q Coils: about 7.34 µH each, chosen to tune 41.27 ft on 7.15 MHz. The coils add 3.3 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 86% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 7.34 µH each, chosen to tune 41.27 ft on 7.15 MHz. The coils add 3.3 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 86% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 23.4 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 7.09 MHz to 7.21 MHz, which is 117 kHz wide.
 nums 28.0 + j18.9 Ω | R + 422 nH coil | 2.13 : 1 | 2.13 : 1 | 0.362 ∠ 126° | 8.8 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1176,7 +1176,7 @@ say At 1 ft up (0.01 wavelengths on this band), the strongest signal leaves almo
 bands 20 m (the band you are on)2 m: 49° upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
 ant 0.300 wavelengths. Resonant at about 20.78 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 10.39 ft; the wire wound into the coils is not counted.
-q Coils: about 3.36 µH each, chosen to tune 20.78 ft on 14.2 MHz. The coils add 3 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 87% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 3.36 µH each, chosen to tune 20.78 ft on 14.2 MHz. The coils add 3 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 87% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 23.1 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.08 MHz to 14.33 MHz, which is 252 kHz wide.
 nums 47.6 + j38.5 Ω | R + 431 nH coil | 2.16 : 1 | 2.16 : 1 | 0.367 ∠ 72° | 8.7 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1189,7 +1189,7 @@ say At 1 ft up (0.03 wavelengths on this band), the strongest signal leaves almo
 bands 10 m (the band you are on)20 m: straight up2 m: 49° upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
 ant 0.300 wavelengths. Resonant at about 10.39 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 5.19 ft; the wire wound into the coils is not counted.
-q Coils: about 1.51 µH each, chosen to tune 10.39 ft on 28.4 MHz. The coils add 2.7 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 88% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 1.51 µH each, chosen to tune 10.39 ft on 28.4 MHz. The coils add 2.7 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 88% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 22.8 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 28.40 MHz. Under 2 : 1 from 28.13 MHz to 28.68 MHz, which is 551 kHz wide.
 nums 80.4 − j40.9 Ω | R + 137 pF capacitor | 2.19 : 1 | 2.19 : 1 | 0.373 ∠ −36° | 8.6 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1202,7 +1202,7 @@ say At 1 ft up (0.05 wavelengths on this band), the strongest signal leaves almo
 bands 6 m (the band you are on)20 m: straight up2 m: straight upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
 ant 0.300 wavelengths. Resonant at about 5.89 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 35.34 in; the wire wound into the coils is not counted.
-q Coils: about 778 nH each, chosen to tune 5.89 ft on 50.1 MHz. The coils add 2.45 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 89% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 778 nH each, chosen to tune 5.89 ft on 50.1 MHz. The coils add 2.45 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 89% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 22.6 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 50.10 MHz. Under 2 : 1 from 49.58 MHz to 50.64 MHz, which is 1.06 MHz wide.
 nums 23.2 + j7.3 Ω | R + 23.3 nH coil | 2.21 : 1 | 2.21 : 1 | 0.378 ∠ 159° | 8.5 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1215,7 +1215,7 @@ say At 1 ft up (0.15 wavelengths on this band), the strongest signal leaves almo
 bands 2 m (the band you are on)20 m: straight upEach outline is scaled to its own strongest direction.
 caps strongest at 89° above the horizon. Camera: the angle the top view shows, 89°. | at 89° up (the strongest angle), strongest much the same in every direction
 ant 0.300 wavelengths. Resonant at about 24.25 in (61.6 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 12.13 in; the wire wound into the coils is not counted.
-q Coils: about 216 nH each, chosen to tune 24.25 in (61.6 cm) on 146 MHz. The coils add 1.98 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 91% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 216 nH each, chosen to tune 24.25 in (61.6 cm) on 146 MHz. The coils add 1.98 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 91% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 22.1 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 144.19 MHz to 147.88 MHz, which is 3.69 MHz wide.
 nums 23.4 + j10.8 Ω | R + 11.7 nH coil | 2.26 : 1 | 2.26 : 1 | 0.387 ∠ 150° | 8.3 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1228,7 +1228,7 @@ say At 1 ft up (0.45 wavelengths on this band), the strongest signal leaves at 3
 bands 70 cm (the band you are on)20 m: straight up2 m: straight upEach outline is scaled to its own strongest direction.
 caps strongest at 34° above the horizon. Camera: the angle the top view shows, 34°. | at 34° up (the strongest angle), strongest at right angles to the wire
 ant 0.300 wavelengths. Resonant at about 7.94 in (20.2 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 3.97 in; the wire wound into the coils is not counted.
-q Coils: about 53.3 nH each, chosen to tune 7.94 in (20.2 cm) on 446 MHz. The coils add 1.49 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 93% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 53.3 nH each, chosen to tune 7.94 in (20.2 cm) on 446 MHz. The coils add 1.49 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 93% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 21.6 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 446.00 MHz. Under 2 : 1 from 438.98 MHz to 453.37 MHz, which is 14.39 MHz wide.
 nums 92.3 + j40.6 Ω | R + 14.5 nH coil | 2.31 : 1 | 2.31 : 1 | 0.396 ∠ 28° | 8.0 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1241,7 +1241,7 @@ say At 1 ft up (1.30 wavelengths on this band), the strongest signal leaves at 1
 bands 23 cm (the band you are on)20 m: straight up2 m: straight upEach outline is scaled to its own strongest direction.
 caps strongest at 11° above the horizon. Camera: the angle the top view shows, 11°. | at 11° up (the strongest angle), strongest at right angles to the wire
 ant 0.300 wavelengths. Resonant at about 2.73 in (6.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whole antenna, tip to tip, with the coils in place. Each leg is 1.37 in; the wire wound into the coils is not counted.
-q Coils: about 12.6 nH each, chosen to tune 2.73 in (6.9 cm) on 1296 MHz. The coils add 1.03 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 95% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coils: about 12.6 nH each, chosen to tune 2.73 in (6.9 cm) on 1296 MHz. The coils add 1.03 Ω of loss, against 20.1 Ω of useful (radiation) resistance. About 95% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 21.2 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 1296.00 MHz. Under 2 : 1 from 1268.08 MHz to 1325.89 MHz, which is 57.82 MHz wide.
 nums 73.0 + j48.4 Ω | R + 5.94 nH coil | 2.36 : 1 | 2.36 : 1 | 0.405 ∠ 43° | 7.8 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1670,7 +1670,7 @@ say A 31.06 ft vertical standing on the ground sends the same signal in every co
 bands 160 m (the band you are on)20 m: toward the horizon2 m: 61° upEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.060 wavelengths. Resonant at about 31.06 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 103 µH, chosen to tune 31.06 ft on 1.9 MHz. The coil adds 6.17 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 8.2% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 103 µH, chosen to tune 31.06 ft on 1.9 MHz. The coil adds 6.17 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 8.2% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 17.6 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.891 MHz to 1.909 MHz, which is 18 kHz wide.
 nums 17.9 + j5.5 Ω | R + 464 nH coil | 2.84 : 1 | 2.84 : 1 | 0.479 ∠ 166° | 6.4 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1683,7 +1683,7 @@ say A 8.25 ft vertical standing on the ground sends the same signal in every com
 bands 40 m (the band you are on)20 m: toward the horizon2 m: 59° upEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.060 wavelengths. Resonant at about 8.25 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 23 µH, chosen to tune 8.25 ft on 7.15 MHz. The coil adds 5.16 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 8.7% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 23 µH, chosen to tune 8.25 ft on 7.15 MHz. The coil adds 5.16 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 8.7% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 16.6 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 7.11 MHz to 7.19 MHz, which is 77 kHz wide.
 nums 20.4 + j22.2 Ω | R + 494 nH coil | 3.01 : 1 | 3.01 : 1 | 0.501 ∠ 126° | 6.0 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1696,7 +1696,7 @@ say A 4.16 ft vertical standing on the ground sends the same signal in every com
 bands 20 m (the band you are on)2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.060 wavelengths. Resonant at about 4.16 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 10.4 µH, chosen to tune 4.16 ft on 14.2 MHz. The coil adds 4.64 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 9.0% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 10.4 µH, chosen to tune 4.16 ft on 14.2 MHz. The coil adds 4.64 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 9.0% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 16.1 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.12 MHz to 14.28 MHz, which is 165 kHz wide.
 nums 38.9 + j51.6 Ω | R + 578 nH coil | 3.11 : 1 | 3.11 : 1 | 0.513 ∠ 72° | 5.8 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1709,7 +1709,7 @@ say A 24.94 in vertical standing on the ground sends the same signal in every co
 bands 10 m (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.060 wavelengths. Resonant at about 24.94 in (63.3 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 4.61 µH, chosen to tune 24.94 in (63.3 cm) on 28.4 MHz. The coil adds 4.12 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 9.3% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 4.61 µH, chosen to tune 24.94 in (63.3 cm) on 28.4 MHz. The coil adds 4.12 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 9.3% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 15.6 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 28.40 MHz. Under 2 : 1 from 28.22 MHz to 28.58 MHz, which is 360 kHz wide.
 nums 85.0 − j72.5 Ω | R + 77.3 pF capacitor | 3.21 : 1 | 3.21 : 1 | 0.525 ∠ −36° | 5.6 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1722,7 +1722,7 @@ say A 14.14 in vertical standing on the ground sends the same signal in every co
 bands 6 m (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.060 wavelengths. Resonant at about 14.14 in (35.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 2.34 µH, chosen to tune 14.14 in (35.9 cm) on 50.1 MHz. The coil adds 3.69 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 10% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 2.34 µH, chosen to tune 14.14 in (35.9 cm) on 50.1 MHz. The coil adds 3.69 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 10% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 15.1 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 50.10 MHz. Under 2 : 1 from 49.76 MHz to 50.45 MHz, which is 689 kHz wide.
 nums 15.6 + j8.4 Ω | R + 26.7 nH coil | 3.30 : 1 | 3.30 : 1 | 0.535 ∠ 159° | 5.4 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1735,7 +1735,7 @@ say A 4.85 in vertical standing on the ground sends the same signal in every com
 bands 2 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.060 wavelengths. Resonant at about 4.85 in (12.3 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 627 nH, chosen to tune 4.85 in (12.3 cm) on 146 MHz. The coil adds 2.88 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 10% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 627 nH, chosen to tune 4.85 in (12.3 cm) on 146 MHz. The coil adds 2.88 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 10% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 14.3 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 144.79 MHz to 147.22 MHz, which is 2.43 MHz wide.
 nums 15.3 + j12.4 Ω | R + 13.5 nH coil | 3.49 : 1 | 3.49 : 1 | 0.555 ∠ 150° | 5.1 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1748,7 +1748,7 @@ say A 1.59 in vertical standing on the ground sends the same signal in every com
 bands 70 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.060 wavelengths. Resonant at about 1.59 in (4.0 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 145 nH, chosen to tune 1.59 in (4.0 cm) on 446 MHz. The coil adds 2.03 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 11% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 145 nH, chosen to tune 1.59 in (4.0 cm) on 446 MHz. The coil adds 2.03 Ω of loss and the ground 10 Ω, against 1.45 Ω of useful (radiation) resistance. About 11% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep Shown as if a transformer or matching section at the feed point matched the antenna's 13.5 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 446.00 MHz. Under 2 : 1 from 441.09 MHz to 450.99 MHz, which is 9.90 MHz wide.
 nums 106.5 + j85.7 Ω | R + 30.6 nH coil | 3.71 : 1 | 3.71 : 1 | 0.575 ∠ 28° | 4.8 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -1761,7 +1761,7 @@ say A 0.79 in vertical standing on the ground sends the same signal in every com
 bands 23 cm (the band you are on)2 m: toward the horizonEach outline is scaled to its own strongest direction. Not drawn: 20 m (this antenna is not modelled at this length there).
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
 ant 0.086 wavelengths. The loading coil was chosen to tune 0.55 in (1.4 cm) on 1296 MHz, so here the antenna is far from resonance. This is a single-band antenna type: the other selected bands are there for comparison. | The whip from its base to its tip, with the coil in place. The wire wound into the coil is not counted.
-q Coil: about 30 nH, chosen to tune 0.55 in (1.4 cm) on 1296 MHz. The coil adds 1.22 Ω of loss and the ground 10 Ω, against 3.07 Ω of useful (radiation) resistance. About 21% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+q Coil: about 30 nH, chosen to tune 0.55 in (1.4 cm) on 1296 MHz. The coil adds 1.22 Ω of loss and the ground 10 Ω, against 3.07 Ω of useful (radiation) resistance. About 21% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 sweep There is no resonance in this window to match, so this is shown as connected. Lowest SWR at the radio is 4.54 : 1 at 1231.20 MHz. It never gets under 2 : 1 in this window.
 nums 36.7 − j97.7 Ω | R + 1.26 pF capacitor | 7.16 : 1 | 7.16 : 1 | 0.755 ∠ −49° | 2.4 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
@@ -2286,625 +2286,833 @@ sweep This window is zoomed in ten times (±0.5%) because a magnetic loop tunes 
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
+## J-pole, copper pipe @ 1.9 MHz
+Z 50.1107 -0.00467900 ok=true len=113.290
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 248.4 ft up (0.48 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 160 m (the band you are on)20 m: 57° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 371.22 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 123.21 ft is one side of the matching stub, and the 248.48 ft above that is the half wave that radiates. The short element is 123.21 ft long, and the coax connects 18.58 ft up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.848 MHz to 1.955 MHz, which is 106 kHz wide.
+nums 50.1 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −17° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole, copper pipe @ 7.15 MHz
+Z 50.1107 -0.00467900 ok=true len=30.1050
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 66.7 ft up (0.49 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 40 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 98.65 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 32.74 ft is one side of the matching stub, and the 66.03 ft above that is the half wave that radiates. The short element is 32.74 ft long, and the coax connects 4.94 ft up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 6.96 MHz to 7.36 MHz, which is 401 kHz wide.
+nums 50.1 − j0.1 Ω | R + 240 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −57° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole, copper pipe @ 14.2 MHz
+Z 50.1107 -0.00467900 ok=true len=15.1585
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.3 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 34.1 ft up (0.49 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 20 m (the band you are on) Not drawn: 2 m (this antenna is not modelled at this length there).
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 49.67 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 16.49 ft is one side of the matching stub, and the 33.25 ft above that is the half wave that radiates. The short element is 16.49 ft long, and the coax connects 29.84 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 13.81 MHz to 14.61 MHz, which is 795 kHz wide.
+nums 50.0 − j0.1 Ω | R + 108 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −110° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole, copper pipe @ 28.4 MHz
+Z 50.1107 -0.00467900 ok=true len=7.57926
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 17.5 ft up (0.51 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 10 m (the band you are on)20 m: toward the horizon2 m: 51° upEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 24.84 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 8.24 ft is one side of the matching stub, and the 16.62 ft above that is the half wave that radiates. The short element is 8.24 ft long, and the coax connects 14.92 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 28.40 MHz. Under 2 : 1 from 27.63 MHz to 29.22 MHz, which is 1.59 MHz wide.
+nums 49.9 + j0.1 Ω | R + 0.385 nH coil | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ 142° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole, copper pipe @ 50.1 MHz
+Z 50.1107 -0.00467900 ok=true len=4.29643
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 10.4 ft up (0.53 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 6 m (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 14.08 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 4.67 ft is one side of the matching stub, and the 9.42 ft above that is the half wave that radiates. The short element is 4.67 ft long, and the coax connects 8.46 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 50.10 MHz. Under 2 : 1 from 48.74 MHz to 51.55 MHz, which is 2.81 MHz wide.
+nums 50.1 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −23° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole, copper pipe @ 146 MHz
+Z 50.1107 -0.00467900 ok=true len=1.47432
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.2 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 4.2 ft up (0.62 wavelengths on this band). Being this high splits the signal into about 2 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 2 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 4.83 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 19.24 in is one side of the matching stub, and the 3.23 ft above that is the half wave that radiates. The short element is 19.24 in long, and the coax connects 2.90 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 142.04 MHz to 150.22 MHz, which is 8.18 MHz wide.
+nums 50.1 − j0.1 Ω | R + 18.1 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −33° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole, copper pipe @ 446 MHz
+Z 50.1107 -0.00467900 ok=true len=0.482626
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.2 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 2 ft up (0.92 wavelengths on this band). Being this high splits the signal into about 3 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 70 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 18.98 in (48.2 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 6.30 in is one side of the matching stub, and the 12.70 in above that is the half wave that radiates. The short element is 6.30 in long, and the coax connects 0.95 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 446.00 MHz. Under 2 : 1 from 433.91 MHz to 458.89 MHz, which is 24.98 MHz wide.
+nums 49.9 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −155° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole, copper pipe @ 1296 MHz
+Z 50.1107 -0.00467900 ok=true len=0.166089
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.3 ft up (1.77 wavelengths on this band). Being this high splits the signal into about 5 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 23 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.718 wavelengths. Resonant at about 6.53 in (16.6 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 2.17 in is one side of the matching stub, and the 4.37 in above that is the half wave that radiates. The short element is 2.17 in long, and the coax connects 0.33 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 1296.00 MHz. Under 2 : 1 from 1260.86 MHz to 1333.46 MHz, which is 72.60 MHz wide.
+nums 49.9 − j0.1 Ω | R + 1.71 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ −139° | 59.1 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 1.9 MHz
+Z 50.1731 0.0196009 ok=true len=104.927
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 226.7 ft up (0.44 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 160 m (the band you are on)20 m: 66° upEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 343.50 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 107.16 ft is one side of the matching stub, and the 237.09 ft above that is the half wave that radiates. The short element is 107.16 ft long, and the coax connects 9.21 ft up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.873 MHz to 1.928 MHz, which is 56 kHz wide.
+nums 50.2 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −8° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 7.15 MHz
+Z 50.1731 0.0196009 ok=true len=27.8828
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.3 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 61 ft up (0.44 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 40 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction. Not drawn: 2 m (this antenna is not modelled at this length there).
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 91.28 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 28.48 ft is one side of the matching stub, and the 63.00 ft above that is the half wave that radiates. The short element is 28.48 ft long, and the coax connects 29.38 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 7.05 MHz to 7.26 MHz, which is 209 kHz wide.
+nums 50.1 − j0.1 Ω | R + 172 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −48° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 14.2 MHz
+Z 50.1731 0.0196009 ok=true len=14.0396
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 31.2 ft up (0.45 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 20 m (the band you are on) Not drawn: 2 m (this antenna is not modelled at this length there).
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 45.96 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 14.34 ft is one side of the matching stub, and the 31.72 ft above that is the half wave that radiates. The short element is 14.34 ft long, and the coax connects 14.80 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.00 MHz to 14.41 MHz, which is 416 kHz wide.
+nums 50.0 − j0.2 Ω | R + 65.8 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −102° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 28.4 MHz
+Z 50.1731 0.0196009 ok=true len=7.01979
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 16.1 ft up (0.46 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 10 m (the band you are on)20 m: toward the horizon2 m: 25° upEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 22.98 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 7.17 ft is one side of the matching stub, and the 15.86 ft above that is the half wave that radiates. The short element is 7.17 ft long, and the coax connects 7.40 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 28.40 MHz. Under 2 : 1 from 27.99 MHz to 28.82 MHz, which is 831 kHz wide.
+nums 49.8 + j0.1 Ω | R + 0.479 nH coil | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ 150° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 50.1 MHz
+Z 50.1731 0.0196009 ok=true len=3.97928
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.4 dBi (6.2 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles. This close to the ground, real soil soaks up a good part of the power, so expect several dB less.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 9.5 ft up (0.49 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 6 m (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 13.03 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 4.06 ft is one side of the matching stub, and the 8.99 ft above that is the half wave that radiates. The short element is 4.06 ft long, and the coax connects 4.19 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 50.10 MHz. Under 2 : 1 from 49.38 MHz to 50.85 MHz, which is 1.47 MHz wide.
+nums 50.2 − j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −15° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 146 MHz
+Z 50.1731 0.0196009 ok=true len=1.36549
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.2 dBi (6.1 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 3.9 ft up (0.58 wavelengths on this band). This low it behaves much like a vertical standing on the ground. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 2 m (the band you are on)20 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 4.47 ft. You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 16.73 in is one side of the matching stub, and the 3.09 ft above that is the half wave that radiates. The short element is 16.73 in long, and the coax connects 1.44 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Under 2 : 1 from 143.90 MHz to 148.18 MHz, which is 4.27 MHz wide.
+nums 50.2 − j0.1 Ω | R + 15.4 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −24° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 446 MHz
+Z 50.1731 0.0196009 ok=true len=0.447000
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.9 ft up (0.88 wavelengths on this band). Being this high splits the signal into about 3 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 70 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 17.56 in (44.6 cm). You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 5.48 in is one side of the matching stub, and the 12.12 in above that is the half wave that radiates. The short element is 5.48 in long, and the coax connects 0.47 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 446.00 MHz. Under 2 : 1 from 439.60 MHz to 452.65 MHz, which is 13.05 MHz wide.
+nums 49.9 − j0.1 Ω | R + 3.65 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −146° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## J-pole from 450 Ω ladder line (roll-up) @ 1296 MHz
+Z 50.1731 0.0196009 ok=true len=0.153829
+swr 1.00 : 1 | fix Done | pat all round
+gain Gain: about 8.1 dBi (5.9 dBd) over perfect ground, 2.1 dBi in free space. Real ground gives a few dB less at low angles.
+say A J-pole with its bottom 1 ft up sends the same signal in every compass direction, strongest toward the horizon. Only the part above the stub radiates; its middle is 1.3 ft up (1.73 wavelengths on this band). Being this high splits the signal into about 4 layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon. Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.
+bands 23 cm (the band you are on)20 m: toward the horizon2 m: toward the horizonEach outline is scaled to its own strongest direction.
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up: the same in every direction
+ant 0.665 wavelengths. Resonant at about 6.04 in (15.3 cm). You are 0.2% too long. This is a single-band antenna type: the other selected bands are there for comparison. | The long element, from the shorted bottom of the J to the top. Its lowest 1.89 in is one side of the matching stub, and the 4.17 in above that is the half wave that radiates. The short element is 1.89 in long, and the coax connects 0.16 in up from the bottom: centre wire to one element, braid to the other.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 1296.00 MHz. Under 2 : 1 from 1277.40 MHz to 1315.33 MHz, which is 37.93 MHz wide.
+nums 49.9 − j0.1 Ω | R + 930 pF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −130° | 55.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
 ## Slot antenna, fed at the centre @ 1.9 MHz
-Z 525.888 9.36451e-13 ok=true len=76.7348
-swr 10.52 : 1 | fix Resonant | pat both faces
+Z 517.345 -2.01259e-12 ok=true len=77.1720
+swr 10.35 : 1 | fix Resonant | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.486 wavelengths. Resonant at about 251.75 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.489 wavelengths. Resonant at about 253.19 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (258.83 ft by 388.25 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 9.22 : 1 at 1.995 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 192.3 − j250.1 Ω | R + 335 pF capacitor | 10.52 : 1 | 10.52 : 1 | 0.826 ∠ −14° | 1.7 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 9.12 : 1 at 1.995 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 193.2 − j247.1 Ω | R + 339 pF capacitor | 10.35 : 1 | 10.35 : 1 | 0.824 ∠ −14° | 1.7 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 7.15 MHz
-Z 534.160 1.55777e-12 ok=true len=20.2805
-swr 10.68 : 1 | fix Resonant | pat both faces
+Z 522.289 -1.02600e-13 ok=true len=20.4398
+swr 10.45 : 1 | fix Resonant | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.484 wavelengths. Resonant at about 66.54 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.487 wavelengths. Resonant at about 67.06 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (68.78 ft by 103.17 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 9.34 : 1 at 7.51 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 21.7 − j93.4 Ω | R + 238 pF capacitor | 10.68 : 1 | 10.68 : 1 | 0.829 ∠ −54° | 1.6 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 9.17 : 1 at 7.51 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 22.2 − j93.2 Ω | R + 239 pF capacitor | 10.45 : 1 | 10.45 : 1 | 0.825 ∠ −54° | 1.7 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 14.2 MHz
-Z 539.930 7.68827e-13 ok=true len=10.1733
-swr 10.80 : 1 | fix Resonant | pat both faces
+Z 525.499 0.00000 ok=true len=10.2700
+swr 10.51 : 1 | fix Resonant | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.482 wavelengths. Resonant at about 33.38 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.486 wavelengths. Resonant at about 33.69 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (34.63 ft by 51.95 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 9.43 : 1 at 14.91 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 7.0 − j35.9 Ω | R + 313 pF capacitor | 10.80 : 1 | 10.80 : 1 | 0.830 ∠ −108° | 1.6 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 9.21 : 1 at 14.91 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 7.2 − j35.8 Ω | R + 313 pF capacitor | 10.51 : 1 | 10.51 : 1 | 0.826 ∠ −108° | 1.7 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 28.4 MHz
-Z 547.342 3.38898e-13 ok=true len=5.06240
-swr 10.95 : 1 | fix Resonant | pat both faces
+Z 529.362 5.27309e-14 ok=true len=5.12192
+swr 10.59 : 1 | fix Resonant | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.480 wavelengths. Resonant at about 16.61 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.485 wavelengths. Resonant at about 16.80 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (17.32 ft by 25.97 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 9.55 : 1 at 29.82 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 5.0 + j16.1 Ω | R + 90.2 nH coil | 10.95 : 1 | 10.95 : 1 | 0.833 ∠ 144° | 1.6 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 9.27 : 1 at 29.82 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 5.2 + j16.1 Ω | R + 90.1 nH coil | 10.59 : 1 | 10.59 : 1 | 0.827 ∠ 144° | 1.6 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 50.1 MHz
-Z 555.115 7.56035e-13 ok=true len=2.85549
-swr 11.10 : 1 | fix Resonant | pat both faces
+Z 533.127 1.55159e-12 ok=true len=2.89627
+swr 10.66 : 1 | fix Resonant | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.477 wavelengths. Resonant at about 9.37 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.484 wavelengths. Resonant at about 9.50 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (9.82 ft by 14.72 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 9.68 : 1 at 52.61 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 109.4 − j216.2 Ω | R + 14.7 pF capacitor | 11.10 : 1 | 11.10 : 1 | 0.835 ∠ −21° | 1.6 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 9.32 : 1 at 52.61 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 112.1 − j212.6 Ω | R + 14.9 pF capacitor | 10.66 : 1 | 10.66 : 1 | 0.829 ∠ −21° | 1.6 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the antenna side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 146 MHz
-Z 576.834 -3.78002e-13 ok=true len=0.966623
-swr 11.54 : 1 | fix Resonant | pat both faces
+Z 542.317 -5.54178e-13 ok=true len=0.987934
+swr 10.85 : 1 | fix Resonant | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.471 wavelengths. Resonant at about 3.17 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.481 wavelengths. Resonant at about 3.24 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (3.37 ft by 5.05 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 10.06 : 1 at 153.30 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 57.1 − j165.7 Ω | R + 6.58 pF capacitor | 11.54 : 1 | 11.54 : 1 | 0.840 ∠ −30° | 1.5 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 9.47 : 1 at 153.30 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 60.1 − j163.5 Ω | R + 6.67 pF capacitor | 10.85 : 1 | 10.85 : 1 | 0.831 ∠ −30° | 1.6 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 446 MHz
-Z 621.899 7.38545e-14 ok=true len=0.307992
-swr 12.44 : 1 | fix Resonant | pat both faces
-gain Gain: about 4.1 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
+Z 556.677 -1.16993e-12 ok=true len=0.320444
+swr 11.13 : 1 | fix Resonant | pat both faces
+gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.458 wavelengths. Resonant at about 12.13 in (30.8 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.477 wavelengths. Resonant at about 12.62 in (32.0 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (13.23 in by 19.85 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 10.86 : 1 at 468.30 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 4.3 − j12.3 Ω | R + 28.9 pF capacitor | 12.44 : 1 | 12.44 : 1 | 0.851 ∠ −152° | 1.4 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 9.71 : 1 at 468.30 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 4.8 − j12.3 Ω | R + 29 pF capacitor | 11.13 : 1 | 11.13 : 1 | 0.835 ∠ −152° | 1.6 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed at the centre @ 1296 MHz
-Z 757.247 0.00000 ok=true len=0.0985523
-swr 15.14 : 1 | fix Resonant | pat both faces
-gain Gain: about 4.1 dBi (1.9 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
+Z 579.483 8.90512e-13 ok=true len=0.108717
+swr 11.59 : 1 | fix Resonant | pat both faces
+gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it in the middle. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 13.30 : 1 at 1360.80 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
-nums 3.8 − j19.6 Ω | R + 6.25 pF capacitor | 15.14 : 1 | 15.14 : 1 | 0.876 ∠ −137° | 1.1 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 10.10 : 1 at 1360.80 MHz. It never gets under 2 : 1 in this window. Switch to "Matched at the dip" to see how wide the dip would be with the right match at the feed point.
+nums 5.0 − j19.6 Ω | R + 6.27 pF capacitor | 11.59 : 1 | 11.59 : 1 | 0.841 ∠ −137° | 1.5 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Slot antenna, fed near one end @ 1.9 MHz
-Z 50.2179 8.94231e-14 ok=true len=76.7348
+Z 49.4021 -1.92186e-13 ok=true len=77.1720
+swr 1.01 : 1 | fix Done | pat both faces
+gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
+say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
+bands 
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
+ant 0.489 wavelengths. Resonant at about 253.19 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 25.32 ft from one end. The sheet should be at least half a wavelength by three quarters (258.83 ft by 388.25 ft); smaller ones have been made to work.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.01 : 1 at 1.900 MHz. Under 2 : 1 from 1.854 MHz to 1.949 MHz, which is 96 kHz wide.
+nums 49.4 + j0.1 Ω | R + 12.4 nH coil | 1.01 : 1 | 1.01 : 1 | 0.006 ∠ 166° | 44.4 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Slot antenna, fed near one end @ 7.15 MHz
+Z 49.8741 -9.79742e-15 ok=true len=20.4398
 swr 1.00 : 1 | fix Done | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.486 wavelengths. Resonant at about 251.75 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.487 wavelengths. Resonant at about 67.06 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 6.71 ft from one end. The sheet should be at least half a wavelength by three quarters (68.78 ft by 103.17 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.00 : 1 at 1.900 MHz. Under 2 : 1 from 1.843 MHz to 1.962 MHz, which is 120 kHz wide.
-nums 50.2 − j0.1 Ω | R + 1.54 µF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −14° | 53.3 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.00 : 1 at 7.15 MHz. Under 2 : 1 from 6.95 MHz to 7.36 MHz, which is 412 kHz wide.
+nums 49.9 + j0.1 Ω | R + 2.28 nH coil | 1.00 : 1 | 1.00 : 1 | 0.001 ∠ 126° | 58.0 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
-## Slot antenna, fed near one end @ 7.15 MHz
-Z 51.0078 1.48753e-13 ok=true len=20.2805
+## Slot antenna, fed near one end @ 14.2 MHz
+Z 50.1807 0.00000 ok=true len=10.2700
+swr 1.00 : 1 | fix Done | pat both faces
+gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
+say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
+bands 
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
+ant 0.486 wavelengths. Resonant at about 33.69 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 3.37 ft from one end. The sheet should be at least half a wavelength by three quarters (34.63 ft by 51.95 ft); smaller ones have been made to work.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 13.78 MHz to 14.66 MHz, which is 885 kHz wide.
+nums 49.9 − j0.2 Ω | R + 65.4 nF capacitor | 1.00 : 1 | 1.00 : 1 | 0.002 ∠ −108° | 54.9 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Slot antenna, fed near one end @ 28.4 MHz
+Z 50.5496 5.03536e-15 ok=true len=5.12192
+swr 1.01 : 1 | fix Done | pat both faces
+gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
+say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
+bands 
+caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
+ant 0.485 wavelengths. Resonant at about 16.80 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 20.17 in from one end. The sheet should be at least half a wavelength by three quarters (17.32 ft by 25.97 ft); smaller ones have been made to work.
+q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
+sweep Lowest SWR at the radio is 1.01 : 1 at 28.40 MHz. Under 2 : 1 from 27.48 MHz to 29.41 MHz, which is 1.93 MHz wide.
+nums 49.6 + j0.3 Ω | R + 1.78 nH coil | 1.01 : 1 | 1.01 : 1 | 0.005 ∠ 144° | 45.2 dB | 0.00 dB (0% lost) | 100%
+tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
+
+## Slot antenna, fed near one end @ 50.1 MHz
+Z 50.9091 1.48163e-13 ok=true len=2.89627
 swr 1.02 : 1 | fix Done | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.484 wavelengths. Resonant at about 66.54 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.484 wavelengths. Resonant at about 9.50 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 11.40 in from one end. The sheet should be at least half a wavelength by three quarters (9.82 ft by 14.72 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.02 : 1 at 7.15 MHz. Under 2 : 1 from 6.90 MHz to 7.43 MHz, which is 534 kHz wide.
-nums 50.6 − j0.8 Ω | R + 27.1 nF capacitor | 1.02 : 1 | 1.02 : 1 | 0.010 ∠ −54° | 40.0 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.02 : 1 at 50.10 MHz. Under 2 : 1 from 48.36 MHz to 52.03 MHz, which is 3.67 MHz wide.
+nums 50.8 − j0.3 Ω | R + 9.66 nF capacitor | 1.02 : 1 | 1.02 : 1 | 0.009 ∠ −21° | 40.9 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
-## Slot antenna, fed near one end @ 14.2 MHz
-Z 51.5587 7.34165e-14 ok=true len=10.1733
-swr 1.03 : 1 | fix Done | pat both faces
+## Slot antenna, fed near one end @ 146 MHz
+Z 51.7867 -5.29193e-14 ok=true len=0.987934
+swr 1.04 : 1 | fix Done | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.482 wavelengths. Resonant at about 33.38 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.481 wavelengths. Resonant at about 3.24 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 3.89 in from one end. The sheet should be at least half a wavelength by three quarters (3.37 ft by 5.05 ft); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.03 : 1 at 14.21 MHz. Under 2 : 1 from 13.65 MHz to 14.82 MHz, which is 1.18 MHz wide.
-nums 49.5 − j1.4 Ω | R + 7.75 nF capacitor | 1.03 : 1 | 1.03 : 1 | 0.015 ∠ −108° | 36.3 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.04 : 1 at 146.07 MHz. Under 2 : 1 from 140.14 MHz to 152.70 MHz, which is 12.56 MHz wide.
+nums 51.5 − j0.9 Ω | R + 1.19 nF capacitor | 1.04 : 1 | 1.04 : 1 | 0.018 ∠ −30° | 35.1 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
-## Slot antenna, fed near one end @ 28.4 MHz
-Z 52.2665 3.23619e-14 ok=true len=5.06240
-swr 1.05 : 1 | fix Done | pat both faces
-gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
-say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
-bands 
-caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.480 wavelengths. Resonant at about 16.61 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
-q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.04 : 1 at 28.41 MHz. Under 2 : 1 from 27.18 MHz to 29.82 MHz, which is 2.64 MHz wide.
-nums 48.2 + j1.3 Ω | R + 7.04 nH coil | 1.05 : 1 | 1.05 : 1 | 0.022 ∠ 144° | 33.1 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
-
-## Slot antenna, fed near one end @ 50.1 MHz
-Z 53.0087 7.21950e-14 ok=true len=2.85549
+## Slot antenna, fed near one end @ 446 MHz
+Z 53.1579 -1.11719e-13 ok=true len=0.320444
 swr 1.06 : 1 | fix Done | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.477 wavelengths. Resonant at about 9.37 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.477 wavelengths. Resonant at about 12.62 in (32.0 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 1.26 in from one end. The sheet should be at least half a wavelength by three quarters (13.23 in by 19.85 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.06 : 1 at 50.15 MHz. Under 2 : 1 from 47.74 MHz; the rest is outside this window.
-nums 52.8 − j1.1 Ω | R + 2.87 nF capacitor | 1.06 : 1 | 1.06 : 1 | 0.029 ∠ −21° | 30.7 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.06 : 1 at 446.45 MHz. Under 2 : 1 from 424.59 MHz; the rest is outside this window.
+nums 47.3 − j1.4 Ω | R + 263 pF capacitor | 1.06 : 1 | 1.06 : 1 | 0.031 ∠ −152° | 30.3 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
-## Slot antenna, fed near one end @ 146 MHz
-Z 55.0828 -3.60959e-14 ok=true len=0.966623
-swr 1.10 : 1 | fix Done | pat both faces
+## Slot antenna, fed near one end @ 1296 MHz
+Z 55.3357 8.50364e-14 ok=true len=0.108717
+swr 1.11 : 1 | fix Done | pat both faces
 gain Gain: about 4.2 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
 say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
 bands 
 caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.471 wavelengths. Resonant at about 3.17 ft. You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.10 : 1 at 146.37 MHz. It stays under 2 : 1 across this whole window.
-nums 54.3 − j2.7 Ω | R + 409 pF capacitor | 1.10 : 1 | 1.10 : 1 | 0.048 ∠ −30° | 26.3 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
-
-## Slot antenna, fed near one end @ 446 MHz
-Z 59.3860 7.05248e-15 ok=true len=0.307992
-swr 1.19 : 1 | fix Done | pat both faces
-gain Gain: about 4.1 dBi (2.0 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
-say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
-bands 
-caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.458 wavelengths. Resonant at about 12.13 in (30.8 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
-q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.17 : 1 at 449.57 MHz. It stays under 2 : 1 across this whole window.
-nums 42.8 − j3.5 Ω | R + 103 pF capacitor | 1.19 : 1 | 1.19 : 1 | 0.086 ∠ −152° | 21.3 dB | 0.00 dB (0% lost) | 100%
-tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
-
-## Slot antenna, fed near one end @ 1296 MHz
-Z 72.3107 0.00000 ok=true len=0.0985523
-swr 1.45 : 1 | fix Done | pat both faces
-gain Gain: about 4.1 dBi (1.9 dBd) in free space. Rough figure: it follows the settings under "2. Antenna", not a particular real antenna.
-say An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.
-bands 
-caps strongest toward the horizon. Camera: the angle the top view shows, 0°. | at 0° up (the strongest angle), strongest straight out from both faces of the sheet
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
-q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
-sweep Lowest SWR at the radio is 1.36 : 1 at 1353.02 MHz. It stays under 2 : 1 across this whole window.
-nums 37.2 − j9.6 Ω | R + 12.8 pF capacitor | 1.45 : 1 | 1.45 : 1 | 0.182 ∠ −137° | 14.8 dB | 0.00 dB (0% lost) | 100%
+sweep Lowest SWR at the radio is 1.10 : 1 at 1299.24 MHz. It stays under 2 : 1 across this whole window.
+nums 46.3 − j3.2 Ω | R + 38.2 pF capacitor | 1.11 : 1 | 1.11 : 1 | 0.051 ∠ −137° | 25.9 dB | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 1.9 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 7.15 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 14.2 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 28.4 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 50.1 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 146 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 446 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Perfect match @ 1296 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 1.9 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 7.15 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 14.2 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 28.4 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 50.1 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 146 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 446 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## 50 Ω dummy load @ 1296 MHz
-Z 50.0000 0.00000 ok=true len=0.0985523
+Z 50.0000 0.00000 ok=true len=0.108717
 swr 1.00 : 1 | fix Done | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 50.0 + j0.0 Ω | pure resistance | 1.00 : 1 | 1.00 : 1 | 0.000 ∠ 0° | ∞ (no reflection) | 0.00 dB (0% lost) | 100%
 tuner not needed | The SWR is already low enough for any radio. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Shorted end @ 1.9 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 + j6.3 Ω | R + 531 nH coil | ∞ | ∞ | 1.000 ∠ 166° | -0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Shorted end @ 7.15 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 + j25.7 Ω | R + 572 nH coil | ∞ | ∞ | 1.000 ∠ 126° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Shorted end @ 14.2 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 + j68.8 Ω | R + 771 nH coil | ∞ | ∞ | 1.000 ∠ 72° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Shorted end @ 28.4 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums −0.0 − j153.9 Ω | R + 36.4 pF capacitor | ∞ | ∞ | 1.000 ∠ −36° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Shorted end @ 50.1 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums −0.0 + j9.3 Ω | R + 29.5 nH coil | ∞ | ∞ | 1.000 ∠ 159° | -0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Shorted end @ 146 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 + j13.6 Ω | R + 14.8 nH coil | ∞ | ∞ | 1.000 ∠ 150° | -0.0 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Shorted end @ 446 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums −0.0 + j201.4 Ω | R + 71.9 nH coil | ∞ | ∞ | 1.000 ∠ 28° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Shorted end @ 1296 MHz
-Z 0.00000 0.00000 ok=true len=0.0985523
+Z 0.00000 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 + j126.6 Ω | R + 15.5 nH coil | ∞ | ∞ | 1.000 ∠ 43° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Open end @ 1.9 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.2 − j394.4 Ω | R + 212 pF capacitor | ∞ | ∞ | 1.000 ∠ −14° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Open end @ 7.15 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 − j97.3 Ω | R + 229 pF capacitor | ∞ | ∞ | 1.000 ∠ −54° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Open end @ 14.2 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 − j36.3 Ω | R + 309 pF capacitor | ∞ | ∞ | 1.000 ∠ −108° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Open end @ 28.4 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 + j16.2 Ω | R + 91 nH coil | ∞ | ∞ | 1.000 ∠ 144° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner cannot match | Nothing here is absorbing power, so a tuner has nothing to match.
 
 ## Open end @ 50.1 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.1 − j269.2 Ω | R + 11.8 pF capacitor | ∞ | ∞ | 1.000 ∠ −21° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner SWR 1 : 1 at the radio | The coil goes in line and the capacitor goes across the radio side. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Open end @ 146 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 − j183.9 Ω | R + 5.93 pF capacitor | ∞ | ∞ | 1.000 ∠ −30° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Open end @ 446 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 − j12.4 Ω | R + 28.7 pF capacitor | ∞ | ∞ | 1.000 ∠ −152° | 0.0 dB | 0.00 dB (0% lost) | 100%
 tuner not on this band | On this band the match has to be made at the antenna: its length, or the matching section made for this type. Almost nothing is lost in this coax, so nearly all the power still reaches the antenna.
 
 ## Open end @ 1296 MHz
-Z 1.00000e+6 0.00000 ok=true len=0.0985523
+Z 1.00000e+6 0.00000 ok=true len=0.108717
 swr ∞ | fix No fix | pat n/a
 gain 
 say A pattern needs an antenna with a length. Pick an antenna type under "2. Antenna".
 bands 
 caps  | 
-ant 0.426 wavelengths. Resonant at about 3.88 in (9.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.
+ant 0.470 wavelengths. Resonant at about 4.28 in (10.9 cm). You are right on it. This is a single-band antenna type: the other selected bands are there for comparison. | The long dimension of the slot cut in the metal sheet. The coax connects across it 0.43 in from one end. The sheet should be at least half a wavelength by three quarters (4.55 in by 6.83 in); smaller ones have been made to work.
 q Ground loss adds 10 Ω to 3.07 Ω of useful (radiation) resistance, so about 23% of the power is radiated. Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.
 sweep A typed-in R and X stay the same at every frequency here, so this only shows what the coax does. Pick an antenna type with a length to see its SWR dip.
 nums 0.0 − j19.7 Ω | R + 6.22 pF capacitor | ∞ | ∞ | 1.000 ∠ −137° | 0.0 dB | 0.00 dB (0% lost) | 100%
@@ -2914,45 +3122,45 @@ tuner not on this band | On this band the match has to be made at the antenna: i
 live The classic starting formula is 468 ÷ MHz = total feet. For 14.2 MHz that is 32.96 ft tip to tip, or 16.48 ft for each leg.
 
 ## lesson dipole step 2: Cut it too long on purpose
-live Cut 34.61 ft of wire in total, 17.30 ft for each leg. On 14.2 MHz it reads X = 41.6 Ω and SWR 2.16 : 1.
+live Cut 34.61 ft of wire in total, 17.30 ft for each leg. On 14.2 MHz it reads X = 41.3 Ω and SWR 2.15 : 1.
 
 ## lesson dipole step 3: Find where it is really tuned
-live This wire's lowest SWR is at 13.672 MHz. That is 3.7% below your 14.2 MHz target, so it is too long.
+live This wire's lowest SWR is at 13.798 MHz. That is 2.8% below your 14.2 MHz target, so it is too long.
 
 ## lesson dipole step 4: Trim a little at a time
-live Now 34.61 ft total, 17.30 ft each leg. Lowest SWR is at 13.672 MHz, still below 14.2 MHz: about 15.5 in too long in total, so half of that off each end.
+live Now 34.61 ft total, 17.30 ft each leg. Lowest SWR is at 13.798 MHz, still below 14.2 MHz: about 11.75 in too long in total, so half of that off each end.
 
-act Trim 2 in off each end -> Now 34.27 ft total, 17.14 ft each leg. Lowest SWR is at 13.804 MHz, still below 14.2 MHz: about 11.5 in too long in total, so half of that off each end.
+act Trim 2 in off each end -> Now 34.27 ft total, 17.14 ft each leg. Lowest SWR is at 13.932 MHz, still below 14.2 MHz: about 7.75 in too long in total, so half of that off each end.
 
-act Trim 0.5 in off each end -> Now 34.19 ft total, 17.09 ft each leg. Lowest SWR is at 13.838 MHz, still below 14.2 MHz: about 10.5 in too long in total, so half of that off each end.
+act Trim 0.5 in off each end -> Now 34.19 ft total, 17.09 ft each leg. Lowest SWR is at 13.966 MHz, still below 14.2 MHz: about 6.75 in too long in total, so half of that off each end.
 
-act Add 0.5 in back on each end -> Now 34.27 ft total, 17.14 ft each leg. Lowest SWR is at 13.804 MHz, still below 14.2 MHz: about 11.5 in too long in total, so half of that off each end.
+act Add 0.5 in back on each end -> Now 34.27 ft total, 17.14 ft each leg. Lowest SWR is at 13.932 MHz, still below 14.2 MHz: about 7.75 in too long in total, so half of that off each end.
 
-act Use the shortcut formula -> Stop cutting. Now 33.32 ft total, 16.66 ft each leg. Lowest SWR is at 14.197 MHz, right on target, and the SWR there is 1.31 : 1.
+act Use the shortcut formula -> Stop cutting. Now 33.63 ft total, 16.81 ft each leg. Lowest SWR is at 14.199 MHz, right on target, and the SWR there is 1.34 : 1.
 
 ## lesson dipole step 5: Connect the coax and you are done
-live With this coax the radio would show SWR 1.31 : 1, which is matched.
+live With this coax the radio would show SWR 1.34 : 1, which is matched.
 
 ## lesson coil step 1: Pick the band for your whip
 live On 14.2 MHz a full-size quarter-wave whip would be 17.3 ft tall. A mobile whip is a fraction of that, which is why it needs a coil.
 
 ## lesson coil step 2: Set the whip length and choose the coil
-live A 4.16 ft whip on 14.2 MHz needs a coil of about 7.25 µH. With that coil in place it is tuned: the reactance is close to zero.
+live A 4.16 ft whip on 14.2 MHz needs a coil of about 10.4 µH. With that coil in place it is tuned: the reactance is close to zero.
 
-act Choose the coil for this length -> A 4.16 ft whip on 14.2 MHz needs a coil of about 7.25 µH. With that coil in place it is tuned: the reactance is close to zero.
+act Choose the coil for this length -> A 4.16 ft whip on 14.2 MHz needs a coil of about 10.4 µH. With that coil in place it is tuned: the reactance is close to zero.
 
-act Try a 4 ft whip -> A 4.00 ft whip on 14.2 MHz needs a coil of about 7.5 µH. With that coil in place it is tuned: the reactance is close to zero.
+act Try a 4 ft whip -> A 4.00 ft whip on 14.2 MHz needs a coil of about 10.8 µH. With that coil in place it is tuned: the reactance is close to zero.
 
-act Try an 8 ft whip -> A 8.00 ft whip on 14.2 MHz needs a coil of about 3.68 µH. With that coil in place it is tuned: the reactance is close to zero.
+act Try an 8 ft whip -> A 8.00 ft whip on 14.2 MHz needs a coil of about 5.09 µH. With that coil in place it is tuned: the reactance is close to zero.
 
 ## lesson coil step 3: See what the coil costs you
-live Coil: about 7.5 µH, chosen to tune 4.00 ft on 14.2 MHz. The coil adds 3.35 Ω of loss and the ground 10 Ω, against 1.34 Ω of useful (radiation) resistance. About 9.1% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.
+live Coil: about 10.8 µH, chosen to tune 4.00 ft on 14.2 MHz. The coil adds 4.81 Ω of loss and the ground 10 Ω, against 1.34 Ω of useful (radiation) resistance. About 8.3% of the power is radiated and the rest becomes heat. A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.
 
 ## lesson coil step 4: Check how narrow it is
-live Shown as if a transformer or matching section at the feed point matched the antenna's 14.7 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.10 MHz to 14.31 MHz, which is 210 kHz wide.
+live Shown as if a transformer or matching section at the feed point matched the antenna's 16.2 Ω to the 50 Ω line, which is how these are usually set up. Lowest SWR at the radio is 1.00 : 1 at 14.20 MHz. Under 2 : 1 from 14.12 MHz to 14.28 MHz, which is 160 kHz wide.
 
 ## lesson coil step 5: Wind the coil
-live For 7.5 µH: about 13 turns on a 2 in form at 10 turns per inch (1.3 in long), or 19 turns on a 1.5 in form (1.8 in long).
+live For 10.8 µH: about 17 turns on a 2 in form at 10 turns per inch (1.7 in long), or 25 turns on a 1.5 in form (2.4 in long).
 
 ## lesson efhw step 1: Pick the lowest band you want
 live On 14.2 MHz the wire is about 33.6 ft long.
@@ -3005,27 +3213,27 @@ act LMR-400 -> Coax loss: 0.03 dB (1% lost). 99% of the radio's power reaches th
 act Make it 100 ft -> Coax loss: 0.46 dB (10% lost). 90% of the radio's power reaches the antenna.
 
 ## lesson coax step 3: A poor match makes it worse
-live SWR at the antenna: 1.31 : 1. Coax loss: 1.60 dB (31% lost). 69% of the radio's power reaches the antenna.
+live SWR at the antenna: 1.35 : 1. Coax loss: 1.60 dB (31% lost). 68% of the radio's power reaches the antenna.
 
-act Make the antenna 20% too long -> SWR at the antenna: 12.64 : 1. Coax loss: 1.60 dB (31% lost). 29% of the radio's power reaches the antenna.
+act Make the antenna 20% too long -> SWR at the antenna: 19.25 : 1. Coax loss: 1.60 dB (31% lost). 21% of the radio's power reaches the antenna.
 
-act Make it 50% too long -> SWR at the antenna: 44.95 : 1. Coax loss: 1.60 dB (31% lost). 10% of the radio's power reaches the antenna.
+act Make it 50% too long -> SWR at the antenna: 69.27 : 1. Coax loss: 1.60 dB (31% lost). 7% of the radio's power reaches the antenna.
 
-act Back to resonant -> SWR at the antenna: 1.31 : 1. Coax loss: 1.60 dB (31% lost). 69% of the radio's power reaches the antenna.
+act Back to resonant -> SWR at the antenna: 1.35 : 1. Coax loss: 1.60 dB (31% lost). 68% of the radio's power reaches the antenna.
 
 ## lesson coax step 4: Loss hides a bad antenna
-live SWR at the antenna: 12.64 : 1. SWR the radio shows: 3.88 : 1. 29% of the power reaches the antenna.
+live SWR at the antenna: 19.25 : 1. SWR the radio shows: 4.31 : 1. 21% of the power reaches the antenna.
 
-act Make the coax 300 ft -> SWR at the antenna: 12.64 : 1. SWR the radio shows: 1.79 : 1. 10% of the power reaches the antenna.
+act Make the coax 300 ft -> SWR at the antenna: 19.25 : 1. SWR the radio shows: 1.85 : 1. 7% of the power reaches the antenna.
 
-act Make it 50 ft -> SWR at the antenna: 12.64 : 1. SWR the radio shows: 5.89 : 1. 46% of the power reaches the antenna.
+act Make it 50 ft -> SWR at the antenna: 19.25 : 1. SWR the radio shows: 6.99 : 1. 36% of the power reaches the antenna.
 
 ## lesson coax step 5: Higher bands lose more
-live On 14.2 MHz: 1.60 dB per 100 ft. Coax loss: 4.80 dB (67% lost). 33% of the radio's power reaches the antenna.
+live On 14.2 MHz: 1.60 dB per 100 ft. Coax loss: 4.80 dB (67% lost). 32% of the radio's power reaches the antenna.
 
 act Try 40 m -> On 7.15 MHz: 1.13 dB per 100 ft. Coax loss: 3.39 dB (54% lost). 45% of the radio's power reaches the antenna.
 
-act Try 10 m -> On 28.4 MHz: 2.27 dB per 100 ft. Coax loss: 6.81 dB (79% lost). 21% of the radio's power reaches the antenna.
+act Try 10 m -> On 28.4 MHz: 2.27 dB per 100 ft. Coax loss: 6.81 dB (79% lost). 20% of the radio's power reaches the antenna.
 
 act Try 2 m -> On 146 MHz: 5.22 dB per 100 ft. Coax loss: 15.66 dB (97% lost). 3% of the radio's power reaches the antenna.
 
@@ -3071,15 +3279,115 @@ act 5 elements -> Strongest: 39° up. Gain: about 13.1 dBi (11.0 dBd) over perfe
 act 8 elements -> Strongest: 32° up. Gain: about 14.2 dBi (12.0 dBd) over perfect ground, 10.9 dBi in free space.
 
 ## lesson gain step 5: Do not give it back in the coax
-live Antenna gain 11.0 dBi, less 5.4 dB lost on the way there (coax loss plus any mismatch), leaves a net 5.6 dBi. 29% of the power reaches the antenna.
+live Antenna gain 11.0 dBi, less 5.2 dB lost on the way there (coax loss plus any mismatch), leaves a net 5.8 dBi. 30% of the power reaches the antenna.
 
-act RG-58 -> Antenna gain 11.0 dBi, less 5.4 dB lost on the way there (coax loss plus any mismatch), leaves a net 5.6 dBi. 29% of the power reaches the antenna.
+act RG-58 -> Antenna gain 11.0 dBi, less 5.2 dB lost on the way there (coax loss plus any mismatch), leaves a net 5.8 dBi. 30% of the power reaches the antenna.
 
 act LMR-400 -> Antenna gain 11.0 dBi, less 1.7 dB lost on the way there (coax loss plus any mismatch), leaves a net 9.3 dBi. 68% of the power reaches the antenna.
 
-act Make the coax 100 ft -> Antenna gain 11.0 dBi, less 0.6 dB lost on the way there (coax loss plus any mismatch), leaves a net 10.4 dBi. 87% of the power reaches the antenna.
+act Make the coax 100 ft -> Antenna gain 11.0 dBi, less 0.6 dB lost on the way there (coax loss plus any mismatch), leaves a net 10.4 dBi. 88% of the power reaches the antenna.
 
 act Make it 25 ft -> Antenna gain 11.0 dBi, less 0.1 dB lost on the way there (coax loss plus any mismatch), leaves a net 10.9 dBi. 97% of the power reaches the antenna.
+
+## lesson jpole step 1: What a J-pole is
+live Long element 4.84 ft, short element 19.24 in, coax 2.90 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+## lesson jpole step 2: Slide the tap to set the match
+live Coax 2.90 in up from the bottom. At the feed point: 50.1 − j0.0 Ω. SWR at the radio: 1.00 : 1.
+
+act Half as high -> Coax 1.45 in up from the bottom. At the feed point: 12.7 + j11.7 Ω. SWR at the radio: 2.66 : 1.
+
+act About right -> Coax 2.90 in up from the bottom. At the feed point: 50.1 − j0.0 Ω. SWR at the radio: 1.00 : 1.
+
+act Twice as high -> Coax 5.80 in up from the bottom. At the feed point: 189.8 − j89.7 Ω. SWR at the radio: 2.85 : 1.
+
+## lesson jpole step 3: The long element sets the frequency
+live Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Radiating part: 3.23 ft.
+
+act 3% too long -> Lowest SWR at the radio is 1.03 : 1 at 143.59 MHz. Radiating part: 3.33 ft.
+
+act Trimmed -> Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Radiating part: 3.23 ft.
+
+act 3% too short -> Lowest SWR at the radio is 1.03 : 1 at 148.48 MHz. Radiating part: 3.14 ft.
+
+## lesson jpole step 4: The stub is part of the tuning
+live Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Stub: 19.24 in.
+
+act Stub 5% too short -> Lowest SWR at the radio is 1.01 : 1 at 149.87 MHz. Stub: 18.28 in.
+
+act The usual length -> Lowest SWR at the radio is 1.00 : 1 at 146.00 MHz. Stub: 19.24 in.
+
+act Stub 5% too long -> Lowest SWR at the radio is 1.00 : 1 at 142.35 MHz. Stub: 20.20 in.
+
+## lesson jpole step 5: Copper pipe or ladder line
+live Long element 4.84 ft, short element 19.24 in, coax 2.90 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+act Copper pipe -> Long element 4.84 ft, short element 19.24 in, coax 2.90 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+act Ladder line -> Long element 4.48 ft, short element 16.73 in, coax 1.44 in up from the bottom. SWR at the radio: 1.00 : 1.
+
+## lesson jpole step 6: Get it up high, and choke the coax
+live Strongest: all round. Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space.
+
+act Bottom 10 ft up -> Strongest: all round. Gain: about 8.2 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space.
+
+act 20 ft up -> Strongest: all round. Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space.
+
+act 40 ft up -> Strongest: all round. Gain: about 8.1 dBi (6.0 dBd) over perfect ground, 2.1 dBi in free space.
+
+## lesson slot step 1: A slot is a dipole turned inside out
+live Slot 3.24 ft long, fed across the middle. At the feed point: 542.3 − j0.0 Ω. SWR at the radio: 4.20 : 1.
+
+## lesson slot step 2: Feed it near one end
+live Fed 19.45 in from the end. At the feed point: 542.3 − j0.0 Ω. SWR at the radio: 4.20 : 1.
+
+act The middle -> Fed 19.45 in from the end. At the feed point: 542.3 − j0.0 Ω. SWR at the radio: 4.20 : 1.
+
+act A quarter of the way along -> Fed 9.72 in from the end. At the feed point: 271.2 − j0.0 Ω. SWR at the radio: 3.08 : 1.
+
+act 15% -> Fed 5.83 in from the end. At the feed point: 111.8 − j0.0 Ω. SWR at the radio: 1.79 : 1.
+
+act 10% -> Fed 3.89 in from the end. At the feed point: 51.8 − j0.0 Ω. SWR at the radio: 1.03 : 1.
+
+act 6% -> Fed 2.33 in from the end. At the feed point: 19.0 − j0.0 Ω. SWR at the radio: 1.99 : 1.
+
+## lesson slot step 3: Cut it long, then tape it shorter
+live Lowest SWR at the radio is 1.03 : 1 at 146.00 MHz. Slot: 3.24 ft.
+
+act 3% too long -> Lowest SWR at the radio is 1.03 : 1 at 141.84 MHz. Slot: 3.34 ft.
+
+act 1% too long -> Lowest SWR at the radio is 1.03 : 1 at 144.69 MHz. Slot: 3.27 ft.
+
+act Taped to length -> Lowest SWR at the radio is 1.03 : 1 at 146.00 MHz. Slot: 3.24 ft.
+
+act 2% too short -> Lowest SWR at the radio is 1.03 : 1 at 149.07 MHz. Slot: 3.18 ft.
+
+## lesson slot step 4: The width sets how much band it covers
+live Lowest SWR at the radio is 1.03 : 1 at 146.00 MHz. Under 2 : 1 from 137.89 MHz to 155.92 MHz, which is 18.04 MHz wide.
+
+act One saw cut (1/16 in) -> Lowest SWR at the radio is 1.02 : 1 at 146.66 MHz. Under 2 : 1 from 139.19 MHz to 155.46 MHz, which is 16.27 MHz wide.
+
+act 1/2 in -> Lowest SWR at the radio is 1.05 : 1 at 144.47 MHz. Under 2 : 1 from 134.28 MHz to 157.30 MHz, which is 23.03 MHz wide.
+
+act 2 in -> Lowest SWR at the radio is 1.10 : 1 at 141.62 MHz. Under 2 : 1 from 128.18 MHz to 159.97 MHz, which is 31.79 MHz wide.
+
+## lesson slot step 5: Which way it lies sets the polarisation
+live Upright slot, horizontal signal. Strongest: both faces. Gain: about 4.2 dBi (2.0 dBd) in free space.
+
+act Level slot: vertical signal -> Level slot, vertical signal. Strongest: both faces. Gain: about 4.7 dBi (2.5 dBd) in free space.
+
+act Upright slot: horizontal signal -> Upright slot, horizontal signal. Strongest: both faces. Gain: about 4.2 dBi (2.0 dBd) in free space.
+
+## lesson slot step 6: A real one: the slot hidden in a satellite dish
+live At the feed point: 67.6 + j1.7 Ω. SWR at the radio: 1.25 : 1. Lowest SWR at the radio is 1.24 : 1 at 146.73 MHz.
+
+act As built: 39 in, fed 4.5 in from the end -> At the feed point: 67.6 + j1.7 Ω. SWR at the radio: 1.25 : 1. Lowest SWR at the radio is 1.24 : 1 at 146.73 MHz.
+
+act Fed 3 in from the end -> At the feed point: 30.8 + j0.8 Ω. SWR at the radio: 1.43 : 1. Lowest SWR at the radio is 1.43 : 1 at 145.85 MHz.
+
+act Fed 6 in from the end -> At the feed point: 116.1 + j3.0 Ω. SWR at the radio: 1.84 : 1. Lowest SWR at the radio is 1.80 : 1 at 149.07 MHz.
+
+act Cut at 40 in -> At the feed point: 51.2 − j21.2 Ω. SWR at the radio: 1.36 : 1. Lowest SWR at the radio is 1.20 : 1 at 142.93 MHz.
 
 ## lesson wire step 1: Draw the wire you can actually hang
 live Feed point at the wire: 86.7 + j4.2 Ω. SWR at the radio: 1.65 : 1.

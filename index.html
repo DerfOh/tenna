@@ -146,7 +146,8 @@
   #loadSay { margin: 8px 0; padding: 7px 10px; border-left: 3px solid var(--load); background: var(--bg); border-radius: 0 6px 6px 0; }
   details { margin-top: 6px; }
   details > .ctl:first-of-type, details > .chips:first-of-type { margin-top: 8px; }
-  #swBox { max-width: 600px; margin: 10px auto 0; }
+  #swHome #swBox { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  #swMid #swBox { max-width: 600px; margin: 10px auto 0; }
   #swSpan button, #swMatch button, #gridBar .seg button { padding: 3px 9px; font-size: .78rem; }
   #swG { display: block; width: 100%; height: auto; }
   #swG * { vector-effect: non-scaling-stroke; }
@@ -313,6 +314,8 @@
     <button role="menuitem" data-l="efhw">Place an end-fed half-wave<small>Best height and feed point for a 49 : 1 end-fed</small></button>
     <button role="menuitem" data-l="coax">Work out coax loss<small>How much power your cable wastes, and how to measure it</small></button>
     <button role="menuitem" data-l="gain">Get the most gain<small>Height, aiming, more elements, and not losing it again</small></button>
+    <button role="menuitem" data-l="jpole">Build a J-pole<small>Tap, stub and length for the classic home-built 2 m antenna</small></button>
+    <button role="menuitem" data-l="slot">Cut a slot antenna<small>An antenna cut into sheet metal, and one hidden in a satellite dish</small></button>
     <button role="menuitem" data-l="wire">Design a bent wire<small>Draw a wire that fits your lot, trim it, and try a published design</small></button>
     <button role="menuitem" id="lessonEnd" data-l="" hidden>Leave the lesson</button>
   </div>
@@ -418,6 +421,26 @@
         <b>Phasing coil</b>
         <span><input type="number" id="dbCoil" min="0" max="2" step="0.01" title="Inductance of the small coil part-way up the whip. About 0.25 µH suits a 33 in whip. Set 0 to see the same whip with no coil."> µH,
           <input type="number" id="dbPos" min="20" max="80" step="1" title="How far up the whip the coil sits, as a share of the whip length."> % of the way up</span>
+      </div>
+      <div class="patRow" id="jRow" style="grid-column:1/-1;margin-top:8px" hidden>
+        <b>Short element (stub)</b>
+        <span><input type="number" id="jStubIn" min="0.5" max="600" step="0.05" title="Length of the short element, which with the bottom of the long element makes the matching stub. About a quarter wavelength, less a little for the stub's velocity factor."> in</span>
+      </div>
+      <div class="patRow" id="jTapRow" style="grid-column:1/-1;margin-top:8px" hidden>
+        <b>Coax connects</b>
+        <span><input type="number" id="jTapIn" min="0.05" max="300" step="0.05" title="How far above the shorted bottom of the J the coax connects. Higher gives more resistance, lower gives less."> in up from the bottom</span>
+      </div>
+      <div class="patRow" id="slotFeedRow" style="grid-column:1/-1;margin-top:8px" hidden>
+        <b>Coax connects</b>
+        <span><input type="number" id="slotFeedIn" min="3" max="50" step="0.5" title="How far along the slot the coax connects across it, as a share of the slot's length from one end. 50% is the middle (about 500 Ω); about 10% gives 50 Ω."> % of the way along</span>
+      </div>
+      <div class="patRow" id="slotWRow" style="grid-column:1/-1;margin-top:8px" hidden>
+        <b>Slot width</b>
+        <span><input type="number" id="slotWIn" min="0.02" max="6" step="0.01" title="The narrow dimension of the slot. A wider slot covers more band, like a fatter wire. A single saw cut is about 1/16 in."> in</span>
+      </div>
+      <div class="patRow" id="slotLieRow" style="grid-column:1/-1;margin-top:8px" hidden>
+        <b>The slot lies</b>
+        <select id="slotLie" style="width:auto"><option value="0">Upright (horizontal signal)</option><option value="1">Level (vertical signal, for FM)</option></select>
       </div>
       <div class="patRow" id="slotRow" style="grid-column:1/-1;margin-top:8px" hidden>
         <b>Strength along the sheet</b>
@@ -608,17 +631,7 @@
         </figure>
         <p id="patBands"></p>
       </div>
-      <div id="swBox" hidden>
-        <div class="patRow"><b>SWR across frequency</b>
-          <div class="seg" id="swSpan" role="group" aria-label="Width of the graph"><button data-s="0.02">±2%</button><button data-s="0.05">±5%</button><button data-s="0.15">±15%</button><button data-s="0.4">±40%</button></div>
-        </div>
-        <div class="patRow" id="swMatchRow" hidden><span class="sub">Show it</span>
-          <div class="seg" id="swMatch" role="group" aria-label="How the graph treats the match"><button data-k="0">As connected</button><button data-k="1">Matched at the dip</button></div>
-        </div>
-        <svg id="swG" viewBox="0 0 400 200" role="img" aria-label="SWR against frequency around the chosen frequency"></svg>
-        <div class="legend" style="margin:2px 0 4px"><span><i class="swatch" style="background:var(--in)"></i>at the radio</span><span><i class="swatch" style="background:var(--load)"></i>at the antenna</span><span>dotted line: your frequency</span><span><i class="swatch" style="background:var(--adm)"></i>edges of SWR under 2 : 1</span></div>
-        <p id="swSay" style="margin:0"></p>
-      </div>
+      <div id="swMid" hidden></div>
       <div class="legend" id="chartLegend">
         <span><i style="background:var(--load)"></i>antenna (drag it); orange line: where its length can take it</span>
         <span><i style="background:var(--in)"></i>what the radio sees</span>
@@ -700,6 +713,19 @@
         <div class="hookup">antenna ━━ coax ━━ <b id="tP">tuner</b> ━━ radio</div>
         <div id="tR"><span class="badge" id="tRb"></span></div>
         <small id="tS"></small>
+      </div>
+      <div id="swHome">
+      <div id="swBox">
+        <div class="patRow"><b>SWR across frequency</b>
+          <div class="seg" id="swSpan" role="group" aria-label="Width of the graph"><button data-s="0.02">±2%</button><button data-s="0.05">±5%</button><button data-s="0.15">±15%</button><button data-s="0.4">±40%</button></div>
+        </div>
+        <div class="patRow" id="swMatchRow" hidden><span class="sub">Show it</span>
+          <div class="seg" id="swMatch" role="group" aria-label="How the graph treats the match"><button data-k="0">As connected</button><button data-k="1">Matched at the dip</button></div>
+        </div>
+        <svg id="swG" viewBox="0 0 400 200" role="img" aria-label="SWR against frequency around the chosen frequency"></svg>
+        <div class="legend" style="margin:2px 0 4px"><span><i class="swatch" style="background:var(--in)"></i>at the radio</span><span><i class="swatch" style="background:var(--load)"></i>at the antenna</span><span>dotted line: your frequency</span><span><i class="swatch" style="background:var(--adm)"></i>edges of SWR under 2 : 1</span></div>
+        <p id="swSay" style="margin:0"></p>
+      </div>
       </div>
     </div>
 
@@ -932,9 +958,25 @@ function antennaZ(m, fMHz, len, a) {
     return { R: z.R * B * B / dn, X: B * (z.R * z.R + z.X * (z.X + B)) / dn };
   }
   if (m.t === 'slot') {                        // slot in a metal sheet: Booker's relation with the matching strip dipole,
-    const z = dipoleZ(fMHz, len, a), d = z.R * z.R + z.X * z.X;             // Zslot = (377/2)^2 / Zdipole
+    const z = dipoleZ(fMHz, len, m.aw || a), d = z.R * z.R + z.X * z.X;     // Zslot = (377/2)^2 / Zdipole. m.aw: a slot w wide pairs with a wire of radius w/4
     const q = 35476 * Math.sin(Math.PI * m.feed) ** 2 / d;                  // feeding nearer an end (m.feed of the length) lowers it
     return { R: q * z.R, X: -q * z.X };
+  }
+  if (m.t === 'jpole') {                       // J-pole: a half-wave radiator fed at its end through a quarter-wave stub
+    // len = the long element (stub + radiator). The radiator's end impedance (the end-fed model above) sits across
+    // the open top of the stub, a line of m.z0 ohms and velocity factor m.vf, m.stub long and shorted at the bottom.
+    // The coax taps on m.tap above the short. m.zc (the radiator's own impedance as a line) and m.end (how much longer
+    // it acts than it measures, in half waves) are fitted per construction so that the match lands on the usual
+    // published 2 m sizes: copper pipe 58 in / 19.25 in / tap near 3 in, ladder line 54 in / 16.75 in / tap near 1.4 in.
+    const rad = Math.max(0.01 * l0, len - m.stub), n = rad / (l0 / 2) + m.end;
+    const rr = n < 1 ? 73 * n : 73 + 30 * Math.log(n), zc = m.zc;
+    const x = rr / zc, y = Math.PI * n, dn = Math.cosh(2 * x) - Math.cos(2 * y);
+    const ar = zc * Math.sinh(2 * x) / dn, ax = -zc * Math.sin(2 * y) / dn;                  // at the radiator's bottom end
+    const z0 = m.z0, b = 2 * Math.PI / (m.vf * l0), tap = Math.min(m.tap, m.stub), t1 = Math.tan(b * (m.stub - tap)), B = z0 * Math.tan(b * tap);
+    const ni = ax + z0 * t1, dr = z0 - ax * t1, di = ar * t1, dd = dr * dr + di * di;        // down the upper part: z0 (Za + j z0 t1) / (z0 + j Za t1)
+    const ur = z0 * (ar * dr + ni * di) / dd, ux = z0 * (ni * dr - ar * di) / dd;
+    const pd = ur * ur + (ux + B) * (ux + B);                                                // in parallel with the shorted lower part, jB
+    return { R: ur * B * B / pd, X: B * (ur * ur + ux * (ux + B)) / pd, Rend: ar, Xend: ax };
   }
   if (m.t === 'loop') {                        // full-wave loop, rule-of-thumb fit around 1005/f feet
     const c0 = 306.3 / fMHz;
@@ -1210,7 +1252,7 @@ const H_MIN = 0.3, H_MAX = 152.4;                          // limits for heights
 // The custom wire: pts in metres ([x, y, height]), feed = which point is fed, transformer turns np : ns,
 // lk leakage uH, cp pF, rp core loss in kilohms, lm winding uH, rl extra loss in ohms per 100 ft, gnd = key of GROUNDS.
 const CW_START = { pts: [[-5.03, 0, 10.67], [0, 0, 10.67], [5.03, 0, 10.67]], feed: 1, np: 1, ns: 1, lk: 0, cp: 0, rp: 0, lm: 0, rl: 0, gnd: 'avg' };
-const S = { f: 14.2, vf: 0.66, z0: 50, R: 73, X: 0, len: 0, loss: 0, cable: 'ideal', preset: '0', antLen: 10, h: 30 / FT_PER_M, q: 200, span: 0.05, patEl: null, rg: 0, swMatch: null, f0: 14.2, coilLen: 0, wire: 'w14', vAngle: 120, yagiN: 3, yagiD: 0.2, slotEdge: 35, loopFlat: false, dbPos: 50, dbCoil: 0.25, hFeed: null, cw: structuredClone(CW_START) };
+const S = { f: 14.2, vf: 0.66, z0: 50, R: 73, X: 0, len: 0, loss: 0, cable: 'ideal', preset: '0', antLen: 10, h: 30 / FT_PER_M, q: 200, span: 0.05, patEl: null, rg: 0, swMatch: null, f0: 14.2, coilLen: 0, wire: 'w14', vAngle: 120, yagiN: 3, yagiD: 0.2, slotEdge: 35, slotFeed: null, slotW: 0.125, slotLevel: false, jStub: 0.5, jTap: 0.06, loopFlat: false, dbPos: 50, dbCoil: 0.25, hFeed: null, cw: structuredClone(CW_START) };
 
 // Antenna types. With m: impedance is worked out from the length (d = typical length in free-space
 // wavelengths, r = slider range, res = snap the typical length to the nearest X = 0). Without m: fixed R and X.
@@ -1292,11 +1334,23 @@ const LOADS = {
       note: 'A loop of tubing much smaller than a wavelength (often about 3 ft across), tuned with a capacitor and fed through a small coupling loop. It is retuned for every frequency, which is assumed here: the SWR graph shows how very narrow each tuning is. ' +
         'Thicker tubing wastes less. Copper loss only: real ones lose more in the capacitor and joints.' },
   ],
+  'J-poles': [
+    { id: 'jpole', n: 'J-pole, copper pipe', m: { t: 'jpole', z0: 200, vf: 0.97, zc: 365, end: 0.12, st: 0.238 }, d: 0.72, res: 1, typical: p => jpFit(p, S.jStub).len, r: [0.5, 1], what: 'long element, bottom to top', pat: { jp: true }, means: 'jpole',
+      onPick: p => { S.wire = 't50'; jpSetup(p); },
+      note: 'A half-wave radiator on top of a quarter-wave matching stub, soldered from 1/2 in copper pipe. No radials. The length here is the long element; the short element and the feed point are set under it. ' +
+        'Rule-of-thumb model: good for how the tap, the stub and the length each move the match, not for exact cut lengths.' },
+    { id: 'jpolelad', n: 'J-pole from 450 Ω ladder line (roll-up)', m: { t: 'jpole', z0: 400, vf: 0.9, zc: 725, end: 0.19, st: 0.207 }, d: 0.67, res: 1, typical: p => jpFit(p, S.jStub).len, r: [0.5, 1], what: 'long element, bottom to top', pat: { jp: true }, means: 'jpole',
+      onPick: p => { S.wire = 'w14'; jpSetup(p); },
+      note: 'The same antenna cut from window ladder line: one wire is left full length and the other is cut off above the stub. It rolls up for a go-bag and hangs from a branch. ' +
+        'Ladder line is slower than pipe, so the stub is shorter, and the thin wire puts the feed point lower. Rule-of-thumb model.' },
+  ],
   'Slots': [
-    { id: 'slot', n: 'Slot antenna, fed at the centre', m: { t: 'slot', feed: 0.5 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot', pat: { slot: true }, means: 'slot',
-      note: 'A half-wave slot cut in a metal sheet: the mirror image of a dipole. Fed across the middle it is about 500 Ω, and it behaves backwards: too long reads capacitive. Mostly a VHF and up antenna. Assumes a large sheet.' },
-    { id: 'slotend', n: 'Slot antenna, fed near one end', m: { t: 'slot', feed: 0.1 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot', pat: { slot: true }, means: 'slot',
-      note: 'The same slot fed one tenth of the way along, which is how slots are brought down to about 50 Ω for coax. Assumes a large sheet.' },
+    { id: 'slot', n: 'Slot antenna, fed at the centre', m: { t: 'slot', feed: 0.5 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot', pat: { slot: true }, means: 'slot', onPick: () => { S.slotFeed = null; },
+      note: 'A half-wave slot cut in a metal sheet: the mirror image of a dipole. Fed across the middle it is about 500 Ω, and it behaves backwards: too long reads capacitive. Mostly a VHF and up antenna. ' +
+        'Assumes a sheet at least half a wavelength by three quarters; smaller ones have been made to work.' },
+    { id: 'slotend', n: 'Slot antenna, fed near one end', m: { t: 'slot', feed: 0.1 }, d: 0.47, res: 1, r: [0.35, 0.6], what: 'length of the slot', pat: { slot: true }, means: 'slot', onPick: () => { S.slotFeed = null; },
+      note: 'The same slot fed one tenth of the way along, which is how slots are brought down to about 50 Ω for coax: braid to one edge, centre wire to the edge opposite, and a choke on the coax. ' +
+        'To tune it, cut it a little long and shorten it with aluminium tape over one end. Assumes a sheet at least half a wavelength by three quarters; smaller ones have been made to work.' },
   ],
   'Fixed test loads (no length)': [
     { id: 'match', n: 'Perfect match', R: null, X: 0, note: 'Whatever the coax impedance is. The dot sits dead centre.' },
@@ -1340,10 +1394,29 @@ const multiBand = p => !!p.multi;                                // types people
 function antM(p, tuneF) {
   if (p.m.t === 'magloop') return { ...p.m, f0: tuneF || S.f };       // the capacitor is tuned to the frequency in use
   if (p.m.t === 'dual') return { ...p.m, pos: S.dbPos / 100, coil: S.dbCoil, rg: S.rg };
+  if (p.m.t === 'jpole') return { ...p.m, stub: S.jStub, tap: S.jTap };
+  if (p.m.t === 'slot') return { ...p.m, feed: slotFeed(p), aw: S.slotW * 0.0254 / 4 };
   if (p.m.t !== 'loaded') return isVert(p) ? { ...p.m, rg: S.rg } : p.m;
   const f0 = S.f0 || S.f, l0 = C_M_MHZ / f0;
   return { ...p.m, q: S.q, f0, h0: (S.coilLen || p.d * l0) * WIRES[S.wire].k / l0, rg: p.m.dip ? 0 : S.rg };
 }
+const slotFeed = p => S.slotFeed == null ? p.m.feed : S.slotFeed / 100;      // how far along the slot the coax connects
+// A J-pole's usual stub for the band in use, and the tap and long element that match that stub to 50 ohms. The radiator
+// and the stub are both a little off their own resonances when the whole thing is matched, so the pair is searched for:
+// a coarse grid over tap and radiator length, then a finer one round the best.
+const jpStub0 = p => p.m.st * C_M_MHZ / S.f;
+const jpCache = new Map();
+function jpFit(p, stub) {
+  const key = `${p.id}|${S.f}|${stub.toFixed(5)}`, hit = jpCache.get(key);
+  if (hit) return hit;
+  const l0 = C_M_MHZ / S.f, refl = (tap, rad) => { const z = antennaZ({ ...p.m, stub, tap }, S.f, stub + rad, 0.001); return ((z.R - 50) ** 2 + z.X * z.X) / ((z.R + 50) ** 2 + z.X * z.X); };
+  let best = [2, 0.03 * l0, 0.48 * l0];
+  const scan = (t0, t1, dt, r0, r1, drr) => { for (let t = t0; t <= t1; t += dt) for (let r = r0; r <= r1; r += drr) { const g = refl(t, r); if (g < best[0]) best = [g, t, r]; } };
+  scan(0.003 * l0, Math.min(0.05 * l0, stub * 0.9), 0.001 * l0, 0.36 * l0, 0.52 * l0, 0.002 * l0);       // kept to the usual build: other, odder matches exist
+  scan(best[1] - 0.001 * l0, best[1] + 0.001 * l0, 0.0001 * l0, best[2] - 0.002 * l0, best[2] + 0.002 * l0, 0.0002 * l0);
+  return cachePut(jpCache, key, { tap: best[1], len: stub + best[2] });
+}
+function jpSetup(p) { S.jStub = jpStub0(p); S.jTap = jpFit(p, S.jStub).tap; }
 const coilMax = p => (p.m.dip ? 0.44 : 0.22) * C_M_MHZ / S.f / WIRES[S.wire].k;      // longer than this needs no coil
 // Choose a new coil for the present length and frequency. Past coilMax a coil makes no sense: back to a typical loaded length.
 function recoil(p) {
@@ -2506,8 +2579,86 @@ const WIRE = [
       ['112 ft and 3 Ω per 100 ft of extra loss', () => { cwDo(c => { c.rl = 3; }); cwTrim(0, 112 / FT_PER_M); }]],
     live: () => `${dipLine()} ${$('patGain').textContent.split('. ')[1] || ''}` },
 ];
-const GUIDES = { guide: STEPS, dipole: LESSON, coil: COIL, efhw: EFHW, coax: COAX, gain: GAIN, wire: WIRE };
-const LESSON_NAMES = { dipole: 'Dipole lesson', coil: 'Coil lesson', efhw: 'End-fed lesson', coax: 'Coax loss lesson', gain: 'Gain lesson', wire: 'Bent wire lesson' };
+// ---- lesson: building a J-pole ------------------------------------------------
+const JP_I = presetIndex('jpole'), JPL_I = presetIndex('jpolelad'), SLOT_I = presetIndex('slotend'), SLOTC_I = presetIndex('slot');
+const isT = t => !!(cur() && cur().m && cur().m.t === t);
+const vhf = () => { if (S.f < 100 || S.f > 500) S.f = 146; };
+const useJ = () => { if (!isT('jpole')) { vhf(); pickPreset(JP_I); } };
+const jReset = () => { useJ(); const p = cur(); S.jStub = jpStub0(p); const fit = jpFit(p, S.jStub); S.jTap = fit.tap; S.antLen = fit.len; S.span = 0.05; };   // back to the matched sizes
+const feedLine = () => `At the feed point: ${fmtZ({ R: S.R, X: S.X })}. SWR at the radio: ${$('oSwr').textContent}.`;
+const jLine = () => `Long element ${lenFt(S.antLen)}, short element ${lenFt(S.jStub)}, coax ${lenFt(S.jTap)} up from the bottom. SWR at the radio: ${$('oSwr').textContent}.`;
+const JPOLE = [
+  { t: 'What a J-pole is', spot: 'chartPanel', grp: ['band'],
+    enter: () => { vhf(); pickPreset(JP_I); },
+    x: 'A J-pole is a half-wave radiator standing on top of a quarter-wave matching stub; together they look like the letter J. The end of a half wave is a very high impedance, a thousand ohms or more. ' +
+      'The stub, two parallel conductors shorted together at the bottom, steps that down, and the coax connects a little way up from the short. It needs no radials, which is why it is a favourite home-built antenna for 2 m. This lesson uses 2 m; pick another band if you like.',
+    live: jLine },
+  { t: 'Slide the tap to set the match', spot: 'chartPanel', grp: ['ant'], enter: jReset,
+    x: 'At the shorted bottom of the stub the impedance is zero, and at its open top it is very high. Somewhere between is 50 Ω. Moving the coax connection up raises the resistance the coax sees; moving it down lowers it. ' +
+      'On a copper pipe J-pole you slide two hose clamps until the SWR is lowest, then solder. Centre wire goes to one element and braid to the other.',
+    acts: () => { const t = jpFit(cur(), S.jStub).tap; return [['Half as high', () => { S.jTap = t / 2; }], ['About right', () => { S.jTap = t; }], ['Twice as high', () => { S.jTap = 2 * t; }]]; },
+    live: () => `Coax ${lenFt(S.jTap)} up from the bottom. ${feedLine()}` },
+  { t: 'The long element sets the frequency', spot: 'chartPanel', sw: true, grp: ['ant'], enter: jReset,
+    x: 'The part of the long element above the stub is the half wave that radiates. Too long and the SWR dip sits low in frequency; too short and it sits high, the same as any antenna. Cut it a little long and trim the top until the dip lands on your frequency, the dotted line on the graph.',
+    acts: () => { const st = S.jStub, rad = jpFit(cur(), st).len - st; return [['3% too long', () => { S.antLen = st + rad * 1.03; }], ['Trimmed', () => { S.antLen = st + rad; }], ['3% too short', () => { S.antLen = st + rad * 0.97; }]]; },
+    live: () => `${dipLine()} Radiating part: ${lenFt(S.antLen - S.jStub)}.` },
+  { t: 'The stub is part of the tuning', spot: 'chartPanel', sw: true, grp: ['ant'], enter: jReset,
+    x: 'The stub is close to a quarter wave long, and its length tunes the antenna just as the radiator does: get it wrong and the dip moves off your frequency. The stub is a transmission line, so its quarter wave is shortened by its velocity factor: ' +
+      'a little for air-spaced pipe, more for ladder line. The buttons change the stub and leave the radiating part alone.',
+    acts: () => { const rad = S.antLen - S.jStub, s0 = jpStub0(cur()), set = k => () => { S.jStub = s0 * k; S.antLen = rad + S.jStub; S.jTap = Math.min(S.jTap, S.jStub); };
+      return [['Stub 5% too short', set(0.95)], ['The usual length', set(1)], ['Stub 5% too long', set(1.05)]]; },
+    live: () => `${dipLine()} Stub: ${lenFt(S.jStub)}.` },
+  { t: 'Copper pipe or ladder line', spot: 'chartPanel', sw: true, grp: ['ant'], enter: jReset,
+    x: 'The same antenna can be soldered from 1/2 in copper pipe for the roof, or cut from 450 Ω ladder line and rolled up in a pocket. Ladder line is slower than pipe (velocity factor about 0.9), so its stub is shorter. ' +
+      'Its thin wire has a higher impedance at the end, so the tap sits lower. Compare the two SWR dips.',
+    acts: () => [['Copper pipe', () => pickPreset(JP_I)], ['Ladder line', () => pickPreset(JPL_I)]],
+    live: jLine },
+  { t: 'Get it up high, and choke the coax', pat: true, grp: ['ant'], enter: () => { jReset(); S.patEl = null; },
+    x: 'A J-pole sends the same signal in every direction, strongest toward the horizon, like any upright half wave. On VHF, height is what buys range: the gain figure hardly changes, but the antenna sees over more of what is in the way. Two things the pattern here does not show: ' +
+      'the coax tends to carry current on the outside of its braid, which tilts the signal upward, so add a choke just below the feed point (a few turns of the coax or some ferrite beads). And clamp a metal mast only below the shorted bottom, never alongside the stub.',
+    acts: () => [['Bottom 10 ft up', () => setH(10 / FT_PER_M)], ['20 ft up', () => setH(20 / FT_PER_M)], ['40 ft up', () => setH(40 / FT_PER_M)]],
+    live: patLine },
+];
+
+// ---- lesson: cutting a slot antenna ---------------------------------------------
+const useSlot = () => { if (!isT('slot')) { vhf(); pickPreset(SLOT_I); } };
+const slotReset = () => { useSlot(); S.slotFeed = 10; S.antLen = resLen(cur()) || S.antLen; S.span = 0.15; };       // fed a tenth of the way along, at its resonant length
+const DISH = { len: 39 * 0.0254, feed: 4.5 / 39 * 100 };            // QST, March 2016: W6NBC's slot in a satellite dish
+const SLOT = [
+  { t: 'A slot is a dipole turned inside out', spot: 'chartPanel', grp: ['band'],
+    enter: () => { vhf(); S.slotW = 0.125; S.slotLevel = false; pickPreset(SLOTC_I); },
+    x: 'Cut a narrow slot half a wavelength long in a sheet of metal and it radiates like a dipole of the same size, with two things swapped. The impedance is turned upside down: a dipole is about 72 Ω in the middle, and a slot is about 500 Ω there. ' +
+      'And the signal is turned a quarter turn: a slot lying level sends an upright (vertical) signal. Slots suit VHF and UHF, where a sheet of metal half a wavelength across is easy to find. This lesson uses 2 m.',
+    live: () => `Slot ${lenFt(S.antLen)} long, fed across the middle. ${feedLine()}` },
+  { t: 'Feed it near one end', spot: 'chartPanel', grp: ['ant'], enter: useSlot,
+    x: 'The coax goes straight across the slot: braid to one edge, centre wire to the edge opposite. In the middle that is about 500 Ω, far too high for coax. The ends of the slot are a dead short, so the impedance falls as the feed moves toward an end, ' +
+      'and reaches 50 Ω about a tenth of the way along. The spot is not fussy. Add a choke on the coax (a few turns of the coax itself) to keep the outside of the braid out of it.',
+    acts: () => [['The middle', 50], ['A quarter of the way along', 25], ['15%', 15], ['10%', 10], ['6%', 6]].map(([n, v]) => [n, () => { S.slotFeed = v; }]),
+    live: () => `Fed ${lenFt(S.antLen * slotFeed(cur()))} from the end. ${feedLine()}` },
+  { t: 'Cut it long, then tape it shorter', spot: 'chartPanel', sw: true, grp: ['ant'], enter: slotReset,
+    x: 'You cannot put metal back, so cut the slot a little long, which tunes it low, and shorten it by covering one end with aluminium tape. A patch about 1.5 in square couples well enough that the paint can stay on. ' +
+      'On the Smith chart a slot reads backwards from a wire: too long is capacitive, too short inductive. The SWR dip still moves the usual way, lower in frequency as the slot gets longer.',
+    acts: () => { const r = resLen(cur()) || S.antLen; return [['3% too long', 1.03], ['1% too long', 1.01], ['Taped to length', 1], ['2% too short', 0.98]].map(([n, k]) => [n, () => { S.antLen = r * k; }]); },
+    live: () => `${dipLine()} Slot: ${lenFt(S.antLen)}.` },
+  { t: 'The width sets how much band it covers', spot: 'chartPanel', sw: true, grp: ['ant'], enter: slotReset,
+    x: 'A wider slot covers more band, the way a fatter wire does for a dipole. On 2 m even a single saw cut covers the whole band with room to spare, so a slot can be almost invisible. The green markers on the graph show where the SWR passes 2 : 1.',
+    acts: () => [['One saw cut (1/16 in)', 0.0625], ['1/2 in', 0.5], ['2 in', 2]].map(([n, w]) => [n, () => { S.slotW = w; }]),
+    live: () => $('swSay').textContent },
+  { t: 'Which way it lies sets the polarisation', pat: true, grp: ['ant'], enter: () => { slotReset(); S.patEl = null; },
+    x: 'FM repeaters and handhelds use upright (vertical) signals; SSB and weak-signal work on VHF uses level (horizontal) ones. A slot is polarised across its narrow dimension, so a slot lying level is vertical and suits repeaters. ' +
+      'It sends its signal out of both faces of the sheet and nothing off the ends of the slot, so face the sheet toward the stations you want. "Strength along the sheet" is how much gets round the edges of the metal: less for a bigger sheet.',
+    acts: () => [['Level slot: vertical signal', () => { S.slotLevel = true; }], ['Upright slot: horizontal signal', () => { S.slotLevel = false; }]],
+    live: () => `${S.slotLevel ? 'Level slot, vertical signal' : 'Upright slot, horizontal signal'}. ${patLine()}` },
+  { t: 'A real one: the slot hidden in a satellite dish', spot: 'chartPanel', sw: true, grp: ['ant'],
+    enter: () => { S.f = 146; S.span = 0.05; pickPreset(SLOT_I); S.slotW = 0.0625; S.slotLevel = true; S.slotFeed = DISH.feed; S.antLen = DISH.len; },
+    x: 'From QST, March 2016 (W6NBC): a 2 m antenna hidden in a 22 by 32 in satellite TV dish. The slot is one jigsaw cut 39 in long, level across the dish with the last 7.5 in drooping at each end to fit, which costs about 0.2 dB. ' +
+      'The coax connects 4.5 in from one end (anywhere from 3 to 6 in worked) through six turns of coax as a choke. Measured: under 1.5 : 1 across all of 2 m. The dish is smaller than the textbook sheet and it still worked. This page treats the slot as straight and the sheet as large.',
+    acts: () => [['As built: 39 in, fed 4.5 in from the end', () => { S.antLen = DISH.len; S.slotFeed = DISH.feed; }], ['Fed 3 in from the end', () => { S.antLen = DISH.len; S.slotFeed = 3 / 39 * 100; }],
+      ['Fed 6 in from the end', () => { S.antLen = DISH.len; S.slotFeed = 6 / 39 * 100; }], ['Cut at 40 in', () => { S.antLen = 40 * 0.0254; S.slotFeed = 4.5 / 40 * 100; }]],
+    live: () => `${feedLine()} ${dipLine()}` },
+];
+const GUIDES = { guide: STEPS, dipole: LESSON, coil: COIL, efhw: EFHW, coax: COAX, gain: GAIN, jpole: JPOLE, slot: SLOT, wire: WIRE };
+const LESSON_NAMES = { dipole: 'Dipole lesson', coil: 'Coil lesson', efhw: 'End-fed lesson', coax: 'Coax loss lesson', gain: 'Gain lesson', jpole: 'J-pole lesson', slot: 'Slot lesson', wire: 'Bent wire lesson' };
 // ---- what "antenna length" measures for each type, and the sizes of its other parts ------
 // One sentence per kind of length, chosen by the type's `means` entry. lenFt writes a length (metres) in feet or inches.
 const lenFt = m => lenName(m).split(' (')[0];
@@ -2529,7 +2680,11 @@ const MEANS = {
   radiator: () => `The upright radiator only. Radials are not counted: make each about a quarter wave, ${lenFt(C_M_MHZ / S.f / 4)}.`,
   loop: (p, L) => `All the wire around the loop. As a square, each side is ${lenFt(L / 4)}; as a triangle, each side is ${lenFt(L / 3)}.`,
   wires: () => { const [a, b] = cwSides(); return `All the wire in the shape above: ${lenFt(a)} on one side of the feed and ${lenFt(b)} on the other.`; },
-  slot: () => 'The long dimension of the slot cut in the metal sheet. The slot is narrow, and the sheet around it is assumed large.',
+  slot: (p, L) => { const fd = slotFeed(p), l0 = C_M_MHZ / S.f;
+    return `The long dimension of the slot cut in the metal sheet. The coax connects across it ${fd > 0.49 ? 'in the middle' : `${lenFt(L * fd)} from one end`}. ` +
+      `The sheet should be at least half a wavelength by three quarters (${lenFt(l0 / 2)} by ${lenFt(0.75 * l0)}); smaller ones have been made to work.`; },
+  jpole: (p, L) => `The long element, from the shorted bottom of the J to the top. Its lowest ${lenFt(S.jStub)} is one side of the matching stub, and the ${lenFt(Math.max(0, L - S.jStub))} above that is the half wave that radiates. ` +
+    `The short element is ${lenFt(S.jStub)} long, and the coax connects ${lenFt(S.jTap)} up from the bottom: centre wire to one element, braid to the other.`,
 };
 const lengthMeans = (p, L) => MEANS[p.means || 'dipole'](p, L);
 
@@ -2547,7 +2702,7 @@ function renderLossControls(p, loaded, vert) {
     $('qOut').textContent = !z ? '' : loaded
       ? `Coil${p.m.dip ? 's' : ''}: about ${fmtComp({ type: 'L', value: z.Xcoil / (p.m.dip ? 2 : 1) / (2 * Math.PI * S.f * 1e6) }).replace(' coil (inductor)', '')}${p.m.dip ? ' each' : ''}, chosen to tune ${lenName(S.coilLen || S.antLen)} on ${+(S.f0 || S.f).toPrecision(4)} MHz. ` +
         `The coil${p.m.dip ? 's add' : ' adds'} ${ohms(z.Rloss)} Ω of loss${vert ? ` and the ground ${ohms(z.Rgnd)} Ω` : ''}, against ${ohms(z.Rrad)} Ω of useful (radiation) resistance. About ${pct(eff)} of the power is radiated and the rest becomes heat. ` +
-        'A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the "SWR graph" tab over the chart.'
+        'A higher Q wastes less and makes the SWR dip narrower. Loss makes the dip wider and often makes the SWR look better: see the SWR graph.'
       : `Ground loss adds ${ohms(z.Rgnd)} Ω to ${ohms(z.Rrad)} Ω of useful (radiation) resistance, so about ${pct(eff)} of the power is radiated. ` +
         'Loss in the ground widens the SWR dip and can make the SWR look better: a quarter-wave vertical that reads 1 : 1 on 50 Ω coax usually has about 14 Ω of ground loss.';
   }
@@ -2657,16 +2812,19 @@ onNum(['q', 'qN'], v => { S.q = clamp(v, 10, 1000); });
 // How this type's pattern is drawn: its `pat` entry, with the loop's flat or upright setting folded in.
 function patKind(p) {
   if (!p || !p.m || !p.pat) return null;
+  if (p.pat.jp) return { ...p.pat, vert: true, mast: true };          // an upright half wave on a mast (not a ground-mounted vertical: no ground loss)
   return p.pat.loop ? { ...p.pat, flat: S.loopFlat } : p.pat;
 }
 const RAD = Math.PI / 180;
-// The middle panel shows the Smith chart, the SWR graph or the pattern plots.
+// The middle panel shows the Smith chart, the SWR graph or the pattern plots. The SWR graph is one element: big in
+// the middle on its own tab, otherwise under the meters on the right, so it can be watched beside the other two.
 let midView = 'chart';
 function setMid(v) {
   midView = v;
   for (const b of $('midView').children) b.setAttribute('aria-pressed', b.dataset.v === v);
   for (const id of ['chart', 'chartLegend', 'gridMode', 'gridUnit']) $(id).style.display = v === 'chart' ? '' : 'none';
-  $('patPlots').hidden = v !== 'pat'; $('swBox').hidden = v !== 'sw';
+  $('patPlots').hidden = v !== 'pat'; $('swMid').hidden = v !== 'sw';
+  $(v === 'sw' ? 'swMid' : 'swHome').append($('swBox'));
   $('patShow').textContent = v === 'pat' ? 'Back to the Smith chart' : 'Show the pattern';
 }
 $('midView').addEventListener('click', e => { if (e.target.dataset.v) setMid(e.target.dataset.v); });
@@ -2711,7 +2869,8 @@ function patCalc(p, kind, f) {
   // strength in a direction: lookup table over the cosine of the angle to the wire, then the ground reflection.
   // Many wavelengths above ground the reflection slices the pattern into layers too thin to draw, so only the overall shape is shown.
   const fine = !noH && !kind.wires && hWl > 6;
-  const tabLen = kind.vert ? 2 * L : kind.loop ? L / 2 : L;           // a loop radiates from its two level halves, each half the wire
+  const jr = kind.jp ? Math.max(0.05, L - S.jStub / lam0) : 0;        // J-pole: only the part above the stub radiates
+  const tabLen = kind.jp ? jr : kind.vert ? 2 * L : kind.loop ? L / 2 : L;           // a loop radiates from its two level halves, each half the wire
   const T = Array.from({ length: 401 }, (_, i) => wirePattern(tabLen, kind.vert ? 0.5 : kind.feed == null ? 0.5 : kind.feed, (i - 200) / 200));
   const tab = c => { const x = (c + 1) * 200, i = Math.min(399, Math.floor(x)); return T[i] + (T[i + 1] - T[i]) * (x - i); };
   // Yagi: elements evenly spaced along the boom, each lagging the one behind it so the signals add up toward
@@ -2779,13 +2938,15 @@ function patCalc(p, kind, f) {
     : kind.vert ? (az, e) => tab(Math.sin(e * RAD))
     : kind.invV ? vFree
     : kind.flat ? flat
+    : kind.slot && S.slotLevel ? (az, e) => tab(Math.cos(e * RAD) * Math.cos(az * RAD)) * (S.slotEdge / 100 + (1 - S.slotEdge / 100) * Math.cos(e * RAD) * Math.abs(Math.sin(az * RAD)))   // a level slot in an upright sheet: nothing off its ends
     : kind.slot ? (az, e) => tab(Math.sin(e * RAD)) * (S.slotEdge / 100 + (1 - S.slotEdge / 100) * Math.abs(Math.sin(az * RAD)))        // an upright slot; a real sheet is weaker along its own plane
     : kind.yagi ? (az, e) => tab(Math.cos(e * RAD) * Math.cos(az * RAD)) * boom(Math.cos(e * RAD) * Math.sin(az * RAD))
     : kind.loop ? (az, e) => tab(Math.cos(e * RAD) * Math.cos(az * RAD)) * Math.abs(Math.cos(2 * Math.PI * side * Math.sin(e * RAD)))   // top and bottom halves, stacked
     : (az, e) => tab(Math.cos(e * RAD) * Math.cos(az * RAD));
   // Ground plane up a mast: the radiator and its sloping radials act like an upright dipole centred on the feed point.
   // The ground's reflection of an upright antenna adds at the horizon, then splits the signal into layers higher up.
-  const hMast = Math.max(hWl, 0.71 * L + 0.02);                       // the radial tips (sloping 45°) must clear the ground
+  const hMast = kind.jp ? hWl + L - jr / 2                            // J-pole: height is its bottom, and the middle of the radiator is what counts
+    : Math.max(hWl, 0.71 * L + 0.02);                                 // the radial tips (sloping 45°) must clear the ground
   const g = noH || fine || kind.wires ? free : kind.mast ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * hMast * Math.sin(e * RAD))) : kind.invV ? vGnd : sl ? sl[1]
     : kind.mag ? (az, e) => free(az, e) * 2 * Math.abs(Math.cos(2 * Math.PI * Math.max(hWl, L / 6.28 + 0.01) * Math.sin(e * RAD)))   // its reflection adds at the horizon, like a vertical's
     : (az, e) => free(az, e) * groundFactor(kind.loop && !kind.flat ? hLoop : hWl, e * RAD);
@@ -3011,12 +3172,18 @@ function patWords(v) {
         : elB >= 25 ? ' That is a general-purpose angle: fine for medium distances.' : ' That is a low angle: good for long distance.') +
       ` Worked out from the currents solved along the wire as you drew it, over ${GROUNDS[S.cw.gnd].n.split(' (')[0].toLowerCase()} ground. ` +
       'The top view uses the same directions as the drawing under "2. Antenna": x to the right, y up the page.'
+    : kind.jp
+    ? `A J-pole with its bottom ${+(hWl * lam0 * FT_PER_M).toFixed(1)} ft up sends the same signal in every compass direction, strongest ${elB > 3 ? `at about ${elB}° above the horizon` : 'toward the horizon'}. ` +
+      `Only the part above the stub radiates; its middle is ${+(hMast * lam0 * FT_PER_M).toFixed(1)} ft up (${hMast.toFixed(2)} wavelengths on this band). ` +
+      (fine ? 'This high up, reflections from the ground slice the signal into layers too thin to draw, so the plots show the overall shape.' : hMast > 0.6 ? `Being this high splits the signal into about ${layers + 1} layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon.` : 'This low it behaves much like a vertical standing on the ground.') +
+      ' Not shown: current on the outside of the coax tilts the signal upward, which a choke just below the feed point cures. Real ground weakens the lowest angles, so the true peak sits a little above the horizon.'
     : kind.mast
     ? `A ground plane antenna with its feed point ${+(hMast * lam0 * FT_PER_M).toFixed(1)} ft up (${hMast.toFixed(2)} wavelengths on this band) sends the same signal in every compass direction, strongest ${L > 0.64 && elB > 3 ? `at about ${elB}° above the horizon, because the radiator is ${L.toFixed(2)} wavelengths tall on this band: past about 5/8 of a wavelength it sends its signal upward and loses the low angles` : 'toward the horizon'}. ` +
       (fine ? 'This high up, reflections from the ground slice the signal into layers too thin to draw, so the plots show the overall shape.' : hMast > 0.6 ? `Being this high splits the signal into about ${layers + 1} layers with dips between them: the higher the mast, the more layers and the lower the bottom one hugs the horizon.` : 'This low it behaves much like a vertical standing on the ground.') +
       ` Height is the feed point, where the radials meet the radiator; the radial tips are then ${lenName(tips).split(' (')[0]} above the ground.` + (hMast > hWl + 1e-6 ? ' It has been raised to keep the radial tips off the ground.' : '') + ' Real ground weakens the lowest angles, so the true peak sits a little above the horizon.'
     : kind.slot
-    ? 'An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. ' +
+    ? (S.slotLevel ? 'A level slot in an upright metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon, weaker straight up along the sheet, and nothing off the two ends of the slot. It is the mirror image of a dipole: a level slot gives an upright (vertical) signal, which is what FM repeaters and handhelds use. Face the sheet toward the stations you want. '
+      : 'An upright slot in a metal sheet sends its signal out of both faces of the sheet, strongest toward the horizon and weaker along the sheet itself. It is the mirror image of a dipole: an upright slot gives a level (horizontal) signal. ') +
       'Drawn for a large sheet with no ground, since slots are mostly used at VHF and above.'
     : kind.mag
     ? `A small upright loop with its middle ${+(S.h * FT_PER_M).toFixed(1)} ft up sends its strongest signal ${elB <= 3 ? 'toward the horizon' : `at ${elB}° above the horizon`}, in line with the loop both ways, and nothing straight through its opening: turn the loop to aim it or to null out noise. ` +
@@ -3042,7 +3209,10 @@ function patControls(kind, hWl, noH) {
   $('hWl').textContent = `${hWl.toFixed(2)} wavelengths up`;
   for (const id of ['hFt', 'hM', 'hgt']) $(id).disabled = !kind || noH || !!kind.wires;      // a drawn wire carries its own heights
   $('yagiRow').hidden = $('yagiDRow').hidden = !(kind && kind.yagi); $('yagiN').value = S.yagiN; setNum('yagiD', S.yagiD);
-  $('slotRow').hidden = !(kind && kind.slot); setNum('slotEdge', S.slotEdge);
+  for (const id of ['slotRow', 'slotFeedRow', 'slotWRow', 'slotLieRow']) $(id).hidden = !(kind && kind.slot);
+  setNum('slotEdge', S.slotEdge); setNum('slotWIn', S.slotW); $('slotLie').value = S.slotLevel ? '1' : '0';
+  if (kind && kind.slot) setNum('slotFeedIn', +(slotFeed(cur()) * 100).toFixed(1));
+  $('jRow').hidden = $('jTapRow').hidden = !(kind && kind.jp); setNum('jStubIn', +(S.jStub / 0.0254).toFixed(2)); setNum('jTapIn', +(S.jTap / 0.0254).toFixed(2));
   $('feedHRow').hidden = !(kind && kind.ef); setNum('hfFt', +((S.hFeed == null ? S.h : S.hFeed) * FT_PER_M).toFixed(1));
   $('hLbl').textContent = kind && kind.ef ? 'Far end height' : 'Height above ground';
   $('hfSame').setAttribute('aria-pressed', S.hFeed == null);
@@ -3094,6 +3264,11 @@ $('patShow').addEventListener('click', () => setMid(midView === 'pat' ? 'chart' 
 $('yagiN').addEventListener('change', e => { S.yagiN = +e.target.value; render(); });
 onNum('vAngle', v => { S.vAngle = clamp(v, 60, 180); });
 $('loopFlat').addEventListener('change', e => { S.loopFlat = e.target.value === '1'; S.patEl = null; render(); });
+$('slotLie').addEventListener('change', e => { S.slotLevel = e.target.value === '1'; S.patEl = null; render(); });
+onNum('slotFeedIn', v => { S.slotFeed = clamp(v, 3, 50); });
+onNum('slotWIn', v => { S.slotW = clamp(v, 0.02, 6); });
+onNum('jStubIn', v => { S.jStub = clamp(v, 0.5, 600) * 0.0254; S.jTap = Math.min(S.jTap, S.jStub); });
+onNum('jTapIn', v => { S.jTap = clamp(v * 0.0254, 0.001, S.jStub); });
 for (const [k, lo, hi] of [['yagiD', 0.08, 0.4], ['slotEdge', 0, 100], ['dbCoil', 0, 2], ['dbPos', 20, 80]]) onNum(k, v => { S[k] = clamp(v, lo, hi); });
 onNum(['hFt', 'hgt'], v => { S.h = clamp(v / FT_PER_M, H_MIN, H_MAX); });
 onNum('hM', v => { S.h = clamp(v, H_MIN, H_MAX); });
@@ -3253,8 +3428,8 @@ phone.addEventListener('change', placeSide); placeSide();
 const SHARE_V = 1;
 const SHARE_LIM = { f: [0.1, 3000], vf: [0.1, 1], z0: [1, 1000], R: [0, 1e6], X: [-1e6, 1e6], len: [0, MAX_LEN], loss: [0, 100], antLen: [0.02, 3000], h: [H_MIN, H_MAX],
   q: [5, 2000], span: [0.02, 0.4], patEl: [1, 89], rg: [0, 60], f0: [0.1, 3000], coilLen: [0, 3000], vAngle: [60, 180], yagiN: [2, 12], yagiD: [0.08, 0.4],
-  slotEdge: [0, 100], dbPos: [20, 80], dbCoil: [0, 2], hFeed: [H_MIN, H_MAX] };
-const SHARE_NULL = ['patEl', 'swMatch', 'hFeed', 'cable'];
+  slotEdge: [0, 100], slotFeed: [3, 50], slotW: [0.02, 6], jStub: [0.01, 20], jTap: [0.001, 20], dbPos: [20, 80], dbCoil: [0, 2], hFeed: [H_MIN, H_MAX] };
+const SHARE_NULL = ['patEl', 'swMatch', 'hFeed', 'cable', 'slotFeed'];
 const b64u = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
 function shareState() {
@@ -3276,7 +3451,7 @@ function loadShared(hash) {
     if (v === null) { if (SHARE_NULL.includes(k)) S[k] = null; }
     else if (k === 'cable') { if (Object.hasOwn(CABLES, v)) S.cable = v; }
     else if (k === 'wire') { if (Object.hasOwn(WIRES, v)) S.wire = v; }
-    else if (k === 'loopFlat' || k === 'swMatch') { if (typeof v === 'boolean') S[k] = v; }
+    else if (k === 'loopFlat' || k === 'swMatch' || k === 'slotLevel') { if (typeof v === 'boolean') S[k] = v; }
     else if (typeof v === 'number' && isFinite(v) && lim) S[k] = k === 'yagiN' ? Math.round(clamp(v, lim[0], lim[1])) : clamp(v, lim[0], lim[1]);
   }
   if (typeof o.a === 'string') { const i = LOAD_LIST.findIndex(p => p.n === o.a); S.preset = i < 0 ? '' : String(i); }
