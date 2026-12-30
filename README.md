@@ -2,7 +2,7 @@
 
 An interactive page for trying out antennas. Pick a band, an antenna type and its length, and a cable, and see what your radio would see: on a Smith chart, as an SWR graph, and as a radiation pattern.
 
-Live page: http://codingwiththeflow.com/tenna/
+Live page: https://nk8e.org/tenna/
 
 The page is built around one idea: fix the antenna first, fall back on a tuner if you cannot, and do not expect the coax length to fix anything.
 
